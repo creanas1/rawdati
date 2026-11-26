@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>روضتي Rawdati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// Public client settings. Data is protected by the database access rules, not by hiding this key.
+window.RAWDATI_CONFIG={supabaseUrl:"https://hpttysezelqtrezfupkf.supabase.co",supabaseKey:"sb_publishable_M1qCJkJv251hSLF72ggp9w_nuPlFdcG"};
+</script>
+<style>
+/* Layout idea: a calm work desk. Side rail for the ten sections, one wide working column,
+   plum for actions, sun yellow only for the brand mark and today's markers. */
+:root{
+  --bg:#F3F1F8; --surface:#FFFFFF; --ink:#221B36; --muted:#6B6480; --line:#E1DCEC;
+  --accent:#5B3A9E; --accent-ink:#FFFFFF; --soft:#EEE8FA; --sun:#F5B400;
+  --ok:#1E8E5A; --warn:#B86E00; --bad:#C6373C;
+  --rail:#2A1F45; --rail-ink:#EFEAF8; --rail-mut:#A99DC4;
+  --display:"Baloo Bhaijaan 2","Tajawal",system-ui,sans-serif;
+  --body:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17131F; --surface:#211B2E; --ink:#EEEAF6; --muted:#A79FBB; --line:#372E4B;
+    --accent:#A98BEA; --accent-ink:#1A1326; --soft:#2C2440; --sun:#F5C542;
+    --ok:#5CCB95; --warn:#F0B056; --bad:#F0787C; --rail:#120E19; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17131F; --surface:#211B2E; --ink:#EEEAF6; --muted:#A79FBB; --line:#372E4B;
+  --accent:#A98BEA; --accent-ink:#1A1326; --soft:#2C2440; --sun:#F5C542;
+  --ok:#5CCB95; --warn:#F0B056; --bad:#F0787C; --rail:#120E19; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.25}
+h1{font-size:1.7rem} h2{font-size:1.25rem} h3{font-size:1.05rem}
+p{margin:0}
+.app{display:grid;grid-template-columns:230px 1fr;height:100%}
+body.guest .app{grid-template-columns:1fr}
+body.guest aside,body.guest .top{display:none}
+.auth{max-width:420px;margin:6vh auto 0}
+.auth .card{display:flex;flex-direction:column;gap:14px}
+.auth label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:.9rem}
+.auth input{width:100%}
+.me{padding:0 6px;font-size:.85rem;color:var(--rail-mut);display:flex;flex-direction:column;gap:6px}
+.me b{color:var(--rail-ink)}
+.me .btn{background:transparent;color:var(--rail-ink);border-color:rgba(255,255,255,.25);align-self:flex-start}
+aside{background:var(--rail);color:var(--rail-ink);padding:18px 12px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px}
+.mark{width:38px;height:38px;border-radius:12px;background:var(--sun);color:#221B36;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem}
+.brand b{font-family:var(--display);font-size:1.15rem;display:block;line-height:1.1}
+.brand small{color:var(--rail-mut);font-size:.8rem}
+nav h4{margin:12px 12px 4px;font:500 .72rem var(--body);letter-spacing:.06em;color:var(--rail-mut)}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;color:var(--rail-ink);font-weight:500}
+nav button:hover{background:rgba(255,255,255,.08)}
+nav button[aria-current="page"]{background:rgba(245,180,0,.16);color:var(--sun);font-weight:700}
+nav button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,tr[data-a]:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.bdg{background:var(--bad);color:#fff;border-radius:99px;font-size:.75rem;padding:0 7px;font-weight:700}
+.me{margin-top:auto}
+.lang{display:flex;gap:6px;padding:0 6px}
+.lang .btn{background:transparent;color:var(--rail-ink);border-color:rgba(255,255,255,.25)}
+.lang .btn.on{background:var(--sun);color:#221B36;border-color:var(--sun)}
+.work{display:flex;flex-direction:column;min-width:0;min-height:0}
+.top{display:flex;gap:12px;align-items:center;padding:10px clamp(16px,3vw,36px);background:var(--surface);border-bottom:1px solid var(--line)}
+.top input{flex:1;min-width:0;max-width:460px;border-radius:99px;padding-inline:16px;background:var(--bg)}
+.top .who{margin-inline-start:auto;color:var(--muted);font-size:.9rem;white-space:nowrap}
+main{flex:1;overflow-y:auto;padding:24px clamp(16px,3vw,36px) 60px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+.head p{color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:10px;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn.sm{padding:4px 10px;font-size:.88rem}
+.btn.bad{color:var(--bad);border-color:var(--bad)}
+.btn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.on.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.on.warn{background:var(--warn);border-color:var(--warn);color:#fff}
+.btn.on.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:.95rem}
+.note.warn{border-color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi span{color:var(--muted);font-size:.9rem;display:block}
+.kpi b{font-family:var(--display);font-size:1.55rem;font-variant-numeric:tabular-nums;display:block}
+.kpi small{color:var(--muted)}
+.kpi.neg b{color:var(--bad)} .kpi.pos b{color:var(--ok)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.card h2{margin-bottom:10px}
+.alert{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.alert:first-of-type{border-top:0}
+.alert i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.alert.bad i{background:var(--bad)}
+.alert div{flex:1;min-width:0} .alert small{color:var(--muted);display:block}
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:8px;border-bottom:1px solid var(--line)}
+.chart .m{flex:1;display:flex;gap:3px;align-items:flex-end;height:100%;justify-content:center}
+.chart .m span{width:42%;max-width:26px;border-radius:5px 5px 0 0;min-height:2px}
+.chart .in{background:var(--accent)} .chart .out{background:var(--sun)}
+.cx{display:flex;gap:10px;font-size:.8rem;color:var(--muted);margin-top:4px}
+.cx span{flex:1;text-align:center}
+.lg{display:flex;gap:14px;font-size:.85rem;color:var(--muted);margin-top:8px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:100%}
+textarea{width:100%;min-height:84px;resize:vertical}
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-size:.85rem;font-weight:500;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr[data-a]{cursor:pointer} tr[data-a]:hover{background:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{color:var(--muted);display:block}
+td input,td select{width:100%;min-width:90px;padding:6px 8px}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-size:.82rem;font-weight:700;border:1px solid currentColor;white-space:nowrap}
+.pill.ok{color:var(--ok)} .pill.warn{color:var(--warn)} .pill.bad{color:var(--bad)} .pill.mut{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:34px 16px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.meter{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;background:var(--accent)}
+.kv{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.92rem}
+.news{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:flex-start}
+.news:first-child{border-top:0}
+.news time{flex:none;background:var(--sun);color:#221B36;border-radius:10px;padding:4px 10px;font-weight:700;font-size:.85rem}
+.news div{flex:1;min-width:0}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:0;width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px)}
+dialog::backdrop{background:rgba(20,14,34,.55)}
+dialog form{padding:20px;display:flex;flex-direction:column;gap:14px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.fg label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
+.fg label.w{grid-column:1/-1}
+.fg label.ck{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+.fg input:not([type=checkbox]),.fg select{width:100%}
+.fb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+#toast{position:fixed;inset-block-end:18px;inset-inline:0;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){#toast{transition:none}}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  aside{flex-direction:row;align-items:center;padding:8px 12px;overflow-x:auto;overflow-y:hidden}
+  .brand small,.brand div{display:none}
+  nav{flex-direction:row} nav h4,.top .who,.me b,.me span{display:none} .me{margin:0;flex:none} nav button{white-space:nowrap;padding:7px 11px}
+  .lang{margin:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="mark">ر</div><div><b id="bname">روضتي</b><small id="bsub"></small></div></div>
+    <nav id="nav"></nav>
+    <div class="me" id="me"></div>
+    <div class="lang" style="margin-top:0"><button class="btn sm" data-a="lang" data-l="ar">العربية</button><button class="btn sm" data-a="lang" data-l="fr">Français</button></div>
+  </aside>
+  <div class="work"><header class="top"><input id="gq" type="search"><span class="who" id="who"></span><button class="btn pri sm" data-a="go" data-v="attendance" id="qa"></button></header><main id="main"></main></div>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+const L={
+home:["لوحة القيادة","Tableau de bord"],children:["الأطفال","Enfants"],attendance:["الحضور","Présences"],journal:["الدفتر اليومي","Carnet du jour"],
+classes:["الأقسام","Classes"],program:["الوجبات والأنشطة","Repas et activités"],finance:["المالية","Finances"],staff:["الموظفون","Personnel"],
+news:["الإعلانات","Annonces"],setup:["الإعدادات","Réglages"],
+appSub:["تسيير الروض","Gestion de la crèche"],dh:["درهم","DH"],
+enrolled:["طفل مسجل","enfants inscrits"],present:["الحاضرون اليوم","Présents aujourd'hui"],absent:["الغائبون","Absents"],unmarked:["لم يُسجَّلوا بعد","Non pointés"],
+revM:["مداخيل الشهر","Recettes du mois"],unpaid:["واجبات غير مؤداة","Impayés"],expM:["مصاريف الشهر","Dépenses du mois"],profit:["ربح الشهر","Résultat du mois"],
+inv:["فاتورة","facture(s)"],alerts:["تنبيهات","Alertes"],noAlerts:["لا توجد تنبيهات. كل شيء على ما يرام.","Aucune alerte. Tout est en ordre."],
+aUnpaid:["فواتير غير مؤداة","Factures impayées"],aAllergy:["حساسية لدى أطفال حاضرين","Allergies chez des enfants présents"],aPick:["أطفال بدون شخص مرخص له بالاستلام","Enfants sans personne autorisée"],
+aDocs:["ملفات ناقصة","Dossiers incomplets"],see:["عرض","Voir"],chart:["المداخيل والمصاريف، 6 أشهر","Recettes et dépenses, 6 mois"],rev:["المداخيل","Recettes"],exp:["المصاريف","Dépenses"],
+todayProg:["برنامج اليوم","Programme du jour"],noProg:["لم يُدخل برنامج هذا اليوم.","Aucun programme saisi pour ce jour."],
+addKid:["تسجيل طفل","Inscrire un enfant"],search:["بحث بالاسم أو الهاتف","Rechercher nom ou téléphone"],allCls:["كل الأقسام","Toutes les classes"],archived:["إظهار المؤرشفين","Afficher les archivés"],
+name:["الاسم الكامل","Nom complet"],birth:["تاريخ الازدياد","Date de naissance"],age:["السن","Âge"],cls:["القسم","Classe"],parent:["ولي الأمر","Parent"],phone:["الهاتف","Téléphone"],
+allergy:["حساسية أو ملاحظة طبية","Allergie ou note médicale"],pickup:["المرخص لهم بالاستلام (سطر لكل شخص)","Personnes autorisées (une par ligne)"],docsOk:["الملف الإداري كامل","Dossier administratif complet"],
+feeOwn:["واجب شهري خاص (اختياري)","Mensualité spécifique (optionnel)"],active:["مسجل حاليًا","Inscrit actuellement"],file:["الملف","Dossier"],complete:["كامل","Complet"],incomplete:["ناقص","Incomplet"],
+arch:["مؤرشف","Archivé"],noKids:["لا يوجد أطفال بعد. ابدأ بتسجيل أول طفل.","Aucun enfant. Commencez par inscrire le premier."],editKid:["ملف الطفل","Fiche enfant"],
+y:["سنة","an(s)"],mo:["شهر","mois"],none:["بدون","Aucune"],
+allPresent:["تسجيل الكل حاضرين","Tous présents"],st_p:["حاضر","Présent"],st_l:["متأخر","Retard"],st_a:["غائب","Absent"],arr:["الدخول","Arrivée"],dep:["الخروج","Départ"],
+by:["استلمه","Récupéré par"],exit:["تسجيل الخروج","Enregistrer la sortie"],other:["شخص آخر (الاسم)","Autre personne (nom)"],
+noAuth:["لا يوجد أي شخص مرخص له في ملف هذا الطفل. تحقق من الهوية واتصل بولي الأمر عند الشك.","Aucune personne autorisée dans la fiche. Vérifiez l'identité et appelez le parent en cas de doute."],
+checkId:["تحقق دائمًا من هوية الشخص قبل تسليم الطفل.","Vérifiez toujours l'identité avant de remettre l'enfant."],
+jrHint:["يظهر هنا الأطفال الحاضرون فقط. سجّل الحضور أولًا.","Seuls les enfants présents apparaissent. Faites d'abord le pointage."],
+meal:["الأكل","Repas"],nap:["القيلولة","Sieste"],mood:["المزاج","Humeur"],remark:["ملاحظة","Remarque"],
+m_all:["أكل كل شيء","Tout mangé"],m_half:["النصف","La moitié"],m_few:["قليلًا","Un peu"],m_no:["لم يأكل","Rien"],
+n_yes:["نام جيدًا","Bien dormi"],n_short:["قليلًا","Courte"],n_no:["لم ينم","Pas dormi"],
+h_happy:["سعيد","Joyeux"],h_calm:["هادئ","Calme"],h_tired:["متعب","Fatigué"],h_sad:["منزعج","Contrarié"],
+addCls:["قسم جديد","Nouvelle classe"],ageR:["الفئة العمرية","Tranche d'âge"],cap:["الطاقة الاستيعابية","Capacité"],fee:["الواجب الشهري","Mensualité"],edu:["المربية","Éducatrice"],
+places:["مقعد","places"],noCls:["لا توجد أقسام بعد.","Aucune classe pour l'instant."],editCls:["القسم","Classe"],
+week:["أسبوع","Semaine du"],prev:["السابق","Précédente"],next:["التالي","Suivante"],thisW:["هذا الأسبوع","Cette semaine"],
+r_b:["الفطور","Petit-déjeuner"],r_l:["الغداء","Déjeuner"],r_s:["اللمجة","Goûter"],r_a:["النشاط","Activité"],
+d0:["الاثنين","Lundi"],d1:["الثلاثاء","Mardi"],d2:["الأربعاء","Mercredi"],d3:["الخميس","Jeudi"],d4:["الجمعة","Vendredi"],
+invoices:["الفواتير","Factures"],expenses:["المصاريف","Dépenses"],gen:["توليد فواتير الشهر","Générer les factures du mois"],month:["الشهر","Mois"],amount:["المبلغ","Montant"],
+status:["الحالة","Statut"],paid:["مؤداة","Payée"],due:["غير مؤداة","Impayée"],pay:["تسجيل الأداء","Encaisser"],unpay:["إلغاء الأداء","Annuler le paiement"],
+method:["طريقة الأداء","Mode de paiement"],cash:["نقدًا","Espèces"],transfer:["تحويل بنكي","Virement"],cheque:["شيك","Chèque"],
+noInv:["لا توجد فواتير لهذا الشهر. اضغط على توليد الفواتير.","Aucune facture ce mois. Cliquez sur Générer."],genDone:["فواتير جديدة أُنشئت:","Nouvelles factures créées :"],
+addExp:["مصروف جديد","Nouvelle dépense"],label:["البيان","Libellé"],cat:["الصنف","Catégorie"],date:["التاريخ","Date"],noExp:["لا توجد مصاريف لهذا الشهر.","Aucune dépense ce mois."],
+c_sal:["أجور","Salaires"],c_rent:["كراء","Loyer"],c_food:["تغذية","Alimentation"],c_util:["ماء وكهرباء","Eau et électricité"],c_sup:["لوازم","Fournitures"],c_oth:["أخرى","Autres"],
+addStaff:["إضافة موظف","Ajouter un membre"],job:["الوظيفة","Fonction"],salary:["الأجر الشهري","Salaire mensuel"],payroll:["كتلة الأجور الشهرية","Masse salariale mensuelle"],noStaff:["لا يوجد موظفون بعد.","Aucun membre pour l'instant."],
+addNews:["إعلان جديد","Nouvelle annonce"],title:["العنوان","Titre"],text:["النص","Texte"],noNews:["لا توجد إعلانات.","Aucune annonce."],
+nursery:["اسم الروض","Nom de la crèche"],city:["المدينة","Ville"],feeDef:["الواجب الشهري الافتراضي","Mensualité par défaut"],regFee:["واجب التسجيل","Frais d'inscription"],
+saveSet:["حفظ الإعدادات","Enregistrer"],demoT:["البيانات التجريبية","Données de démonstration"],
+demoP:["التطبيق يحتوي الآن على بيانات وهمية للتجربة. احذفها قبل إدخال بيانات الروض الحقيقية.","L'application contient des données fictives. Supprimez-les avant de saisir vos données réelles."],
+wipe:["حذف البيانات التجريبية","Supprimer les données de démonstration"],wipe2:["اضغط مرة أخرى للتأكيد","Cliquez encore pour confirmer"],wiped:["حُذفت البيانات التجريبية.","Données de démonstration supprimées."],
+privT:["حماية المعطيات","Protection des données"],
+privP:["هذه البيانات تخص أطفالًا وأسرًا. شارك التطبيق فقط مع من يحتاجه، واطلب موافقة الآباء، وراجع التزاماتك وفق القانون 09-08 (CNDP).","Ces données concernent des enfants et des familles. Partagez l'application uniquement avec ceux qui en ont besoin, recueillez l'accord des parents et vérifiez vos obligations au titre de la loi 09-08 (CNDP)."],
+save:["حفظ","Enregistrer"],cancel:["إلغاء","Annuler"],del:["حذف","Supprimer"],add:["إضافة","Ajouter"],edit:["تعديل","Modifier"],saved:["تم الحفظ.","Enregistré."],
+errSave:["تعذر الحفظ. تحقق من الاتصال أو من صلاحية التعديل ثم أعد المحاولة.","Enregistrement impossible. Vérifiez la connexion ou vos droits, puis réessayez."],
+memMode:["وضع المعاينة: تعذر الوصول إلى قاعدة البيانات، والتغييرات لن تُحفظ.","Mode aperçu : base de données inaccessible, les modifications ne seront pas enregistrées."],
+loading:["جارٍ تحميل البيانات…","Chargement des données…"],slow:["البيانات لم تصل بعد. قد يكون الاتصال ضعيفًا.","Les données n'arrivent pas encore. La connexion est peut-être lente."],
+demoBar:["أنت ترى بيانات تجريبية وهمية. يمكنك حذفها من الإعدادات.","Vous voyez des données fictives. Vous pouvez les supprimer dans Réglages."],
+need:["هذا الحقل مطلوب: ","Champ obligatoire : "],
+g_day:["العمل اليومي","AU QUOTIDIEN"],g_mng:["التسيير","GESTION"],g_sys:["النظام","SYSTÈME"],gsearch:["ابحث عن طفل أو ولي أمر…","Rechercher un enfant, un parent…"],
+hi_m:["صباح الخير","Bonjour"],hi_a:["مساء الخير","Bon après-midi"],hi_e:["مساء الخير","Bonsoir"],doAtt:["تسجيل الحضور","Faire le pointage"],
+xls:["تصدير Excel","Export Excel"],rcpt:["وصل","Reçu"],noDl:["تعذر تحميل الملف في هذا العرض.","Téléchargement impossible dans cette vue."],rcptT:["وصل أداء","Reçu de paiement"],rno:["رقم الوصل","N° du reçu"],
+printHint:["للطباعة أو الحفظ بصيغة PDF اضغط Ctrl+P","Pour imprimer ou enregistrer en PDF : Ctrl+P"],sign:["التوقيع والختم","Signature et cachet"],recv:["توصلنا من","Reçu de"],forM:["واجب شهر","Mensualité de"],
+team:["الحسابات والأدوار","Comptes et rôles"],family:["أطفالي","Mes enfants"],
+login:["تسجيل الدخول","Connexion"],signup:["إنشاء حساب","Créer un compte"],email:["البريد الإلكتروني","E-mail"],pw:["كلمة السر","Mot de passe"],
+toSignup:["ليس لديك حساب؟ أنشئ حسابًا","Pas de compte ? Créez-en un"],toLogin:["لديك حساب؟ سجّل الدخول","Déjà un compte ? Connectez-vous"],logout:["تسجيل الخروج","Se déconnecter"],
+confirmMail:["تم إنشاء الحساب. افتح بريدك واضغط رابط التأكيد، ثم سجّل الدخول.","Compte créé. Ouvrez votre e-mail, cliquez sur le lien de confirmation, puis connectez-vous."],
+onbNew:["إنشاء روض جديد","Créer une nouvelle crèche"],onbP:["أنت أول مستخدم؟ أنشئ الروض وستصبح مديره. تبدأ فترة تجربة مجانية من 14 يومًا.","Premier utilisateur ? Créez la crèche et vous en serez l'administrateur. Un essai gratuit de 14 jours démarre."],
+yourName:["اسمك الكامل","Votre nom complet"],create:["إنشاء الروض","Créer la crèche"],
+onbWait:["موظف أو ولي أمر؟ أعطِ هذا البريد لإدارة الروض لتضيفك، ثم أعد تحميل الصفحة:","Employé ou parent ? Donnez cet e-mail à la direction pour être ajouté, puis rechargez la page :"],
+role:["الدور","Rôle"],r_admin:["مدير النظام","Administrateur"],r_director:["مديرة","Directrice"],r_educator:["مربية","Éducatrice"],r_accountant:["محاسب","Comptable"],r_parent:["ولي أمر","Parent"],
+addMem:["إضافة حساب","Ajouter un compte"],memHint:["يجب أن ينشئ الشخص حسابه أولًا من صفحة الدخول، ثم تضيفه هنا ببريده.","La personne doit d'abord créer son compte depuis la page de connexion, puis vous l'ajoutez ici avec son e-mail."],
+linkKids:["ربط الأطفال","Lier les enfants"],linkCls:["تحديد الأقسام","Affecter les classes"],
+pub:["نشر للآباء","Publier aux parents"],pubd:["منشور","Publié"],pubAll:["نشر الكل","Tout publier"],
+noFam:["لا يوجد أطفال مرتبطون بحسابك بعد. تواصل مع إدارة الروض.","Aucun enfant lié à votre compte. Contactez la direction."],noJr:["لم يُنشر دفتر هذا اليوم بعد.","Le carnet de ce jour n'est pas encore publié."],
+trialLeft:["الفترة التجريبية: الأيام المتبقية","Essai gratuit : jours restants"],expired:["انتهت صلاحية الاشتراك. يمكنك قراءة البيانات فقط. تواصل مع المزوّد للتجديد.","Abonnement expiré. Lecture seule. Contactez le fournisseur pour renouveler."],
+e_cred:["البريد أو كلمة السر غير صحيحة.","E-mail ou mot de passe incorrect."],e_nomail:["لا يوجد حساب بهذا البريد. اطلب من الشخص إنشاء حسابه أولًا.","Aucun compte avec cet e-mail. La personne doit d'abord créer son compte."],e_linked:["هذا الحساب مرتبط بروض من قبل.","Ce compte est déjà rattaché à une crèche."],e_conf:["يجب تأكيد البريد الإلكتروني أولًا.","Vous devez d'abord confirmer votre e-mail."],e_lib:["تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت وأعد تحميل الصفحة.","Bibliothèque de connexion introuvable. Vérifiez Internet et rechargez la page."]
+};
+let lang='ar';
+try{lang=localStorage.getItem('rw_lang')||'ar'}catch(e){}
+const t=k=>L[k]?L[k][lang==='ar'?0:1]:k;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o||{}));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const dmy=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+const parseD=s=>{const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]||1)};
+const monday=s=>{const d=parseD(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)};
+const addDays=(s,n)=>{const d=parseD(s);d.setDate(d.getDate()+n);return iso(d)};
+const mLabel=(m,short)=>new Intl.DateTimeFormat(lang==='ar'?'ar-MA':'fr-FR',short?{month:'short'}:{month:'long',year:'numeric'}).format(parseD(m+'-01'));
+const num=n=>new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0);
+const money=n=>num(n)+' '+t('dh');
+const uid=()=>crypto.randomUUID();
+
+const S={children:[],classes:[],invoices:[],expenses:[],staff:[],news:[],att:{},jr:{},prog:{},cfg:{},ready:false,mem:false,slow:false};
+const VIEWS=['home','family','children','attendance','journal','classes','program','finance','staff','news','team','setup'];
+const ALLV=['home','children','attendance','journal','classes','program','finance','staff','news','team','setup'];
+const ROLE_VIEWS={admin:ALLV,director:ALLV,educator:['home','children','attendance','journal','program','news'],accountant:['home','finance','staff','news'],parent:['family','program','news']};
+const ALLC=['classes','children','invoices','expenses','staff','news'];
+const ROLE_COLS={admin:ALLC,director:ALLC,educator:['classes','children','news'],accountant:ALLC,parent:['classes','children','invoices','news']};
+let sb=null,me=null,user=null,stage='load',authMode='in',authMsg='';
+const allowed=()=>me?ROLE_VIEWS[me.role]||[]:[];
+const isMgr=()=>!!me&&(me.role==='admin'||me.role==='director');
+const seesMoney=()=>!!me&&['admin','director','accountant'].includes(me.role);
+let view='home',day=today(),finM=today().slice(0,7),finTab='inv',q='',fcls='',showArch=false,week=monday(today());
+let dl=true;
+let db=null,dirty=false,unsubDay=[],unsubWeek=null,formCb=null,wipeArmed=false;
+
+/* ---------- data layer (Supabase) ---------- */
+const ERR={'Invalid login credentials':'e_cred','no account with this email':'e_nomail','account already linked':'e_linked','account already belongs to a nursery':'e_linked','Email not confirmed':'e_conf'};
+const trErr=m=>{for(const k in ERR)if(String(m||'').includes(k))return t(ERR[k]);return m||t('errSave')};
+function onErr(e){console.error(e);toast(e&&e.message?trErr(e.message):t('errSave'))}
+const nn=v=>v===''||v===undefined?null:v;
+const MAP={
+  classes:{t:'classes',to:r=>({id:r.id,name:r.name,ageR:r.age_range||'',cap:r.capacity,fee:Number(r.fee)}),from:o=>({name:o.name,age_range:nn(o.ageR),capacity:Math.round(Number(o.cap)||0),fee:Number(o.fee)||0})},
+  children:{t:'children',to:r=>({id:r.id,name:r.full_name,birth:r.birth_date||'',classId:r.class_id||'',parent:r.parent_name||'',phone:r.parent_phone||'',allergy:r.medical_note||'',pickup:r.pickup_persons||'',docsOk:!!r.docs_complete,fee:r.fee_override==null?'':Number(r.fee_override),active:r.active!==false}),
+    from:o=>({full_name:o.name,birth_date:nn(o.birth),class_id:nn(o.classId),parent_name:nn(o.parent),parent_phone:nn(o.phone),medical_note:nn(o.allergy),pickup_persons:nn(o.pickup),docs_complete:!!o.docsOk,fee_override:Number(o.fee)||null,active:o.active!==false})},
+  invoices:{t:'invoices',to:r=>({id:r.id,childId:r.child_id,month:String(r.month).slice(0,7),amount:Number(r.amount),paid:!!r.paid,paidOn:r.paid_on||'',method:r.method||''}),from:o=>({child_id:o.childId,month:o.month+'-01',amount:Number(o.amount)||0,paid:!!o.paid,paid_on:nn(o.paidOn),method:nn(o.method)})},
+  expenses:{t:'expenses',to:r=>({id:r.id,label:r.label,cat:r.category,amount:Number(r.amount),date:r.spent_on}),from:o=>({label:o.label,category:o.cat||'oth',amount:Number(o.amount)||0,spent_on:o.date})},
+  staff:{t:'staff',to:r=>({id:r.id,name:r.full_name,job:r.job||'',phone:r.phone||'',salary:Number(r.salary)}),from:o=>({full_name:o.name,job:nn(o.job),phone:nn(o.phone),salary:Number(o.salary)||0})},
+  news:{t:'news',to:r=>({id:r.id,title:r.title,text:r.body||'',date:r.event_date}),from:o=>({title:o.title,body:nn(o.text),event_date:o.date})}
+};
+const ok=r=>{if(r.error)throw r.error;return r.data};
+async function load(col){try{const tbl=col==='children'&&me.role==='accountant'?'children_billing':MAP[col].t;S[col]=ok(await sb.from(tbl).select('*')).map(MAP[col].to)}catch(e){console.error(e);S[col]=[]}}
+const Store={
+  async put(col,id,data){ok(await sb.from(MAP[col].t).upsert(Object.assign(MAP[col].from(data),{id,nursery_id:me.nursery_id})));await load(col);draw()},
+  async del(col,id){ok(await sb.from(MAP[col].t).delete().eq('id',id));await load(col);draw()}
+};
+const ST={present:'p',late:'l',absent:'a'},STR={p:'present',l:'late',a:'absent'},SL={breakfast:'b',lunch:'l',snack:'s',activity:'a'},SLR={b:'breakfast',l:'lunch',s:'snack',a:'activity'};
+const hm=v=>v?String(v).slice(0,5):'';
+async function loadDay(){S.att={};S.jr={};try{
+  ok(await sb.from('attendance').select('*').eq('day',day)).forEach(r=>{S.att[r.child_id]={s:ST[r.status]||'',in:hm(r.time_in),out:hm(r.time_out),by:r.picked_up_by||''}});
+  ok(await sb.from('journal').select('*').eq('day',day)).forEach(r=>{S.jr[r.child_id]={m:r.meal||'',n:r.nap||'',h:r.mood||'',r:r.note||'',pub:!!r.published}})}catch(e){console.error(e)}}
+async function loadWeek(){S.prog={};try{ok(await sb.from('program').select('*').gte('day',week).lte('day',addDays(week,4))).forEach(r=>{const i=Math.round((parseD(r.day)-parseD(week))/864e5),k='d'+i;(S.prog[k]=S.prog[k]||{})[SL[r.slot]]=r.content})}catch(e){console.error(e)}}
+const attRow=(id,a)=>({child_id:id,day,status:STR[a.s],time_in:nn(a.in),time_out:nn(a.out),picked_up_by:nn(a.by)});
+const jrRow=(id,j)=>({child_id:id,day,meal:nn(j.m),nap:nn(j.n),mood:nn(j.h),note:nn(j.r),published:!!j.pub});
+async function saveJr(id,patch){const j=Object.assign({},S.jr[id]||{},patch);return safe(async()=>{ok(await sb.from('journal').upsert(jrRow(id,j)));await loadDay();draw()})}
+async function loadAll(){
+  await Promise.all(ROLE_COLS[me.role].map(load));
+  try{const n=ok(await sb.from('nurseries').select('*').maybeSingle());S.cfg=n?{id:n.id,name:n.name,city:n.city||'',phone:n.phone||'',fee:Number(n.default_fee),reg:Number(n.registration_fee),trial:n.trial_ends_at,paid:n.paid_until}:{}}catch(e){S.cfg={}}
+  S.team=[];if(isMgr()){try{S.team=ok(await sb.from('profiles').select('*'))}catch(e){}}
+  await loadDay();await loadWeek();
+}
+async function safe(fn,okMsg){try{await fn();if(okMsg)toast(okMsg);return true}catch(e){onErr(e);return false}}
+function subDay(){loadDay().then(()=>draw(true))}
+function subWeek(){loadWeek().then(()=>draw(true))}
+
+/* ---------- files ---------- */
+async function saveFile(filename,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.csv')?'text/csv;charset=utf-8':'text/html;charset=utf-8'}));a.download=filename;document.body.appendChild(a);a.click();a.remove()}
+const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const csv=rows=>'\uFEFF'+rows.map(r=>r.map(cell).join(';')).join('\r\n');
+function receiptHTML(i){const k=kid(i.childId)||{},c=S.cfg,no=String(i.id).slice(0,8).toUpperCase(),row=(a,b)=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`;
+  return `<!DOCTYPE html><html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}"><head><meta charset="utf-8"><title>${esc(t('rcptT'))} ${esc(no)}</title><style>body{font-family:Tahoma,Arial,sans-serif;color:#111;max-width:640px;margin:32px auto;padding:0 20px}h1{font-size:22px;margin:0}header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #111;padding-bottom:12px}table{width:100%;border-collapse:collapse;margin:24px 0}th,td{text-align:start;padding:10px 8px;border-bottom:1px solid #ccc}th{width:40%;color:#555;font-weight:normal}.amt{font-size:26px;font-weight:bold}.sig{margin-top:60px;display:flex;justify-content:flex-end}.sig div{width:220px;border-top:1px solid #111;padding-top:6px;text-align:center}.hint{color:#777;font-size:12px;margin-top:40px}@media print{.hint{display:none}}</style></head><body>
+<header><div><h1>${esc(c.name||'')}</h1><div>${esc([c.city,c.phone].filter(Boolean).join(' · '))}</div></div><div><b>${esc(t('rcptT'))}</b><br>${esc(t('rno'))}: ${esc(no)}</div></header>
+<table>${row(t('recv'),k.parent||'')}${row(t('name'),k.name||'')}${row(t('cls'),clsName(k.classId))}${row(t('forM'),mLabel(i.month))}${row(t('method'),t(i.method||'cash'))}${row(t('date'),dmy(i.paidOn))}<tr><th>${esc(t('amount'))}</th><td class="amt">${esc(money(i.amount))}</td></tr></table>
+<div class="sig"><div>${esc(t('sign'))}</div></div><p class="hint">${esc(t('printHint'))}</p></body></html>`}
+
+/* ---------- helpers ---------- */
+const act=()=>S.children.filter(c=>c.active!==false).sort((a,b)=>String(a.name).localeCompare(String(b.name),lang));
+const kid=id=>S.children.find(c=>c.id===id);
+const clsOf=id=>S.classes.find(c=>c.id===id);
+const clsName=id=>{const c=clsOf(id);return c?c.name:'—'};
+const feeOf=c=>Number(c.fee)||Number((clsOf(c.classId)||{}).fee)||Number(S.cfg.fee)||0;
+const picks=c=>String(c.pickup||'').split('\n').map(s=>s.trim()).filter(Boolean);
+function ageOf(b){if(!b)return'—';const d=parseD(b),n=new Date();let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;if(m<0)m=0;const y=Math.floor(m/12);return (y?y+' '+t('y')+' ':'')+(m%12)+' '+t('mo')}
+const stOf=id=>(S.att[id]||{}).s||'';
+const unpaidInv=()=>S.invoices.filter(i=>!i.paid);
+const sum=(a,f)=>a.reduce((s,x)=>s+(Number(f(x))||0),0);
+const revOf=m=>sum(S.invoices.filter(i=>i.paid&&String(i.paidOn||'').startsWith(m)),i=>i.amount);
+const expOf=m=>sum(S.expenses.filter(e=>String(e.date||'').startsWith(m)),e=>e.amount);
+function toast(msg){const e=$('#toast');e.textContent=msg;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3200)}
+const head=(h,sub,acts)=>`<div class="head"><div><h1>${esc(h)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div><div class="acts">${acts||''}</div></div>`;
+const btn=(a,label,cls,extra)=>`<button class="btn ${cls||''}" data-a="${a}" ${extra||''}>${esc(label)}</button>`;
+const opt=(v,l,cur)=>`<option value="${esc(v)}" ${String(v)===String(cur??'')?'selected':''}>${esc(l)}</option>`;
+const clsOpts=cur=>S.classes.map(c=>opt(c.id,c.name,cur)).join('');
+
+/* ---------- views ---------- */
+const V={
+home(){
+  const m=today().slice(0,7),kids=act(),pres=kids.filter(c=>['p','l'].includes((S.att[c.id]||{}).s)&&day===today()),abs=kids.filter(c=>stOf(c.id)==='a'&&day===today());
+  const un=unpaidInv(),rev=revOf(m),ex=expOf(m),pr=rev-ex;
+  const al=[];
+  if(un.length)al.push(['bad',t('aUnpaid'),un.length+' '+t('inv')+' · '+money(sum(un,i=>i.amount)),'finance']);
+  const alg=pres.filter(c=>c.allergy);if(alg.length)al.push(['bad',t('aAllergy'),alg.map(c=>c.name+' ('+c.allergy+')').join('، '),'children']);
+  const np=kids.filter(c=>!picks(c).length);if(np.length)al.push(['',t('aPick'),np.map(c=>c.name).join('، '),'children']);
+  const nd=kids.filter(c=>!c.docsOk);if(nd.length)al.push(['',t('aDocs'),nd.map(c=>c.name).join('، '),'children']);
+  const ms=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);ms.push(iso(d).slice(0,7))}
+  const data=ms.map(x=>[revOf(x),expOf(x)]),mx=Math.max(1,...data.flat());
+  const di=(parseD(today()).getDay()+6)%7,pg=(week===monday(today())&&di<5)?(S.prog['d'+di]||{}):{};
+  const rows=['b','l','s','a'].filter(r=>pg[r]);
+  const hr=new Date().getHours();
+  return head(t(hr<12?'hi_m':hr<18?'hi_a':'hi_e'),new Intl.DateTimeFormat(lang==='ar'?'ar-MA':'fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()),'')+
+  `<div class="kpis">
+    <div class="kpi"><span>${t('children')}</span><b>${kids.length}</b><small>${S.classes.length} ${t('classes')}</small></div>
+    <div class="kpi"><span>${t('present')}</span><b>${pres.length}</b><small>${t('absent')}: ${abs.length}</small></div>
+    ${seesMoney()?`<div class="kpi"><span>${t('revM')}</span><b>${num(rev)}</b><small>${t('dh')}</small></div>
+    <div class="kpi ${un.length?'neg':''}"><span>${t('unpaid')}</span><b>${num(sum(un,i=>i.amount))}</b><small>${un.length} ${t('inv')}</small></div>
+    <div class="kpi ${pr<0?'neg':'pos'}"><span>${t('profit')}</span><b>${num(pr)}</b><small>${t('expM')}: ${num(ex)}</small></div>`:''}
+  </div>
+  <div class="cols">
+    <div class="card"><h2>${t('alerts')}</h2>${al.length?al.map(a=>`<div class="alert ${a[0]}"><i></i><div><b>${esc(a[1])}</b><small>${esc(a[2])}</small></div>${(allowed().includes(a[3])?btn('go',t('see'),'sm','data-v="'+a[3]+'"'):'')}</div>`).join(''):`<p class="empty">${t('noAlerts')}</p>`}</div>
+    ${seesMoney()?`<div class="card"><h2>${t('chart')}</h2><div class="chart">${data.map(d=>`<div class="m"><span class="in" style="height:${Math.round(d[0]/mx*100)}%" title="${esc(money(d[0]))}"></span><span class="out" style="height:${Math.round(d[1]/mx*100)}%" title="${esc(money(d[1]))}"></span></div>`).join('')}</div>
+      <div class="cx">${ms.map(x=>`<span>${esc(mLabel(x,true))}</span>`).join('')}</div>
+      <div class="lg"><span><i style="background:var(--accent)"></i>${t('rev')}</span><span><i style="background:var(--sun)"></i>${t('exp')}</span></div></div>`:''}
+    <div class="card"><h2>${t('todayProg')}</h2>${rows.length?rows.map(r=>`<div class="kv" style="padding:6px 0"><span>${t('r_'+r)}</span><b style="color:var(--ink)">${esc(pg[r])}</b></div>`).join(''):`<p class="empty">${t('noProg')}</p>`}</div>
+  </div>`;
+},
+children(){
+  return head(t('children'),act().length+' '+t('enrolled'),(dl?btn('xKids',t('xls')):'')+btn('addKid',t('addKid'),'pri'))+
+  `<div class="bar"><input id="q" type="search" placeholder="${t('search')}" value="${esc(q)}" aria-label="${t('search')}">
+   <select id="fcls" data-c="fcls" aria-label="${t('cls')}">${opt('',t('allCls'),fcls)}${clsOpts(fcls)}</select>
+   <label><input type="checkbox" id="arch" data-c="arch" ${showArch?'checked':''}> ${t('archived')}</label></div>
+   <div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('age')}</th><th>${t('cls')}</th><th>${t('parent')}</th><th>${t('allergy')}</th><th>${t('file')}</th></tr></thead><tbody id="rows">${kidRows()}</tbody></table></div>`;
+},
+attendance(){
+  const kids=act(),c={p:0,l:0,a:0,u:0};kids.forEach(k=>{c[stOf(k.id)||'u']++});
+  return head(t('attendance'),dmy(day),`<input type="date" id="day" data-c="day" value="${day}" aria-label="${t('date')}">`+btn('allP',t('allPresent'),'pri'))+
+  `<div class="note">${t('checkId')}</div>
+  <div class="kpis"><div class="kpi"><span>${t('st_p')}</span><b>${c.p}</b></div><div class="kpi"><span>${t('st_l')}</span><b>${c.l}</b></div><div class="kpi"><span>${t('st_a')}</span><b>${c.a}</b></div><div class="kpi"><span>${t('unmarked')}</span><b>${c.u}</b></div></div>`+
+  (kids.length?`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('status')}</th><th>${t('arr')}</th><th>${t('dep')}</th><th>${t('by')}</th></tr></thead><tbody>${kids.map(k=>{const a=S.att[k.id]||{},s=a.s||'';
+    return `<tr><td><b>${esc(k.name)}</b><small>${esc(clsName(k.classId))}${k.allergy?' · '+esc(k.allergy):''}</small></td>
+    <td><div class="seg">${[['p','ok'],['l','warn'],['a','no']].map(x=>`<button class="btn sm ${s===x[0]?'on '+x[1]:''}" data-a="att" data-id="${esc(k.id)}" data-s="${x[0]}" aria-pressed="${s===x[0]}">${t('st_'+x[0])}</button>`).join('')}</div></td>
+    <td class="n">${esc(a.in||'—')}</td><td class="n">${a.out?esc(a.out):(s==='p'||s==='l'?btn('exit',t('dep'),'sm','data-id="'+esc(k.id)+'"'):'—')}</td><td>${esc(a.by||'—')}</td></tr>`}).join('')}</tbody></table></div>`:`<div class="card empty">${t('noKids')}</div>`);
+},
+journal(){
+  const kids=act().filter(k=>['p','l'].includes(stOf(k.id)));
+  const sel=(id,f,keys,cur)=>`<select data-c="jr" data-id="${esc(id)}" data-f="${f}" aria-label="${t(f==='m'?'meal':f==='n'?'nap':'mood')}">${opt('','—',cur)}${keys.map(k=>opt(k,t(f+'_'+k),cur)).join('')}</select>`;
+  return head(t('journal'),dmy(day),`<input type="date" id="day" data-c="day" value="${day}" aria-label="${t('date')}">`+(kids.length?btn('pubAll',t('pubAll'),'pri'):''))+
+  (kids.length?`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('meal')}</th><th>${t('nap')}</th><th>${t('mood')}</th><th>${t('remark')}</th><th></th></tr></thead><tbody>${kids.map(k=>{const j=S.jr[k.id]||{};
+    return `<tr><td><b>${esc(k.name)}</b><small>${esc(clsName(k.classId))}</small></td><td>${sel(k.id,'m',['all','half','few','no'],j.m)}</td><td>${sel(k.id,'n',['yes','short','no'],j.n)}</td><td>${sel(k.id,'h',['happy','calm','tired','sad'],j.h)}</td>
+    <td><input type="text" data-c="jr" data-id="${esc(k.id)}" data-f="r" value="${esc(j.r||'')}" aria-label="${t('remark')}"></td>
+    <td>${j.pub?`<span class="pill ok">${t('pubd')}</span>`:btn('pub',t('pub'),'sm','data-id="'+esc(k.id)+'"')}</td></tr>`}).join('')}</tbody></table></div>`:`<div class="card empty">${t('jrHint')}</div>`);
+},
+classes(){
+  return head(t('classes'),'',btn('addCls',t('addCls'),'pri'))+
+  (S.classes.length?`<div class="grid2">${S.classes.map(c=>{const n=act().filter(k=>k.classId===c.id).length,cap=Number(c.cap)||0,p=cap?Math.min(100,Math.round(n/cap*100)):0;
+    return `<div class="card"><h2>${esc(c.name)}</h2><div class="kv"><span>${t('ageR')}</span><span>${esc(c.ageR||'—')}</span></div><div class="meter"><i style="width:${p}%"></i></div>
+    <div class="kv"><span>${n} / ${cap} ${t('places')}</span><span>${p}%</span></div><div class="kv"><span>${t('fee')}</span><span>${esc(money(c.fee))}</span></div>
+    <div style="margin-top:10px">${btn('editCls',t('edit'),'sm','data-id="'+esc(c.id)+'"')}</div></div>`}).join('')}</div>`:`<div class="card empty">${t('noCls')}</div>`);
+},
+program(){
+  return head(t('program'),t('week')+' '+dmy(week),btn('wk',t('prev'),'','data-n="-7"')+btn('wk',t('thisW'),'','data-n="0"')+btn('wk',t('next'),'','data-n="7"'))+
+  `<div class="tw"><table><thead><tr><th></th>${[0,1,2,3,4].map(i=>`<th>${t('d'+i)}<br>${dmy(addDays(week,i)).slice(0,5)}</th>`).join('')}</tr></thead><tbody>${['b','l','s','a'].map(r=>`<tr><th>${t('r_'+r)}</th>${[0,1,2,3,4].map(i=>`<td><input type="text" data-c="prog" data-d="d${i}" data-r="${r}" value="${esc((S.prog['d'+i]||{})[r]||'')}" aria-label="${t('r_'+r)} ${t('d'+i)}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+},
+finance(){
+  const rev=revOf(finM),ex=expOf(finM),un=unpaidInv();
+  const inv=S.invoices.filter(i=>i.month===finM).sort((a,b)=>String((kid(a.childId)||{}).name).localeCompare(String((kid(b.childId)||{}).name),lang));
+  const exps=S.expenses.filter(e=>String(e.date||'').startsWith(finM)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  return head(t('finance'),mLabel(finM),`<input type="month" id="finM" data-c="finM" value="${finM}" aria-label="${t('month')}">`+(dl?btn(finTab==='inv'?'xInv':'xExp',t('xls')):'')+(finTab==='inv'?btn('gen',t('gen'),'pri'):btn('addExp',t('addExp'),'pri')))+
+  `<div class="kpis"><div class="kpi"><span>${t('revM')}</span><b>${num(rev)}</b><small>${t('dh')}</small></div><div class="kpi"><span>${t('expM')}</span><b>${num(ex)}</b><small>${t('dh')}</small></div>
+   <div class="kpi ${rev-ex<0?'neg':'pos'}"><span>${t('profit')}</span><b>${num(rev-ex)}</b><small>${t('dh')}</small></div><div class="kpi ${un.length?'neg':''}"><span>${t('unpaid')}</span><b>${num(sum(un,i=>i.amount))}</b><small>${un.length} ${t('inv')}</small></div></div>
+   <div class="bar">${btn('ftab',t('invoices'),finTab==='inv'?'on':'','data-t="inv"')}${btn('ftab',t('expenses'),finTab==='exp'?'on':'','data-t="exp"')}</div>`+
+  (finTab==='inv'?(inv.length?`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('parent')}</th><th>${t('amount')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${inv.map(i=>{const k=kid(i.childId)||{};
+     return `<tr><td><b>${esc(k.name||'—')}</b><small>${esc(clsName(k.classId))}</small></td><td>${esc(k.parent||'')}<small>${esc(k.phone||'')}</small></td><td class="n">${esc(money(i.amount))}</td>
+     <td>${i.paid?`<span class="pill ok">${t('paid')}</span><small>${dmy(i.paidOn)} · ${esc(t(i.method||'cash'))}</small>`:`<span class="pill bad">${t('due')}</span>`}</td>
+     <td><div class="seg">${i.paid?(dl?btn('rcpt',t('rcpt'),'sm pri','data-id="'+esc(i.id)+'"'):'')+btn('unpay',t('unpay'),'sm','data-id="'+esc(i.id)+'"'):btn('pay',t('pay'),'sm pri','data-id="'+esc(i.id)+'"')}</div></td></tr>`}).join('')}</tbody></table></div>`:`<div class="card empty">${t('noInv')}</div>`)
+   :(exps.length?`<div class="tw"><table><thead><tr><th>${t('date')}</th><th>${t('label')}</th><th>${t('cat')}</th><th>${t('amount')}</th></tr></thead><tbody>${exps.map(e=>`<tr data-a="editExp" data-id="${esc(e.id)}" tabindex="0"><td class="n">${dmy(e.date)}</td><td>${esc(e.label)}</td><td>${esc(t('c_'+(e.cat||'oth')))}</td><td class="n">${esc(money(e.amount))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="card empty">${t('noExp')}</div>`));
+},
+staff(){
+  return head(t('staff'),t('payroll')+': '+money(sum(S.staff,s=>s.salary)),btn('addStaff',t('addStaff'),'pri'))+
+  (S.staff.length?`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('job')}</th><th>${t('phone')}</th><th>${t('salary')}</th></tr></thead><tbody>${S.staff.map(s=>`<tr data-a="editStaff" data-id="${esc(s.id)}" tabindex="0"><td><b>${esc(s.name)}</b></td><td>${esc(s.job||'')}</td><td class="n">${esc(s.phone||'')}</td><td class="n">${esc(money(s.salary))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="card empty">${t('noStaff')}</div>`);
+},
+news(){
+  const l=S.news.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  return head(t('news'),'',btn('addNews',t('addNews'),'pri'))+`<div class="card">${l.length?l.map(n=>`<div class="news"><time>${dmy(n.date).slice(0,5)}</time><div><h3>${esc(n.title)}</h3><p>${esc(n.text||'')}</p></div>${btn('editNews',t('edit'),'sm','data-id="'+esc(n.id)+'"')}</div>`).join(''):`<p class="empty">${t('noNews')}</p>`}</div>`;
+},
+setup(){
+  const c=S.cfg,hasDemo=VIEWSDATA().some(x=>x.demo);
+  return head(t('setup'),'')+`<div class="cols"><div class="card"><form id="cfg"><div class="fg">
+    <label>${t('nursery')}<input id="s_name" type="text" value="${esc(c.name||'')}"></label><label>${t('city')}<input id="s_city" type="text" value="${esc(c.city||'')}"></label>
+    <label>${t('phone')}<input id="s_phone" type="tel" value="${esc(c.phone||'')}"></label><label>${t('feeDef')}<input id="s_fee" type="number" min="0" step="1" value="${esc(c.fee||'')}"></label>
+    <label>${t('regFee')}<input id="s_reg" type="number" min="0" step="1" value="${esc(c.reg||'')}"></label></div><div class="fb" style="margin-top:14px"><button class="btn pri" type="submit">${t('saveSet')}</button></div></form></div>
+    <div class="card"><h2>${t('privT')}</h2><p>${t('privP')}</p>${hasDemo?`<h2 style="margin-top:16px">${t('demoT')}</h2><p>${t('demoP')}</p><div style="margin-top:10px">${btn('wipe',wipeArmed?t('wipe2'):t('wipe'),'bad')}</div>`:''}</div></div>`;
+}
+};
+V.team=function(){
+  return head(t('team'),t('memHint'),me.role==='admin'?btn('addMem',t('addMem'),'pri'):'')+
+  `<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('role')}</th><th>${t('phone')}</th><th></th></tr></thead><tbody>${S.team.map(p=>`<tr><td><b>${esc(p.full_name)}</b></td><td><span class="pill ${p.role==='admin'?'ok':'mut'}">${t('r_'+p.role)}</span></td><td class="n">${esc(p.phone||'')}</td>
+   <td>${p.role==='parent'?btn('linkKids',t('linkKids'),'sm','data-id="'+esc(p.id)+'"'):p.role==='educator'?btn('linkCls',t('linkCls'),'sm','data-id="'+esc(p.id)+'"'):''}</td></tr>`).join('')}</tbody></table></div>`;
+};
+V.family=function(){
+  const kids=S.children;
+  if(!kids.length)return head(t('family'),'')+`<div class="card empty">${t('noFam')}</div>`;
+  return head(t('family'),dmy(day),`<input type="date" id="day" data-c="day" value="${day}" aria-label="${t('date')}">`)+`<div class="cols">${kids.map(k=>{const a=S.att[k.id]||{},j=S.jr[k.id],inv=S.invoices.filter(i=>i.childId===k.id).sort((x,y)=>String(y.month).localeCompare(String(x.month)));
+    return `<div class="card"><h2>${esc(k.name)}</h2><div class="kv"><span>${t('cls')}</span><span>${esc(clsName(k.classId))}</span></div>
+    <div class="kv"><span>${t('attendance')}</span><span>${a.s?`<span class="pill ${a.s==='a'?'bad':a.s==='l'?'warn':'ok'}">${t('st_'+a.s)}</span> ${esc(a.in||'')}${a.out?' → '+esc(a.out):''}`:'—'}</span></div>
+    <h3 style="margin-top:12px">${t('journal')}</h3>${j?`<div class="kv"><span>${t('meal')}</span><span>${j.m?t('m_'+j.m):'—'}</span></div><div class="kv"><span>${t('nap')}</span><span>${j.n?t('n_'+j.n):'—'}</span></div><div class="kv"><span>${t('mood')}</span><span>${j.h?t('h_'+j.h):'—'}</span></div>${j.r?`<p style="margin-top:6px">${esc(j.r)}</p>`:''}`:`<p class="kv">${t('noJr')}</p>`}
+    <h3 style="margin-top:12px">${t('invoices')}</h3>${inv.length?inv.map(i=>`<div class="kv" style="padding:4px 0"><span>${esc(mLabel(i.month))}</span><span>${esc(money(i.amount))} <span class="pill ${i.paid?'ok':'bad'}">${t(i.paid?'paid':'due')}</span></span></div>`).join(''):'<p class="kv">—</p>'}</div>`}).join('')}</div>`;
+};
+function authHTML(){return `<div class="auth"><div class="brand" style="margin-bottom:18px"><div class="mark">ر</div><div><b style="color:var(--ink)">روضتي Rawdati</b><small style="color:var(--muted)">${t('appSub')}</small></div></div>
+  <form id="auth" class="card"><h2>${t(authMode==='in'?'login':'signup')}</h2>${authMsg?`<p class="note warn" style="margin:0">${esc(authMsg)}</p>`:''}
+  <label>${t('email')}<input id="a_email" type="email" autocomplete="username" required></label><label>${t('pw')}<input id="a_pw" type="password" autocomplete="${authMode==='in'?'current-password':'new-password'}" minlength="8" required></label>
+  <button class="btn pri" type="submit">${t(authMode==='in'?'login':'signup')}</button><button class="btn" type="button" data-a="amode">${t(authMode==='in'?'toSignup':'toLogin')}</button></form>
+  <div class="bar" style="margin-top:14px;justify-content:center"><button class="btn sm" data-a="lang" data-l="ar">العربية</button><button class="btn sm" data-a="lang" data-l="fr">Français</button></div></div>`}
+function onbHTML(){return `<div class="auth"><form id="onb" class="card"><h2>${t('onbNew')}</h2>${authMsg?`<p class="note warn" style="margin:0">${esc(authMsg)}</p>`:''}<p>${t('onbP')}</p>
+  <label>${t('nursery')}<input id="o_n" type="text" required></label><label>${t('yourName')}<input id="o_me" type="text" required></label><button class="btn pri" type="submit">${t('create')}</button></form>
+  <div class="card" style="margin-top:14px"><p>${t('onbWait')}</p><p><b>${esc(user?user.email:'')}</b></p><div style="margin-top:10px">${btn('logout',t('logout'))}</div></div></div>`}
+function licence(){const c=S.cfg;if(!c.trial)return'';const paid=c.paid&&c.paid>=today(),left=Math.ceil((new Date(c.trial)-new Date())/864e5);
+  if(paid)return'';if(left>0)return isMgr()?`<div class="note">${t('trialLeft')}: <b>${left}</b></div>`:'';return `<div class="note warn">${t('expired')}</div>`}
+const VIEWSDATA=()=>[].concat(S.children,S.classes,S.invoices,S.expenses,S.staff,S.news);
+function kidRows(){
+  const s=q.trim().toLowerCase();
+  const l=S.children.filter(c=>(showArch||c.active!==false)&&(!fcls||c.classId===fcls)&&(!s||(String(c.name)+' '+String(c.parent)+' '+String(c.phone)).toLowerCase().includes(s))).sort((a,b)=>String(a.name).localeCompare(String(b.name),lang));
+  if(!l.length)return `<tr><td colspan="6" class="empty">${t('noKids')}</td></tr>`;
+  return l.map(c=>`<tr data-a="editKid" data-id="${esc(c.id)}" tabindex="0"><td><b>${esc(c.name)}</b>${c.active===false?` <span class="pill mut">${t('arch')}</span>`:''}</td><td class="n">${esc(ageOf(c.birth))}</td><td>${esc(clsName(c.classId))}</td>
+    <td>${esc(c.parent||'')}<small>${esc(c.phone||'')}</small></td><td>${c.allergy?`<span class="pill bad">${esc(c.allergy)}</span>`:'—'}</td><td><span class="pill ${c.docsOk?'ok':'warn'}">${t(c.docsOk?'complete':'incomplete')}</span></td></tr>`).join('');
+}
+
+/* ---------- render ---------- */
+function typing(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('#main')&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&['text','search','tel','number'].includes(a.type))))}
+function draw(force){
+  if(!force&&typing()){dirty=true;return}
+  dirty=false;
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.body.className=stage==='app'?'':'guest';
+  if(stage!=='app'){$('#main').innerHTML=stage==='auth'?authHTML():stage==='onboard'?onbHTML():`<p class="empty">${t('loading')}</p>`;document.querySelectorAll('[data-a="lang"]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));return}
+  $('#bname').textContent=S.cfg.name||'روضتي Rawdati';$('#bsub').textContent=t('appSub');
+  const un=unpaidInv().length;
+  const al=allowed(),nb=v=>al.includes(v)?`<button data-a="go" data-v="${v}" ${v===view?'aria-current="page"':''}><span>${t(v)}</span>${v==='finance'&&un?`<span class="bdg">${un}</span>`:''}</button>`:'';
+  const grp=(k,vs)=>{const h=vs.map(nb).join('');return h?`<h4>${t(k)}</h4>`+h:''};
+  $('#nav').innerHTML=nb('home')+nb('family')+grp('g_day',['children','attendance','journal','classes','program'])+grp('g_mng',['finance','staff','news'])+grp('g_sys',['team','setup']);
+  $('#me').innerHTML=`<b>${esc(me.full_name)}</b><span>${t('r_'+me.role)}</span>`+btn('logout',t('logout'),'sm');
+  $('#qa').hidden=!al.includes('attendance');$('#gq').hidden=!al.includes('children');
+  const g=$('#gq');g.placeholder=t('gsearch');g.setAttribute('aria-label',t('gsearch'));if(document.activeElement!==g)g.value=q;
+  $('#qa').textContent=t('doAtt');$('#who').textContent=(S.cfg.name||'')+' · '+dmy(today());
+  document.querySelectorAll('[data-a="lang"]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  let top='';
+  top+=licence();
+  if(S.slow)top+=`<div class="note warn">${t('slow')}</div>`;
+  if(S.ready&&view!=='setup'&&VIEWSDATA().some(x=>x.demo))top+=`<div class="note">${t('demoBar')}</div>`;
+  $('#main').innerHTML=top+(S.ready?V[view]():`<p class="empty">${t('loading')}</p>`);
+}
+function go(v){view=allowed().includes(v)?v:allowed()[0];wipeArmed=false;try{if(location.hash!=='#'+view)location.hash=view}catch(e){}draw(true);$('#main').scrollTop=0}
+
+/* ---------- forms ---------- */
+function fieldHTML(f,v){
+  const id='f_'+f.k;
+  if(f.type==='note')return `<p class="note warn w" style="grid-column:1/-1;margin:0">${esc(f.label)}</p>`;
+  if(f.type==='check')return `<label class="ck w"><input type="checkbox" id="${id}" ${v?'checked':''}> ${esc(f.label)}</label>`;
+  if(f.type==='select')return `<label>${esc(f.label)}<select id="${id}">${f.opts.map(o=>opt(o[0],o[1],v)).join('')}</select></label>`;
+  if(f.type==='area')return `<label class="w">${esc(f.label)}<textarea id="${id}">${esc(v||'')}</textarea></label>`;
+  return `<label class="${f.wide?'w':''}">${esc(f.label)}<input id="${id}" type="${f.type||'text'}" ${f.type==='number'?'min="0" step="any"':''} value="${esc(v??'')}"></label>`;
+}
+function openForm(title,fields,vals,onSave,onDel){
+  formCb={fields,onSave,onDel,armed:false};
+  $('#dlg').innerHTML=`<form id="f"><h2>${esc(title)}</h2><div class="fg">${fields.map(f=>fieldHTML(f,(vals||{})[f.k])).join('')}</div>
+   <div class="fb">${onDel?btn('fdel',t('del'),'bad','type="button"'):''}<span class="sp"></span>${btn('fclose',t('cancel'),'','type="button"')}<button class="btn pri" type="submit">${t('save')}</button></div></form>`;
+  $('#dlg').showModal();
+}
+function closeForm(){formCb=null;const d=$('#dlg');if(d.open)d.close()}
+function readForm(){const o={};for(const f of formCb.fields){if(f.type==='note')continue;const e=$('#f_'+f.k);o[f.k]=f.type==='check'?e.checked:f.type==='number'?(parseFloat(e.value)||0):e.value.trim();if(f.req&&!o[f.k]){toast(t('need')+f.label);e.focus();return null}}return o}
+
+const kidFields=()=>[{k:'name',label:t('name'),req:1},{k:'birth',label:t('birth'),type:'date'},{k:'classId',label:t('cls'),type:'select',opts:[['','—']].concat(S.classes.map(c=>[c.id,c.name]))},
+  {k:'parent',label:t('parent')},{k:'phone',label:t('phone'),type:'tel'},{k:'allergy',label:t('allergy')},{k:'fee',label:t('feeOwn'),type:'number'},
+  {k:'pickup',label:t('pickup'),type:'area'},{k:'docsOk',label:t('docsOk'),type:'check'},{k:'active',label:t('active'),type:'check'}];
+function crud(col,prefix,title,fields,rec,defaults){
+  const id=rec?rec.id:uid(prefix);
+  openForm(title,fields,rec||defaults||{},async v=>{const body=Object.assign({},rec||{},v);if(await safe(()=>Store.put(col,id,body),t('saved')))closeForm()},
+    rec?async()=>{if(await safe(()=>Store.del(col,id)))closeForm()}:null);
+}
+
+/* ---------- actions ---------- */
+const A={
+go:d=>go(d.v),
+lang:d=>{lang=d.l;try{localStorage.setItem('rw_lang',lang)}catch(e){}draw(true)},
+addKid:()=>crud('children','k',t('addKid'),kidFields(),null,{active:true,classId:fcls}),
+editKid:d=>crud('children','k',t('editKid'),kidFields(),kid(d.id)),
+addCls:()=>crud('classes','c',t('addCls'),clsFields()),
+editCls:d=>crud('classes','c',t('editCls'),clsFields(),clsOf(d.id)),
+addStaff:()=>crud('staff','s',t('addStaff'),staffFields()),
+editStaff:d=>crud('staff','s',t('staff'),staffFields(),S.staff.find(x=>x.id===d.id)),
+addNews:()=>crud('news','n',t('addNews'),newsFields(),null,{date:today()}),
+editNews:d=>crud('news','n',t('news'),newsFields(),S.news.find(x=>x.id===d.id)),
+addExp:()=>crud('expenses','e',t('addExp'),expFields(),null,{date:today(),cat:'oth'}),
+editExp:d=>crud('expenses','e',t('expenses'),expFields(),S.expenses.find(x=>x.id===d.id)),
+ftab:d=>{finTab=d.t;draw(true)},
+wk:d=>{week=d.n==='0'?monday(today()):addDays(week,Number(d.n));subWeek();draw(true)},
+att:d=>{const cur=S.att[d.id]||{};if(cur.s===d.s)return;setAtt(d.id,d.s==='a'?{s:'a',in:'',out:'',by:''}:{s:d.s,in:cur.in||nowHM(),out:cur.out||'',by:cur.by||''})},
+allP:async()=>{const rows=act().filter(k=>!(S.att[k.id]||{}).s).map(k=>attRow(k.id,{s:'p',in:nowHM()}));if(rows.length)await safe(async()=>{ok(await sb.from('attendance').upsert(rows));await loadDay();draw()},t('saved'))},
+exit:d=>{const k=kid(d.id);if(!k)return;const ps=picks(k),opts=[].concat(k.parent?[[k.parent,k.parent+' ('+t('parent')+')']]:[],ps.map(p=>[p,p]),[['',t('other')]]);
+  openForm(t('exit')+' · '+k.name,[{type:'note',k:'_',label:ps.length?t('checkId'):t('noAuth')},{k:'by',label:t('by'),type:'select',opts},{k:'other',label:t('other')}],{by:opts[0][0]},
+  async v=>{const by=v.by||v.other;if(!by){toast(t('need')+t('by'));return}if(await setAtt(d.id,{out:nowHM(),by}))closeForm()})},
+gen:async()=>{let n=0;const ok=await safe(async()=>{for(const c of act()){if(S.invoices.some(i=>i.childId===c.id&&i.month===finM))continue;const a=feeOf(c);if(!a)continue;await Store.put('invoices',uid(),{childId:c.id,month:finM,amount:a,paid:false});n++}});if(ok)toast(t('genDone')+' '+n)},
+pay:d=>{const i=S.invoices.find(x=>x.id===d.id);if(!i)return;const k=kid(i.childId)||{};
+  openForm(t('pay')+' · '+(k.name||'')+' · '+money(i.amount),[{k:'method',label:t('method'),type:'select',opts:[['cash',t('cash')],['transfer',t('transfer')],['cheque',t('cheque')]]},{k:'paidOn',label:t('date'),type:'date',req:1}],{method:'cash',paidOn:today()},
+  async v=>{if(await safe(()=>Store.put('invoices',i.id,Object.assign({},i,{paid:true},v)),t('saved')))closeForm()})},
+unpay:d=>{const i=S.invoices.find(x=>x.id===d.id);if(i)safe(()=>Store.put('invoices',i.id,Object.assign({},i,{paid:false,paidOn:'',method:''})),t('saved'))},
+amode:()=>{authMode=authMode==='in'?'up':'in';authMsg='';draw(true)},
+logout:async()=>{try{await sb.auth.signOut()}catch(e){}me=null;user=null;stage='auth';authMode='in';authMsg='';draw(true)},
+pub:d=>saveJr(d.id,{pub:true}),
+pubAll:async()=>{const rows=act().filter(k=>['p','l'].includes(stOf(k.id))).map(k=>jrRow(k.id,Object.assign({},S.jr[k.id]||{},{pub:true})));if(rows.length)await safe(async()=>{ok(await sb.from('journal').upsert(rows));await loadDay();draw()},t('saved'))},
+addMem:()=>openForm(t('addMem'),[{type:'note',k:'_',label:t('memHint')},{k:'email',label:t('email'),type:'email',req:1},{k:'name',label:t('name'),req:1},{k:'role',label:t('role'),type:'select',opts:['director','educator','accountant','parent'].map(r=>[r,t('r_'+r)])}],{role:'parent'},
+  async v=>{if(await safe(async()=>{ok(await sb.rpc('add_member',{member_email:v.email,member_role:v.role,member_name:v.name}));S.team=ok(await sb.from('profiles').select('*'));draw()},t('saved')))closeForm()}),
+linkKids:d=>linkDlg(d.id,'child_parents','child_id',act().map(k=>[k.id,k.name]),t('linkKids')),
+linkCls:d=>linkDlg(d.id,'educator_classes','class_id',S.classes.map(c=>[c.id,c.name]),t('linkCls')),
+fclose:()=>closeForm(),
+fdel:async()=>{if(!formCb||!formCb.onDel)return;if(!formCb.armed){formCb.armed=true;const b=$('[data-a="fdel"]');if(b)b.textContent=t('wipe2');return}await formCb.onDel()}
+};
+const clsFields=()=>[{k:'name',label:t('name'),req:1},{k:'ageR',label:t('ageR')},{k:'cap',label:t('cap'),type:'number'},{k:'fee',label:t('fee'),type:'number'}];
+const staffFields=()=>[{k:'name',label:t('name'),req:1},{k:'job',label:t('job')},{k:'phone',label:t('phone'),type:'tel'},{k:'salary',label:t('salary'),type:'number'}];
+const newsFields=()=>[{k:'title',label:t('title'),req:1,wide:1},{k:'date',label:t('date'),type:'date',req:1},{k:'text',label:t('text'),type:'area'}];
+const expFields=()=>[{k:'label',label:t('label'),req:1,wide:1},{k:'cat',label:t('cat'),type:'select',opts:['sal','rent','food','util','sup','oth'].map(c=>[c,t('c_'+c)])},{k:'amount',label:t('amount'),type:'number',req:1},{k:'date',label:t('date'),type:'date',req:1}];
+async function setAtt(id,patch){const a=Object.assign({},S.att[id]||{},patch);return safe(async()=>{ok(await sb.from('attendance').upsert(attRow(id,a)));await loadDay();draw()})}
+async function linkDlg(pid,table,col,items,title){let cur=[];try{cur=ok(await sb.from(table).select('*').eq('profile_id',pid)).map(r=>r[col])}catch(e){onErr(e);return}
+  const p=S.team.find(x=>x.id===pid)||{};const vals={};items.forEach((it,i)=>{vals['i'+i]=cur.includes(it[0])});
+  openForm(title+' · '+(p.full_name||''),items.map((it,i)=>({k:'i'+i,label:it[1],type:'check'})),vals,async v=>{const sel=items.filter((it,i)=>v['i'+i]).map(it=>it[0]);
+    if(await safe(async()=>{ok(await sb.from(table).delete().eq('profile_id',pid));if(sel.length)ok(await sb.from(table).insert(sel.map(x=>({profile_id:pid,[col]:x}))))},t('saved')))closeForm()})}
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||!A[el.dataset.a])return;if(el.tagName==='TR'&&e.target.closest('button'))return;A[el.dataset.a](el.dataset)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='TR'&&e.target.dataset.a)A[e.target.dataset.a](e.target.dataset)});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;const r=$('#rows');if(r)r.innerHTML=kidRows();$('#gq').value=q}
+  else if(e.target.id==='gq'){q=e.target.value;if(view!=='children')go('children');else{const r=$('#rows');if(r)r.innerHTML=kidRows();const i=$('#q');if(i)i.value=q}}});
+document.addEventListener('change',e=>{const el=e.target,c=el.dataset?el.dataset.c:'';if(!c)return;
+  if(c==='fcls'){fcls=el.value;draw(true)}
+  else if(c==='arch'){showArch=el.checked;draw(true)}
+  else if(c==='day'){if(el.value){day=el.value;subDay()}}
+  else if(c==='finM'){if(el.value){finM=el.value;draw(true)}}
+  else if(c==='jr'){saveJr(el.dataset.id,{[el.dataset.f]:el.value})}
+  else if(c==='prog'){const i=Number(el.dataset.d.slice(1));safe(async()=>{ok(await sb.from('program').upsert({nursery_id:me.nursery_id,day:addDays(week,i),slot:SLR[el.dataset.r],content:el.value.trim()}));await loadWeek();draw()})}
+});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(dirty)draw()},0));
+document.addEventListener('submit',async e=>{e.preventDefault();
+  if(e.target.id==='f'&&formCb){const v=readForm();if(v)await formCb.onSave(v)}
+  else if(e.target.id==='cfg'){const c={name:$('#s_name').value.trim(),city:nn($('#s_city').value.trim()),phone:nn($('#s_phone').value.trim()),default_fee:parseFloat($('#s_fee').value)||0,registration_fee:parseFloat($('#s_reg').value)||0};
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();await safe(async()=>{ok(await sb.from('nurseries').update(c).eq('id',S.cfg.id));await loadAll();draw(true)},t('saved'))}
+  else if(e.target.id==='auth'){const email=$('#a_email').value.trim(),password=$('#a_pw').value;authMsg='';let r;
+    try{r=authMode==='in'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password})}catch(x){r={error:x}}
+    if(r.error){authMsg=trErr(r.error.message);draw(true);return}
+    if(!r.data.session){authMsg=t('confirmMail');authMode='in';draw(true);return}
+    await enter(r.data.session)}
+  else if(e.target.id==='onb'){authMsg='';const r=await sb.rpc('create_nursery',{nursery_name:$('#o_n').value.trim(),admin_name:$('#o_me').value.trim()});
+    if(r.error){authMsg=trErr(r.error.message);draw(true);return}const s=await sb.auth.getSession();await enter(s.data.session)}
+});
+$('#dlg').addEventListener('close',()=>{formCb=null});
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(stage==='app'&&v&&v!==view&&allowed().includes(v))go(v)});
+
+/* ---------- start ---------- */
+async function enter(session){
+  if(!session){stage='auth';draw(true);return}
+  user=session.user;stage='load';draw(true);
+  const r=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
+  if(r.error){authMsg=trErr(r.error.message);stage='auth';draw(true);return}
+  if(!r.data){stage='onboard';draw(true);return}
+  me=r.data;await loadAll();S.ready=true;stage='app';
+  const h=location.hash.slice(1);view=allowed().includes(h)?h:allowed()[0];draw(true);
+}
+(async function start(){
+  const C=window.RAWDATI_CONFIG;
+  if(!window.supabase||!C){stage='auth';authMsg=t('e_lib');draw(true);return}
+  sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
+  draw(true);
+  let s=null;try{s=(await sb.auth.getSession()).data.session}catch(e){}
+  await enter(s);
+  sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&stage==='app'){me=null;stage='auth';draw(true)}});
+})();
+</script>
+</body>
+</html>
