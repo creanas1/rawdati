@@ -275,6 +275,75 @@ dialog::backdrop{background:rgba(20,14,34,.32);-webkit-backdrop-filter:blur(6px)
 }
 @media (min-width:821px) and (max-width:1100px){.app{grid-template-columns:200px 1fr}}
 
+
+/* ===== v3: flatter product chrome with icons, avatars and tabs. Glass stays on floating layers (dialogs, toasts, phone tab bar). ===== */
+[hidden]{display:none!important}
+.ic{width:18px;height:18px;flex:none;display:block}
+.btn .ic{width:16px;height:16px}
+.btn{border-radius:12px}
+.kpi{position:relative;background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid color-mix(in srgb,var(--line) 75%,transparent);padding:18px;display:flex;flex-direction:column;gap:6px;min-height:118px}
+.kpi span{padding-inline-end:44px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}
+.kpi b{font-size:1.35rem;line-height:1.2;margin-top:auto;white-space:nowrap}
+.kpi.neg b{color:var(--bad)} .kpi.pos b{color:var(--ok)}
+.chip{position:absolute;top:14px;inset-inline-end:14px;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-style:normal;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.chip.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.chip.bad{background:color-mix(in srgb,var(--bad) 13%,transparent);color:var(--bad)}
+.chip.warn{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+.chip.info{background:color-mix(in srgb,#3B82B8 14%,transparent);color:#3B82B8}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.8rem;flex:none;letter-spacing:.02em}
+.who{display:flex;align-items:center;gap:11px;min-width:0}
+.who small{color:var(--muted);display:block}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{all:unset;cursor:pointer;padding:10px 14px;color:var(--muted);font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .18s var(--ease),border-color .18s var(--ease)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--accent)}
+.tabs button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,#fff);outline-offset:-3px;border-radius:8px}
+.tb{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid var(--line);align-items:center}
+.sbox{position:relative;flex:1;min-width:180px;display:flex;align-items:center;color:var(--muted)}
+.sbox .ic{position:absolute;inset-inline-start:12px;pointer-events:none}
+.sbox input{width:100%;padding-inline-start:38px}
+th{font-size:.78rem;letter-spacing:.04em;background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.al{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;margin-bottom:8px;background:color-mix(in srgb,var(--warn) 11%,var(--surface));color:var(--ink)}
+.al>.ic{color:var(--warn)}
+.al.bad{background:color-mix(in srgb,var(--bad) 10%,var(--surface))} .al.bad>.ic{color:var(--bad)}
+.al.info{background:color-mix(in srgb,#3B82B8 11%,var(--surface))} .al.info>.ic{color:#3B82B8}
+.al div{flex:1;min-width:0} .al small{display:block;color:var(--muted)}
+.rowi{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.rowi:first-of-type{border-top:0}
+.neg{color:var(--bad)}
+.split{margin-bottom:10px} .split .kv b{color:var(--ink)}
+.cols.wide{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.note{background:color-mix(in srgb,var(--accent) 7%,var(--surface));-webkit-backdrop-filter:none;backdrop-filter:none;border-color:color-mix(in srgb,var(--accent) 18%,transparent);box-shadow:none}
+nav button{justify-content:flex-start;gap:11px}
+nav button .bdg{margin-inline-start:auto}
+nav button[aria-current="page"] span:first-child{padding-inline-start:0}
+nav button[aria-current="page"] span:first-child::before,nav button[aria-current="page"] span::before{display:none}
+.me .btn{align-self:stretch;justify-content:flex-start}
+@media (min-width:821px){
+  .app{padding:0;gap:0;grid-template-columns:248px 1fr}
+  aside{background:var(--rail);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-radius:0;box-shadow:none;padding:18px 12px}
+  .work{gap:0}
+  .top{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px clamp(16px,3vw,32px)}
+  .top .sbox{max-width:460px}
+  main{padding:26px clamp(16px,3vw,32px) 60px}
+  nav button{padding:9px 12px;border-inline-start:3px solid transparent}
+  nav button[aria-current="page"]{background:rgba(255,255,255,.10);box-shadow:none;border-inline-start-color:var(--sun);color:#fff}
+}
+@media (max-width:820px){
+  nav button{flex-direction:column;gap:3px;font-size:.7rem;padding:6px 11px;min-width:58px;text-align:center}
+  nav button .ic{width:20px;height:20px}
+  nav button .bdg{position:absolute;margin:0;transform:translate(14px,-4px);font-size:.62rem;padding:0 5px}
+  nav button{position:relative}
+  nav button[aria-current="page"]{color:var(--sun)}
+  .me .btn span{display:none}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .kpi{min-height:104px;padding:14px}
+  .kpi b{font-size:1.12rem}
+  .tb{padding:10px}
+}
+
 /* people who ask for less motion or less transparency, and browsers without backdrop blur */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media (prefers-reduced-transparency: reduce){:root{--glass:var(--surface);--glass-strong:var(--surface);--rail-glass:var(--rail);--blur:none}}
@@ -298,7 +367,7 @@ dialog::backdrop{background:rgba(20,14,34,.32);-webkit-backdrop-filter:blur(6px)
     <div class="me" id="me"></div>
     <div class="lang" style="margin-top:0"><button class="btn sm" data-a="lang" data-l="ar">العربية</button><button class="btn sm" data-a="lang" data-l="fr">Français</button></div>
   </aside>
-  <div class="work"><header class="top"><input id="gq" type="search"><span class="who" id="who"></span><button class="btn pri sm" data-a="go" data-v="attendance" id="qa"></button></header><main id="main"></main></div>
+  <div class="work"><header class="top"><label class="sbox" id="gbox"><input id="gq" type="search"></label><span class="who" id="who"></span><button class="btn pri sm" data-a="go" data-v="attendance" id="qa"></button></header><main id="main"></main></div>
 </div>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status"></div>
@@ -333,7 +402,7 @@ h_happy:["سعيد","Joyeux"],h_calm:["هادئ","Calme"],h_tired:["متعب","F
 addCls:["قسم جديد","Nouvelle classe"],ageR:["الفئة العمرية","Tranche d'âge"],cap:["الطاقة الاستيعابية","Capacité"],fee:["الواجب الشهري","Mensualité"],edu:["المربية","Éducatrice"],
 places:["مقعد","places"],noCls:["لا توجد أقسام بعد.","Aucune classe pour l'instant."],editCls:["القسم","Classe"],
 week:["أسبوع","Semaine du"],prev:["السابق","Précédente"],next:["التالي","Suivante"],thisW:["هذا الأسبوع","Cette semaine"],
-r_b:["الفطور","Petit-déjeuner"],r_l:["الغداء","Déjeuner"],r_s:["اللمجة","Goûter"],r_a:["النشاط","Activité"],
+r_b:["الفطور","Petit-déjeuner"],r_l:["الغداء","Déjeuner"],r_s:["اللمجة","Goûter"],r_a:["نشاط تربوي","Activité éducative"],
 d0:["الاثنين","Lundi"],d1:["الثلاثاء","Mardi"],d2:["الأربعاء","Mercredi"],d3:["الخميس","Jeudi"],d4:["الجمعة","Vendredi"],
 invoices:["الفواتير","Factures"],expenses:["المصاريف","Dépenses"],gen:["توليد فواتير الشهر","Générer les factures du mois"],month:["الشهر","Mois"],amount:["المبلغ","Montant"],
 status:["الحالة","Statut"],paid:["مؤداة","Payée"],due:["غير مؤداة","Impayée"],pay:["تسجيل الأداء","Encaisser"],unpay:["إلغاء الأداء","Annuler le paiement"],
@@ -372,7 +441,17 @@ linkKids:["ربط الأطفال","Lier les enfants"],linkCls:["تحديد ال�
 pub:["نشر للآباء","Publier aux parents"],pubd:["منشور","Publié"],pubAll:["نشر الكل","Tout publier"],
 noFam:["لا يوجد أطفال مرتبطون بحسابك بعد. تواصل مع إدارة الروض.","Aucun enfant lié à votre compte. Contactez la direction."],noJr:["لم يُنشر دفتر هذا اليوم بعد.","Le carnet de ce jour n'est pas encore publié."],
 trialLeft:["الفترة التجريبية: الأيام المتبقية","Essai gratuit : jours restants"],expired:["انتهت صلاحية الاشتراك. يمكنك قراءة البيانات فقط. تواصل مع المزوّد للتجديد.","Abonnement expiré. Lecture seule. Contactez le fournisseur pour renouveler."],
-e_cred:["البريد أو كلمة السر غير صحيحة.","E-mail ou mot de passe incorrect."],e_nomail:["لا يوجد حساب بهذا البريد. اطلب من الشخص إنشاء حسابه أولًا.","Aucun compte avec cet e-mail. La personne doit d'abord créer son compte."],e_linked:["هذا الحساب مرتبط بروض من قبل.","Ce compte est déjà rattaché à une crèche."],e_conf:["يجب تأكيد البريد الإلكتروني أولًا.","Vous devez d'abord confirmer votre e-mail."],brandT:["هوية الروض","Identité de la crèche"],upLogo:["رفع الشعار","Importer le logo"],rmLogo:["حذف الشعار","Retirer le logo"],colorL:["اللون الرئيسي","Couleur principale"],colorReset:["اللون الافتراضي","Couleur par défaut"],
+e_cred:["البريد أو كلمة السر غير صحيحة.","E-mail ou mot de passe incorrect."],e_nomail:["لا يوجد حساب بهذا البريد. اطلب من الشخص إنشاء حسابه أولًا.","Aucun compte avec cet e-mail. La personne doit d'abord créer son compte."],e_linked:["هذا الحساب مرتبط بروض من قبل.","Ce compte est déjà rattaché à une crèche."],e_conf:["يجب تأكيد البريد الإلكتروني أولًا.","Vous devez d'abord confirmer votre e-mail."],st_e:["خروج مبكر","Départ anticipé"],r_sp:["نشاط رياضي","Activité sportive"],r_cr:["ورشة إبداعية","Atelier créatif"],r_o:["خرجة تربوية","Sortie pédagogique"],
+jToday:["إدخال اليوم","Saisie du jour"],jToVal:["للمصادقة","À valider"],jCount:["تقرير مُدخل","rapports saisis"],jPubAll:["مصادقة ونشر الكل","Tout valider et publier"],jSendAll:["إرسال الكل للمصادقة","Tout envoyer à valider"],jOpen:["فتح","Ouvrir"],
+js_draft:["مسودة","Brouillon"],js_submitted:["للمصادقة","À valider"],js_published:["منشور","Publié"],jLocked:["هذا التقرير منشور. تعديله من صلاحية الإدارة.","Rapport publié. Seule la direction peut le modifier."],
+bfast:["الفطور","Petit-déjeuner"],lunch:["الغداء","Déjeuner"],snackL:["اللمجة","Goûter"],napF:["بداية القيلولة","Début de sieste"],napT:["نهاية القيلولة","Fin de sieste"],meals:["الوجبات","Repas"],
+ms_all:["كل شيء","Tout"],ms_half:["النصف","Moitié"],ms_few:["قليل","Peu"],ms_no:["لا شيء","Rien"],
+aDay:["تنقيط اليوم","Pointage du jour"],aHist:["السجل الشهري","Historique mensuel"],days:["يوم","jour(s)"],
+pCopy:["نسخ الأسبوع السابق","Copier la semaine précédente"],pPrint:["طباعة","Imprimer"],pPub:["نشر للآباء","Publier aux parents"],pUnpub:["إلغاء النشر","Retirer la publication"],
+pOn:["البرنامج منشور: الآباء يرونه في فضائهم.","Programme publié : visible par les parents."],pOff:["البرنامج غير منشور: الآباء لا يرونه بعد.","Programme non publié : les parents ne le voient pas encore."],pNone:["لم يُنشر برنامج هذا الأسبوع بعد.","Le programme de cette semaine n'est pas encore publié."],copied:["تم النسخ.","Copié."],nothing:["لا يوجد ما يُنسخ في الأسبوع السابق.","Rien à copier dans la semaine précédente."],
+rate:["نسبة الحضور","Taux de présence"],d30:["آخر 30 يومًا","30 derniers jours"],expSplit:["توزيع المصاريف","Répartition des dépenses"],events:["المواعيد القادمة","Prochains événements"],noEv:["لا توجد مواعيد قادمة.","Aucun événement à venir."],
+tabIn:["المسجلون","Inscrits"],tabInc:["ملفات ناقصة","Dossiers incomplets"],tabArch:["المؤرشفون","Archivés"],since:["مسجل منذ","Inscrit le"],overview:["نظرة عامة","Vue d'ensemble"],topUnpaid:["أكبر المتأخرات","Plus gros impayés"],noUnpaid:["لا توجد متأخرات.","Aucun impayé."],searchKid:["بحث عن طفل","Rechercher un enfant"],team2:["الفريق","Équipe"],
+brandT:["هوية الروض","Identité de la crèche"],upLogo:["رفع الشعار","Importer le logo"],rmLogo:["حذف الشعار","Retirer le logo"],colorL:["اللون الرئيسي","Couleur principale"],colorReset:["اللون الافتراضي","Couleur par défaut"],
 e_img:["تعذر قراءة الصورة. اختر ملف PNG أو JPG.","Image illisible. Choisissez un fichier PNG ou JPG."],logoHint:["يظهر الشعار في القائمة وعلى الوصولات. يُصغَّر تلقائيًا.","Le logo apparaît dans le menu et sur les reçus. Il est réduit automatiquement."],
 backupT:["النسخة الاحتياطية","Sauvegarde"],backupP:["نزّل نسخة كاملة من بيانات الروض في ملف واحد. احفظه في مكان آمن لأنه يحتوي بيانات شخصية. يُنصح بنسخة كل أسبوع.","Téléchargez une copie complète des données dans un seul fichier. Conservez-le en lieu sûr : il contient des données personnelles. Une copie par semaine est conseillée."],backupBtn:["تحميل نسخة احتياطية","Télécharger la sauvegarde"],backupOk:["تم تحميل النسخة الاحتياطية.","Sauvegarde téléchargée."],
 instT:["تثبيت التطبيق على الهاتف","Installer sur le téléphone"],instP:["أندرويد (Chrome): القائمة ⋮ ثم «إضافة إلى الشاشة الرئيسية». آيفون (Safari): زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».","Android (Chrome) : menu ⋮ puis « Ajouter à l'écran d'accueil ». iPhone (Safari) : bouton Partager puis « Sur l'écran d'accueil »."],
@@ -407,8 +486,8 @@ let sb=null,me=null,user=null,stage='load',authMode='in',authMsg='';
 const allowed=()=>me?ROLE_VIEWS[me.role]||[]:[];
 const isMgr=()=>!!me&&(me.role==='admin'||me.role==='director');
 const seesMoney=()=>!!me&&['admin','director','accountant'].includes(me.role);
-let view='home',day=today(),finM=today().slice(0,7),finTab='inv',q='',fcls='',showArch=false,week=monday(today());
-let dl=true;
+let view='home',day=today(),finM=today().slice(0,7),finTab='ov',q='',fcls='',showArch=false,week=monday(today());
+let dl=true;let kidTab='in',attQ='',attCls='';
 let db=null,dirty=false,unsubDay=[],unsubWeek=null,formCb=null,wipeArmed=false;
 
 /* ---------- data layer (Supabase) ---------- */
@@ -418,7 +497,7 @@ function onErr(e){console.error(e);toast(e&&e.message?trErr(e.message):t('errSav
 const nn=v=>v===''||v===undefined?null:v;
 const MAP={
   classes:{t:'classes',to:r=>({id:r.id,name:r.name,ageR:r.age_range||'',cap:r.capacity,fee:Number(r.fee)}),from:o=>({name:o.name,age_range:nn(o.ageR),capacity:Math.round(Number(o.cap)||0),fee:Number(o.fee)||0})},
-  children:{t:'children',to:r=>({id:r.id,name:r.full_name,birth:r.birth_date||'',classId:r.class_id||'',parent:r.parent_name||'',phone:r.parent_phone||'',allergy:r.medical_note||'',pickup:r.pickup_persons||'',docsOk:!!r.docs_complete,fee:r.fee_override==null?'':Number(r.fee_override),active:r.active!==false}),
+  children:{t:'children',to:r=>({id:r.id,name:r.full_name,birth:r.birth_date||'',classId:r.class_id||'',parent:r.parent_name||'',phone:r.parent_phone||'',allergy:r.medical_note||'',pickup:r.pickup_persons||'',docsOk:!!r.docs_complete,fee:r.fee_override==null?'':Number(r.fee_override),active:r.active!==false,since:r.enrolled_on||''}),
     from:o=>({full_name:o.name,birth_date:nn(o.birth),class_id:nn(o.classId),parent_name:nn(o.parent),parent_phone:nn(o.phone),medical_note:nn(o.allergy),pickup_persons:nn(o.pickup),docs_complete:!!o.docsOk,fee_override:Number(o.fee)||null,active:o.active!==false})},
   invoices:{t:'invoices',to:r=>({id:r.id,childId:r.child_id,month:String(r.month).slice(0,7),amount:Number(r.amount),paid:!!r.paid,paidOn:r.paid_on||'',method:r.method||''}),from:o=>({child_id:o.childId,month:o.month+'-01',amount:Number(o.amount)||0,paid:!!o.paid,paid_on:nn(o.paidOn),method:nn(o.method)})},
   expenses:{t:'expenses',to:r=>({id:r.id,label:r.label,cat:r.category,amount:Number(r.amount),date:r.spent_on}),from:o=>({label:o.label,category:o.cat||'oth',amount:Number(o.amount)||0,spent_on:o.date})},
@@ -444,6 +523,7 @@ async function loadAll(){
   await Promise.all(ROLE_COLS[me.role].map(load));
   try{const n=ok(await sb.from('nurseries').select('*').maybeSingle());S.cfg=n?{id:n.id,name:n.name,city:n.city||'',phone:n.phone||'',fee:Number(n.default_fee),reg:Number(n.registration_fee),trial:n.trial_ends_at,paid:n.paid_until,logo:n.logo_url||'',color:n.brand_color||''}:{}}catch(e){S.cfg={}}
   S.team=[];if(isMgr()){try{S.team=ok(await sb.from('profiles').select('*'))}catch(e){}}
+  S.rate=null;if(me.role!=='parent'&&me.role!=='accountant'){try{const rows=ok(await sb.from('attendance').select('*').gte('day',addDays(today(),-30)));if(rows.length)S.rate=Math.round(rows.filter(r=>r.status!=='absent').length/rows.length*100)}catch(e){}}
   await loadDay();await loadWeek();
 }
 const logoOK=u=>typeof u==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
@@ -491,7 +571,7 @@ const clsOpts=cur=>S.classes.map(c=>opt(c.id,c.name,cur)).join('');
 /* ---------- views ---------- */
 const V={
 home(){
-  const m=today().slice(0,7),kids=act(),pres=kids.filter(c=>['p','l'].includes((S.att[c.id]||{}).s)&&day===today()),abs=kids.filter(c=>stOf(c.id)==='a'&&day===today());
+  const m=today().slice(0,7),kids=act(),pres=kids.filter(c=>['p','l','e'].includes((S.att[c.id]||{}).s)&&day===today()),abs=kids.filter(c=>stOf(c.id)==='a'&&day===today());
   const un=unpaidInv(),rev=revOf(m),ex=expOf(m),pr=rev-ex;
   const al=[];
   if(un.length)al.push(['bad',t('aUnpaid'),un.length+' '+t('inv')+' · '+money(sum(un,i=>i.amount)),'finance']);
@@ -501,7 +581,7 @@ home(){
   const ms=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);ms.push(iso(d).slice(0,7))}
   const data=ms.map(x=>[revOf(x),expOf(x)]),mx=Math.max(1,...data.flat());
   const di=(parseD(today()).getDay()+6)%7,pg=(week===monday(today())&&di<5)?(S.prog['d'+di]||{}):{};
-  const rows=['b','l','s','a'].filter(r=>pg[r]);
+  const rows=PROWS.filter(r=>pg[r]);
   const hr=new Date().getHours();
   return head(t(hr<12?'hi_m':hr<18?'hi_a':'hi_e'),new Intl.DateTimeFormat(lang==='ar'?'ar-MA':'fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()),'')+
   `<div class="kpis">
@@ -537,7 +617,7 @@ attendance(){
     <td class="n">${esc(a.in||'—')}</td><td class="n">${a.out?esc(a.out):(s==='p'||s==='l'?btn('exit',t('dep'),'sm','data-id="'+esc(k.id)+'"'):'—')}</td><td>${esc(a.by||'—')}</td></tr>`}).join('')}</tbody></table></div>`:`<div class="card empty">${t('noKids')}</div>`);
 },
 journal(){
-  const kids=act().filter(k=>['p','l'].includes(stOf(k.id)));
+  const kids=act().filter(k=>['p','l','e'].includes(stOf(k.id)));
   const sel=(id,f,keys,cur)=>`<select data-c="jr" data-id="${esc(id)}" data-f="${f}" aria-label="${t(f==='m'?'meal':f==='n'?'nap':'mood')}">${opt('','—',cur)}${keys.map(k=>opt(k,t(f+'_'+k),cur)).join('')}</select>`;
   return head(t('journal'),dmy(day),`<input type="date" id="day" data-c="day" value="${day}" aria-label="${t('date')}">`+(kids.length?btn('pubAll',t('pubAll'),'pri'):''))+
   (kids.length?`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('meal')}</th><th>${t('nap')}</th><th>${t('mood')}</th><th>${t('remark')}</th><th></th></tr></thead><tbody>${kids.map(k=>{const j=S.jr[k.id]||{};
@@ -625,6 +705,105 @@ function kidRows(){
     <td>${esc(c.parent||'')}<small>${esc(c.phone||'')}</small></td><td>${c.allergy?`<span class="pill bad">${esc(c.allergy)}</span>`:'—'}</td><td><span class="pill ${c.docsOk?'ok':'warn'}">${t(c.docsOk?'complete':'incomplete')}</span></td></tr>`).join('');
 }
 
+
+/* ---------- v3: icons, avatars, tabs, richer views ---------- */
+const ICONS={"layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "baby": "<path d=\"M9 12h.01\" /> <path d=\"M15 12h.01\" /> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" />", "smile": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" />", "calendar-check": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"m9 16 2 2 4-4\" />", "book-open": "<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />", "school": "<path d=\"M14 22v-4a2 2 0 1 0-4 0v4\" /> <path d=\"m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10\" /> <path d=\"M18 5v17\" /> <path d=\"m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6\" /> <path d=\"M6 5v17\" /> <circle cx=\"12\" cy=\"9\" r=\"2\" />", "utensils": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" /> <path d=\"M7 2v20\" /> <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\" /> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "sliders-horizontal": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" /> <line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" /> <line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" /> <line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" /> <line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" /> <line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" /> <line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" /> <line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" /> <line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" />", "user-check": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <polyline points=\"16 11 18 13 22 9\" />", "user-x": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"17\" x2=\"22\" y1=\"8\" y2=\"13\" /> <line x1=\"22\" x2=\"17\" y1=\"8\" y2=\"13\" />", "activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />", "trending-up": "<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /> <polyline points=\"16 7 22 7 22 13\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"7 10 12 15 17 10\" /> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />", "log-out": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /> <polyline points=\"16 17 21 12 16 7\" /> <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"M12 8v4\" /> <path d=\"M12 16h.01\" />", "file-warning": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />", "receipt": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /> <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" /> <path d=\"M12 17.5v-11\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "calendar": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" />", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"17 8 12 3 7 8\" /> <line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\" />"};
+const NAVI={home:'layout-dashboard',family:'baby',children:'smile',attendance:'calendar-check',journal:'book-open',classes:'school',program:'utensils',finance:'wallet',staff:'briefcase',news:'megaphone',team:'users',setup:'sliders-horizontal'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
+const TONES=['#B5846B','#7C9A86','#8E7FB8','#C29B4B','#6F93A8','#B07A93'];
+const av=n=>{const s=String(n||'?').trim()||'?',p=s.split(/\s+/),a=Array.from(p[0])[0]||'?',b=p[1]?Array.from(p[1])[0]:'';let h=0;for(const ch of s)h=(h*31+ch.codePointAt(0))>>>0;return `<span class="av" style="background:${TONES[h%6]}" aria-hidden="true">${esc((a+(b?'‌'+b:'')).toUpperCase())}</span>`};
+const who=(n,sub)=>`<div class="who">${av(n)}<div><b>${esc(n||'—')}</b>${sub?`<small>${sub}</small>`:''}</div></div>`;
+const tile=(label,val,sub,icon,tone,cls)=>`<div class="kpi ${cls||''}"><em class="chip ${tone||''}">${ic(icon)}</em><span>${esc(label)}</span><b>${esc(val)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>`;
+const tabs=(a,cur,items)=>`<div class="tabs" role="tablist">${items.map(i=>`<button role="tab" aria-selected="${i[0]===cur}" data-a="${a}" data-t="${i[0]}">${esc(i[1])}</button>`).join('')}</div>`;
+const pbtn=(a,label,icon,cls,extra)=>`<button class="btn ${cls||''}" data-a="${a}" ${extra||''}>${ic(icon)}<span>${esc(label)}</span></button>`;
+const months6=()=>{const ms=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);ms.push(iso(d).slice(0,7))}return ms};
+const barChart=()=>{const ms=months6(),data=ms.map(x=>[revOf(x),expOf(x)]),mx=Math.max(1,...data.flat());
+  return `<div class="chart">${data.map(d=>`<div class="m"><span class="in" style="height:${Math.round(d[0]/mx*100)}%" title="${esc(money(d[0]))}"></span><span class="out" style="height:${Math.round(d[1]/mx*100)}%" title="${esc(money(d[1]))}"></span></div>`).join('')}</div>
+  <div class="cx">${ms.map(x=>`<span>${esc(mLabel(x,true))}</span>`).join('')}</div><div class="lg"><span><i style="background:var(--accent)"></i>${t('rev')}</span><span><i style="background:var(--sun)"></i>${t('exp')}</span></div>`};
+const topUnpaid=()=>{const g={};unpaidInv().forEach(i=>{(g[i.childId]=g[i.childId]||{n:0,a:0});g[i.childId].n++;g[i.childId].a+=Number(i.amount)||0});const l=Object.entries(g).sort((a,b)=>b[1].a-a[1].a).slice(0,6);
+  return l.length?l.map(x=>{const k=kid(x[0])||{};return `<div class="rowi">${who(k.name,esc(x[1].n+' '+t('inv')+(k.phone?' · '+k.phone:'')))}<b class="neg n">${esc(money(x[1].a))}</b></div>`}).join(''):`<p class="empty">${t('noUnpaid')}</p>`};
+
+V.home=function(){
+  const m=today().slice(0,7),kids=act(),isT=day===today(),pres=kids.filter(c=>isT&&['p','l','e'].includes(stOf(c.id))),abs=kids.filter(c=>isT&&stOf(c.id)==='a'),um=kids.filter(c=>isT&&!stOf(c.id));
+  const un=unpaidInv(),rev=revOf(m),ex=expOf(m),pr=rev-ex,hr=new Date().getHours(),full=me.role!=='accountant',al=[];
+  if(seesMoney()&&un.length)al.push(['bad','receipt',t('aUnpaid'),un.length+' '+t('inv')+' · '+money(sum(un,i=>i.amount)),'finance']);
+  const alg=pres.filter(c=>c.allergy);if(alg.length)al.push(['info','heart',t('aAllergy'),alg.map(c=>c.name+' ('+c.allergy+')').join('، '),'children']);
+  const np=kids.filter(c=>!picks(c).length);if(full&&np.length)al.push(['bad','shield-alert',t('aPick'),np.map(c=>c.name).join('، '),'children']);
+  const nd=kids.filter(c=>!c.docsOk);if(full&&nd.length)al.push(['warn','file-warning',t('aDocs'),nd.map(c=>c.name).join('، '),'children']);
+  const cats={};S.expenses.filter(e=>String(e.date||'').startsWith(m)).forEach(e=>{const c=e.cat||'oth';cats[c]=(cats[c]||0)+(Number(e.amount)||0)});const ce=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+  const di=(parseD(today()).getDay()+6)%7,pg=(week===monday(today())&&di<5)?(S.prog['d'+di]||{}):{},rows=PROWS.filter(r=>pg[r]);
+  const ev=S.news.filter(n=>String(n.date)>=today()).sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(0,4);
+  return head(t(hr<12?'hi_m':hr<18?'hi_a':'hi_e')+(me.full_name?'، '+me.full_name.split(' ')[0]:''),new Intl.DateTimeFormat(lang==='ar'?'ar-MA':'fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()),allowed().includes('attendance')?pbtn('go',t('doAtt'),'calendar-check','pri','data-v="attendance"'):'')+
+  `<div class="kpis">${tile(t('children'),kids.length,S.classes.length+' '+t('classes'),'smile')}
+    ${full?tile(t('present'),pres.length,um.length+' '+t('unmarked'),'user-check','ok')+tile(t('absent'),abs.length,dmy(today()),'user-x','bad')+tile(t('rate'),S.rate==null?'—':S.rate+' %',t('d30'),'activity','info'):''}
+    ${seesMoney()?tile(t('revM'),money(rev),mLabel(m),'trending-up','warn')+tile(t('unpaid'),money(sum(un,i=>i.amount)),un.length+' '+t('inv'),'clock','bad',un.length?'neg':'')+tile(t('profit'),money(pr),t('expM')+': '+money(ex),'wallet','info',pr<0?'neg':'pos'):''}
+  </div>
+  <div class="cols">
+    <div class="card"><h2>${t('alerts')}</h2>${al.length?al.map(a=>`<div class="al ${a[0]}">${ic(a[1])}<div><b>${esc(a[2])}</b><small>${esc(a[3])}</small></div>${allowed().includes(a[4])?btn('go',t('see'),'sm','data-v="'+a[4]+'"'):''}</div>`).join(''):`<p class="empty">${t('noAlerts')}</p>`}</div>
+    ${seesMoney()?`<div class="card"><h2>${t('chart')}</h2>${barChart()}</div>
+    <div class="card"><h2>${t('expSplit')}</h2>${ce.length?ce.map(c=>{const pc=Math.round(c[1]/Math.max(1,ex)*100);return `<div class="split"><div class="kv"><span>${t('c_'+c[0])}</span><b>${pc} %</b></div><div class="meter"><i style="width:${pc}%"></i></div></div>`}).join(''):`<p class="empty">${t('noExp')}</p>`}</div>`:''}
+    <div class="card"><h2>${t('todayProg')}</h2>${rows.length?rows.map(r=>`<div class="kv" style="padding:6px 0"><span>${t('r_'+r)}</span><b style="color:var(--ink)">${esc(pg[r])}</b></div>`).join(''):`<p class="empty">${t('noProg')}</p>`}</div>
+    <div class="card"><h2>${t('events')}</h2>${ev.length?ev.map(n=>`<div class="news"><time>${dmy(n.date).slice(0,5)}</time><div><h3>${esc(n.title)}</h3><p>${esc(n.text||'')}</p></div></div>`).join(''):`<p class="empty">${t('noEv')}</p>`}</div>
+  </div>`;
+};
+V.children=function(){
+  const a=S.children.filter(c=>c.active!==false),inc=a.filter(c=>!c.docsOk),ar=S.children.filter(c=>c.active===false),mg=isMgr();
+  return head(t('children'),a.length+' '+t('enrolled'),(mg?pbtn('addKid',t('addKid'),'plus','pri'):'')+pbtn('xKids',t('xls'),'download'))+
+  tabs('ktab',kidTab,[['in',t('tabIn')+' ('+a.length+')'],['inc',t('tabInc')+' ('+inc.length+')'],['arch',t('tabArch')+' ('+ar.length+')']])+
+  `<div class="tw"><div class="tb"><label class="sbox">${ic('search')}<input id="q" type="search" placeholder="${t('search')}" value="${esc(q)}" aria-label="${t('search')}"></label>
+   <select id="fcls" data-c="fcls" aria-label="${t('cls')}">${opt('',t('allCls'),fcls)}${clsOpts(fcls)}</select></div>
+   <table><thead><tr><th>${t('name')}</th><th>${t('age')}</th><th>${t('cls')}</th><th>${t('parent')}</th><th>${t('allergy')}</th><th>${t('file')}</th></tr></thead><tbody id="rows">${kidRows()}</tbody></table></div>`;
+};
+kidRows=function(){
+  const s=q.trim().toLowerCase();
+  const l=S.children.filter(c=>(kidTab==='arch'?c.active===false:c.active!==false)&&(kidTab!=='inc'||!c.docsOk)&&(!fcls||c.classId===fcls)&&(!s||(String(c.name)+' '+String(c.parent)+' '+String(c.phone)).toLowerCase().includes(s))).sort((a,b)=>String(a.name).localeCompare(String(b.name),lang));
+  if(!l.length)return `<tr><td colspan="6" class="empty">${t('noKids')}</td></tr>`;
+  return l.map(c=>`<tr data-a="editKid" data-id="${esc(c.id)}" tabindex="0"><td>${who(c.name,c.since?esc(t('since')+' '+dmy(c.since)):'')}</td><td class="n">${esc(ageOf(c.birth))}</td><td>${esc(clsName(c.classId))}</td>
+    <td>${esc(c.parent||'')}<small>${esc(c.phone||'')}</small></td><td>${c.allergy?`<span class="pill bad">${esc(c.allergy)}</span>`:'—'}</td><td><span class="pill ${c.docsOk?'ok':'warn'}">${t(c.docsOk?'complete':'incomplete')}</span></td></tr>`).join('');
+};
+function attRows(){
+  const s=attQ.trim().toLowerCase(),kids=act().filter(k=>(!attCls||k.classId===attCls)&&(!s||String(k.name).toLowerCase().includes(s)));
+  if(!kids.length)return `<tr><td colspan="5" class="empty">${t('noKids')}</td></tr>`;
+  return kids.map(k=>{const a=S.att[k.id]||{},st=a.s||'';
+    return `<tr><td>${who(k.name,esc(clsName(k.classId))+(k.allergy?' · <span class="neg">'+esc(k.allergy)+'</span>':''))}</td>
+    <td><div class="seg">${[['p','ok'],['l','warn'],['a','no']].map(x=>`<button class="btn sm ${st===x[0]?'on '+x[1]:''}" data-a="att" data-id="${esc(k.id)}" data-s="${x[0]}" aria-pressed="${st===x[0]}">${t('st_'+x[0])}</button>`).join('')}</div></td>
+    <td class="n">${esc(a.in||'—')}</td><td class="n">${a.out?esc(a.out):(st==='p'||st==='l'?pbtn('exit',t('dep'),'log-out','sm','data-id="'+esc(k.id)+'"'):'—')}</td><td>${esc(a.by||'—')}</td></tr>`}).join('');
+}
+V.attendance=function(){
+  const kids=act(),c={p:0,l:0,a:0,u:0};kids.forEach(k=>{c[stOf(k.id)||'u']++});
+  return head(t('attendance'),dmy(day),pbtn('allP',t('allPresent'),'check','pri'))+
+  `<div class="kpis">${tile(t('st_p'),c.p,'','user-check','ok')}${tile(t('st_l'),c.l,'','clock','warn')}${tile(t('st_a'),c.a,'','user-x','bad')}${tile(t('unmarked'),c.u,'','calendar','info')}</div>
+  <div class="tw"><div class="tb"><input type="date" id="day" data-c="day" value="${day}" aria-label="${t('date')}"><select id="acls" data-c="acls" aria-label="${t('cls')}">${opt('',t('allCls'),attCls)}${clsOpts(attCls)}</select>
+   <label class="sbox">${ic('search')}<input id="aq" type="search" placeholder="${t('searchKid')}" value="${esc(attQ)}" aria-label="${t('searchKid')}"></label></div>
+  <table><thead><tr><th>${t('name')}</th><th>${t('status')}</th><th>${t('arr')}</th><th>${t('dep')}</th><th>${t('by')}</th></tr></thead><tbody id="arows">${attRows()}</tbody></table></div>
+  <p class="hint">${t('checkId')}</p>`;
+};
+V.finance=function(){
+  const rev=revOf(finM),ex=expOf(finM),un=unpaidInv();
+  const inv=S.invoices.filter(i=>i.month===finM).sort((a,b)=>String((kid(a.childId)||{}).name).localeCompare(String((kid(b.childId)||{}).name),lang));
+  const exps=S.expenses.filter(e=>String(e.date||'').startsWith(finM)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const acts=`<input type="month" id="finM" data-c="finM" value="${finM}" aria-label="${t('month')}">`+(finTab==='exp'?pbtn('xExp',t('xls'),'download')+pbtn('addExp',t('addExp'),'plus','pri'):(finTab==='inv'?pbtn('xInv',t('xls'),'download'):'')+pbtn('gen',t('gen'),'refresh-cw','pri'));
+  return head(t('finance'),mLabel(finM),acts)+tabs('ftab',finTab,[['ov',t('overview')],['inv',t('invoices')+' ('+inv.length+')'],['exp',t('expenses')+' ('+exps.length+')']])+
+  (finTab==='ov'?`<div class="kpis">${tile(t('revM'),money(rev),mLabel(finM),'trending-up','warn')}${tile(t('expM'),money(ex),'','wallet','bad')}${tile(t('profit'),money(rev-ex),'','activity','info',rev-ex<0?'neg':'pos')}${tile(t('unpaid'),money(sum(un,i=>i.amount)),un.length+' '+t('inv'),'triangle-alert','bad',un.length?'neg':'')}</div>
+    <div class="cols wide"><div class="card"><h2>${t('chart')}</h2>${barChart()}</div><div class="card"><h2>${t('topUnpaid')}</h2>${topUnpaid()}</div></div>`
+  :finTab==='inv'?(inv.length?`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('parent')}</th><th>${t('amount')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${inv.map(i=>{const k=kid(i.childId)||{};
+     return `<tr><td>${who(k.name,esc(clsName(k.classId)))}</td><td>${esc(k.parent||'')}<small>${esc(k.phone||'')}</small></td><td class="n">${esc(money(i.amount))}</td>
+     <td>${i.paid?`<span class="pill ok">${t('paid')}</span><small>${dmy(i.paidOn)} · ${esc(t(i.method||'cash'))}</small>`:`<span class="pill bad">${t('due')}</span>`}</td>
+     <td><div class="acts">${i.paid?pbtn('rcpt',t('rcpt'),'printer','sm','data-id="'+esc(i.id)+'"')+btn('unpay',t('unpay'),'sm','data-id="'+esc(i.id)+'"'):pbtn('pay',t('pay'),'check','sm pri','data-id="'+esc(i.id)+'"')}</div></td></tr>`}).join('')}</tbody></table></div>`:`<div class="card empty">${t('noInv')}</div>`)
+  :(exps.length?`<div class="tw"><table><thead><tr><th>${t('date')}</th><th>${t('label')}</th><th>${t('cat')}</th><th>${t('amount')}</th></tr></thead><tbody>${exps.map(e=>`<tr data-a="editExp" data-id="${esc(e.id)}" tabindex="0"><td class="n">${dmy(e.date)}</td><td>${esc(e.label)}</td><td>${esc(t('c_'+(e.cat||'oth')))}</td><td class="n">${esc(money(e.amount))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="card empty">${t('noExp')}</div>`));
+};
+V.staff=function(){
+  return head(t('staff'),S.staff.length+' · '+t('payroll')+': '+money(sum(S.staff,x=>x.salary)),pbtn('addStaff',t('addStaff'),'plus','pri'))+
+  (S.staff.length?`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('job')}</th><th>${t('phone')}</th><th>${t('salary')}</th></tr></thead><tbody>${S.staff.map(x=>`<tr data-a="editStaff" data-id="${esc(x.id)}" tabindex="0"><td>${who(x.name)}</td><td>${esc(x.job||'')}</td><td class="n">${esc(x.phone||'')}</td><td class="n">${esc(money(x.salary))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="card empty">${t('noStaff')}</div>`);
+};
+V.team=function(){
+  return head(t('team'),t('memHint'),me.role==='admin'?pbtn('addMem',t('addMem'),'plus','pri'):'')+
+  `<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('role')}</th><th>${t('phone')}</th><th></th></tr></thead><tbody>${S.team.map(p=>`<tr><td>${who(p.full_name)}</td><td><span class="pill ${p.role==='admin'?'ok':'mut'}">${t('r_'+p.role)}</span></td><td class="n">${esc(p.phone||'')}</td>
+   <td>${p.role==='parent'?btn('linkKids',t('linkKids'),'sm','data-id="'+esc(p.id)+'"'):p.role==='educator'?btn('linkCls',t('linkCls'),'sm','data-id="'+esc(p.id)+'"'):''}</td></tr>`).join('')}</tbody></table></div>`;
+};
+document.addEventListener('input',e=>{if(e.target.id==='aq'){attQ=e.target.value;const r=$('#arows');if(r)r.innerHTML=attRows()}});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.c==='acls'){attCls=e.target.value;draw(true)}});
+
 /* ---------- render ---------- */
 function typing(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('#main')&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&['text','search','tel','number'].includes(a.type))))}
 function draw(force){
@@ -635,11 +814,11 @@ function draw(force){
   if(stage!=='app'){$('#main').innerHTML=stage==='auth'?authHTML():stage==='onboard'?onbHTML():`<p class="empty">${t('loading')}</p>`;document.querySelectorAll('[data-a="lang"]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));return}
   $('#bname').textContent=S.cfg.name||'روضتي Rawdati';$('#bsub').textContent=t('appSub');
   const un=unpaidInv().length;
-  const al=allowed(),nb=v=>al.includes(v)?`<button data-a="go" data-v="${v}" ${v===view?'aria-current="page"':''}><span>${t(v)}</span>${v==='finance'&&un?`<span class="bdg">${un}</span>`:''}</button>`:'';
+  const al=allowed(),nb=v=>al.includes(v)?`<button data-a="go" data-v="${v}" ${v===view?'aria-current="page"':''}>${ic(NAVI[v])}<span>${t(v)}</span>${v==='finance'&&un?`<span class="bdg">${un}</span>`:''}</button>`:'';
   const grp=(k,vs)=>{const h=vs.map(nb).join('');return h?`<h4>${t(k)}</h4>`+h:''};
   $('#nav').innerHTML=nb('home')+nb('family')+grp('g_day',['children','attendance','journal','classes','program'])+grp('g_mng',['finance','staff','news'])+grp('g_sys',['team','setup']);
-  $('#me').innerHTML=`<b>${esc(me.full_name)}</b><span>${t('r_'+me.role)}</span>`+btn('logout',t('logout'),'sm');
-  $('#qa').hidden=!al.includes('attendance');$('#gq').hidden=!al.includes('children');
+  $('#me').innerHTML=`<b>${esc(me.full_name)}</b><span>${t('r_'+me.role)}</span>`+pbtn('logout',t('logout'),'log-out','sm');
+  $('#qa').hidden=!al.includes('attendance');$('#gbox').hidden=!al.includes('children');if(!$('#gbox svg'))$('#gbox').insertAdjacentHTML('afterbegin',ic('search'));
   const g=$('#gq');g.placeholder=t('gsearch');g.setAttribute('aria-label',t('gsearch'));if(document.activeElement!==g)g.value=q;
   $('#qa').textContent=t('doAtt');$('#who').textContent=(S.cfg.name||'')+' · '+dmy(today());
   document.querySelectorAll('[data-a="lang"]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
@@ -710,10 +889,11 @@ backup:async()=>{await safe(async()=>{const out={app:'rawdati',version:1,exporte
   for(const tb of ['nurseries','profiles','classes','educator_classes','children','child_parents','attendance','journal','program','invoices','expenses','staff','news']){let all=[],from=0;
     for(;;){const rows=ok(await sb.from(tb).select('*').range(from,from+999));all=all.concat(rows);if(rows.length<1000)break;from+=1000}out.tables[tb]=all}
   await saveFile('rawdati-backup-'+today()+'.json',JSON.stringify(out,null,1))},t('backupOk'))},
+ktab:d=>{kidTab=d.t;draw(true)},
 amode:()=>{authMode=authMode==='in'?'up':'in';authMsg='';draw(true)},
 logout:async()=>{try{await sb.auth.signOut()}catch(e){}me=null;user=null;stage='auth';authMode='in';authMsg='';draw(true)},
 pub:d=>saveJr(d.id,{pub:true}),
-pubAll:async()=>{const rows=act().filter(k=>['p','l'].includes(stOf(k.id))).map(k=>jrRow(k.id,Object.assign({},S.jr[k.id]||{},{pub:true})));if(rows.length)await safe(async()=>{ok(await sb.from('journal').upsert(rows));await loadDay();draw()},t('saved'))},
+pubAll:async()=>{const rows=act().filter(k=>['p','l','e'].includes(stOf(k.id))).map(k=>jrRow(k.id,Object.assign({},S.jr[k.id]||{},{pub:true})));if(rows.length)await safe(async()=>{ok(await sb.from('journal').upsert(rows));await loadDay();draw()},t('saved'))},
 addMem:()=>openForm(t('addMem'),[{type:'note',k:'_',label:t('memHint')},{k:'email',label:t('email'),type:'email',req:1},{k:'name',label:t('name'),req:1},{k:'role',label:t('role'),type:'select',opts:['director','educator','accountant','parent'].map(r=>[r,t('r_'+r)])}],{role:'parent'},
   async v=>{if(await safe(async()=>{ok(await sb.rpc('add_member',{member_email:v.email,member_role:v.role,member_name:v.name}));S.team=ok(await sb.from('profiles').select('*'));draw()},t('saved')))closeForm()}),
 linkKids:d=>linkDlg(d.id,'child_parents','child_id',act().map(k=>[k.id,k.name]),t('linkKids')),
@@ -721,6 +901,102 @@ linkCls:d=>linkDlg(d.id,'educator_classes','class_id',S.classes.map(c=>[c.id,c.n
 fclose:()=>closeForm(),
 fdel:async()=>{if(!formCb||!formCb.onDel)return;if(!formCb.armed){formCb.armed=true;const b=$('[data-a="fdel"]');if(b)b.textContent=t('wipe2');return}await formCb.onDel()}
 };
+
+/* ---------- v4: daily work (journal workflow, early departure, monthly history, full weekly programme) ---------- */
+ST.early='e';STR.e='early';Object.assign(SL,{sport:'sp',creative:'cr',outing:'o'});Object.assign(SLR,{sp:'sport',cr:'creative',o:'outing'});
+const PROWS=['b','l','s','a','sp','cr','o'];
+const isIn=x=>['p','l','e'].includes(x);
+let jTab='all',jCls='',attTab='day',attM=today().slice(0,7);
+loadDay=async function(){S.att={};S.jr={};try{
+  ok(await sb.from('attendance').select('*').eq('day',day)).forEach(r=>{S.att[r.child_id]={s:ST[r.status]||'',in:hm(r.time_in),out:hm(r.time_out),by:r.picked_up_by||''}});
+  ok(await sb.from('journal').select('*').eq('day',day)).forEach(r=>{S.jr[r.child_id]={b:r.breakfast||'',m:r.meal||'',s:r.snack||'',nf:hm(r.nap_from),nt:hm(r.nap_to),h:r.mood||'',r:r.note||'',st:r.status||(r.published?'published':'draft')}})}catch(e){console.error(e)}};
+const jrRow4=(id,j)=>({child_id:id,day,breakfast:nn(j.b),meal:nn(j.m),snack:nn(j.s),nap_from:nn(j.nf),nap_to:nn(j.nt),mood:nn(j.h),note:nn(j.r),status:j.st||'draft',published:j.st==='published'});
+const jPill=st=>`<span class="pill ${st==='published'?'ok':st==='submitted'?'warn':'mut'}">${t('js_'+(st||'draft'))}</span>`;
+const mealS=j=>['b','m','s'].map(x=>j[x]?t('ms_'+j[x]):'—').join(' · ');
+const napS=j=>j.nf||j.nt?esc((j.nf||'…')+' – '+(j.nt||'…')):'—';
+
+V.journal=function(){
+  const all=act().filter(k=>isIn(stOf(k.id))),mg=isMgr(),done=all.filter(k=>S.jr[k.id]).length;
+  const drafts=all.filter(k=>S.jr[k.id]&&S.jr[k.id].st==='draft').length,sub=all.filter(k=>S.jr[k.id]&&S.jr[k.id].st==='submitted').length;
+  const list=all.filter(k=>(!jCls||k.classId===jCls)&&(jTab==='all'||(S.jr[k.id]||{}).st==='submitted'));
+  const n=mg?drafts+sub:drafts;
+  return head(t('journal'),dmy(day),n?pbtn('jall',t(mg?'jPubAll':'jSendAll')+' ('+n+')','check','pri'):'')+
+  tabs('jtab',jTab,[['all',t('jToday')],['sub',t('jToVal')+' ('+sub+')']])+
+  `<div class="tw"><div class="tb"><input type="date" id="day" data-c="day" value="${day}" aria-label="${t('date')}"><select id="jcls" data-c="jcls" aria-label="${t('cls')}">${opt('',t('allCls'),jCls)}${clsOpts(jCls)}</select><span class="sp"></span><small class="hint" style="margin:0">${done}/${all.length} ${t('jCount')}</small></div>`+
+  (list.length?`<table><thead><tr><th>${t('name')}</th><th>${t('meals')}</th><th>${t('nap')}</th><th>${t('mood')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${list.map(k=>{const j=S.jr[k.id];
+    return `<tr><td>${who(k.name,esc(clsName(k.classId)))}</td><td>${j?esc(mealS(j)):'—'}</td><td class="n">${j?napS(j):'—'}</td><td>${j&&j.h?t('h_'+j.h):'—'}</td><td>${j?jPill(j.st):'—'}</td>
+    <td>${btn('jopen',t('jOpen'),'sm','data-id="'+esc(k.id)+'"')}</td></tr>`}).join('')}</tbody></table>`:`<p class="empty">${all.length?'—':t('jrHint')}</p>`)+`</div>`;
+};
+V.family=function(){
+  const kids=S.children;
+  if(!kids.length)return head(t('family'),'')+`<div class="card empty">${t('noFam')}</div>`;
+  return head(t('family'),dmy(day),`<input type="date" id="day" data-c="day" value="${day}" aria-label="${t('date')}">`)+`<div class="cols">${kids.map(k=>{const a=S.att[k.id]||{},j=S.jr[k.id],inv=S.invoices.filter(i=>i.childId===k.id).sort((x,y)=>String(y.month).localeCompare(String(x.month)));
+    const kv=(l,v)=>`<div class="kv"><span>${l}</span><span>${v}</span></div>`;
+    return `<div class="card">${who(k.name,esc(clsName(k.classId)))}
+    <h3 style="margin-top:14px">${t('attendance')}</h3>${kv(t('status'),a.s?`<span class="pill ${a.s==='a'?'bad':a.s==='p'?'ok':'warn'}">${t('st_'+a.s)}</span>`:'—')}${kv(t('arr'),esc(a.in||'—'))}${kv(t('dep'),esc(a.out||'—'))}
+    <h3 style="margin-top:14px">${t('journal')}</h3>${j?kv(t('bfast'),j.b?t('m_'+j.b):'—')+kv(t('lunch'),j.m?t('m_'+j.m):'—')+kv(t('snackL'),j.s?t('m_'+j.s):'—')+kv(t('nap'),napS(j))+kv(t('mood'),j.h?t('h_'+j.h):'—')+(j.r?`<p style="margin-top:6px">${esc(j.r)}</p>`:''):`<p class="kv">${t('noJr')}</p>`}
+    <h3 style="margin-top:14px">${t('invoices')}</h3>${inv.length?inv.map(i=>`<div class="kv" style="padding:4px 0"><span>${esc(mLabel(i.month))}</span><span>${esc(money(i.amount))} <span class="pill ${i.paid?'ok':'bad'}">${t(i.paid?'paid':'due')}</span></span></div>`).join(''):'<p class="kv">—</p>'}</div>`}).join('')}</div>`;
+};
+
+attRows=function(){
+  const q2=attQ.trim().toLowerCase(),kids=act().filter(k=>(!attCls||k.classId===attCls)&&(!q2||String(k.name).toLowerCase().includes(q2)));
+  if(!kids.length)return `<tr><td colspan="5" class="empty">${t('noKids')}</td></tr>`;
+  return kids.map(k=>{const a=S.att[k.id]||{},st=a.s||'';
+    return `<tr><td>${who(k.name,esc(clsName(k.classId))+(k.allergy?' · <span class="neg">'+esc(k.allergy)+'</span>':''))}</td>
+    <td><div class="seg">${[['p','ok'],['l','warn'],['a','no'],['e','warn']].map(x=>`<button class="btn sm ${st===x[0]?'on '+x[1]:''}" data-a="att" data-id="${esc(k.id)}" data-s="${x[0]}" aria-pressed="${st===x[0]}">${t('st_'+x[0])}</button>`).join('')}</div></td>
+    <td class="n">${esc(a.in||'—')}</td><td class="n">${a.out?esc(a.out):(st==='p'||st==='l'?pbtn('exit',t('dep'),'log-out','sm','data-id="'+esc(k.id)+'"'):'—')}</td><td>${esc(a.by||'—')}</td></tr>`}).join('');
+};
+async function loadHist(){S.hist=null;try{const y=Number(attM.slice(0,4)),m=Number(attM.slice(5,7)),last=new Date(y,m,0).getDate();
+  const rows=ok(await sb.from('attendance').select('*').gte('day',attM+'-01').lte('day',attM+'-'+pad(last))),h={};
+  rows.forEach(r=>{const x=h[r.child_id]=h[r.child_id]||{p:0,l:0,a:0,e:0};const k=ST[r.status];if(k)x[k]++});S.hist=h}catch(e){onErr(e);S.hist={}}}
+const histRows=()=>act().map(k=>{const x=(S.hist||{})[k.id]||{p:0,l:0,a:0,e:0},tot=x.p+x.l+x.a+x.e;return {k,x,tot,rate:tot?Math.round((tot-x.a)/tot*100):null}});
+V.attendance=function(){
+  const kids=act(),c={p:0,l:0,a:0,u:0,e:0};kids.forEach(k=>{c[stOf(k.id)||'u']++});
+  const tb=tabs('atab',attTab,[['day',t('aDay')],['hist',t('aHist')]]);
+  if(attTab==='hist'){const hr=histRows();
+    return head(t('attendance'),mLabel(attM),`<input type="month" id="attM" data-c="attM" value="${attM}" aria-label="${t('month')}">`+pbtn('xHist',t('xls'),'download'))+tb+
+    (S.hist?`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('st_p')}</th><th>${t('st_l')}</th><th>${t('st_a')}</th><th>${t('st_e')}</th><th>${t('rate')}</th></tr></thead><tbody>${hr.map(r=>`<tr><td>${who(r.k.name,esc(clsName(r.k.classId)))}</td><td class="n">${r.x.p}</td><td class="n">${r.x.l}</td><td class="n">${r.x.a}</td><td class="n">${r.x.e}</td><td class="n">${r.rate==null?'—':r.rate+' %'}</td></tr>`).join('')}</tbody></table></div>`:`<p class="empty">${t('loading')}</p>`);}
+  return head(t('attendance'),dmy(day),pbtn('allP',t('allPresent'),'check','pri'))+tb+
+  `<div class="kpis">${tile(t('st_p'),c.p+c.e,c.e?c.e+' · '+t('st_e'):'','user-check','ok')}${tile(t('st_l'),c.l,'','clock','warn')}${tile(t('st_a'),c.a,'','user-x','bad')}${tile(t('unmarked'),c.u,'','calendar','info')}</div>
+  <div class="tw"><div class="tb"><input type="date" id="day" data-c="day" value="${day}" aria-label="${t('date')}"><select id="acls" data-c="acls" aria-label="${t('cls')}">${opt('',t('allCls'),attCls)}${clsOpts(attCls)}</select>
+   <label class="sbox">${ic('search')}<input id="aq" type="search" placeholder="${t('searchKid')}" value="${esc(attQ)}" aria-label="${t('searchKid')}"></label></div>
+  <table><thead><tr><th>${t('name')}</th><th>${t('status')}</th><th>${t('arr')}</th><th>${t('dep')}</th><th>${t('by')}</th></tr></thead><tbody id="arows">${attRows()}</tbody></table></div>
+  <p class="hint">${t('checkId')}</p>`;
+};
+
+const _lw=loadWeek;
+loadWeek=async function(){await _lw();S.progPub=false;try{const w=ok(await sb.from('program_weeks').select('*').eq('week_start',week).maybeSingle());S.progPub=!!(w&&w.published)}catch(e){}};
+const progTable=edit=>`<table><thead><tr><th></th>${[0,1,2,3,4].map(i=>`<th>${t('d'+i)}<br>${dmy(addDays(week,i)).slice(0,5)}</th>`).join('')}</tr></thead><tbody>${PROWS.map(r=>`<tr><th>${t('r_'+r)}</th>${[0,1,2,3,4].map(i=>{const v=(S.prog['d'+i]||{})[r]||'';return `<td>${edit?`<input type="text" data-c="prog" data-d="d${i}" data-r="${r}" value="${esc(v)}" aria-label="${t('r_'+r)} ${t('d'+i)}">`:esc(v||'—')}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+V.program=function(){
+  const mg=isMgr(),any=Object.keys(S.prog).length>0;
+  return head(t('program'),t('week')+' '+dmy(week)+' – '+dmy(addDays(week,4)),btn('wk',t('prev'),'','data-n="-7"')+btn('wk',t('thisW'),'','data-n="0"')+btn('wk',t('next'),'','data-n="7"'))+
+  (mg?`<div class="bar">${pbtn('pcopy',t('pCopy'),'refresh-cw')}${pbtn('pprint',t('pPrint'),'printer')}${pbtn('ppub',t(S.progPub?'pUnpub':'pPub'),'check',S.progPub?'':'pri')}</div><div class="al ${S.progPub?'info':''}">${ic(S.progPub?'check':'triangle-alert')}<div><b>${t(S.progPub?'pOn':'pOff')}</b></div></div>`:'')+
+  (!mg&&!any?`<div class="card empty">${t(me.role==='parent'?'pNone':'noProg')}</div>`:`<div class="tw">${progTable(mg)}</div>`);
+};
+
+Object.assign(A,{
+jtab:d=>{jTab=d.t;draw(true)},
+atab:d=>{attTab=d.t;if(attTab==='hist')loadHist().then(()=>draw(true));draw(true)},
+jopen:d=>{const k=kid(d.id);if(!k)return;const j=S.jr[d.id]||{st:'draft'},mg=isMgr();if(j.st==='published'&&!mg){toast(t('jLocked'));return}
+  const mo=[['','—']].concat(['all','half','few','no'].map(x=>[x,t('m_'+x)])),sts=(mg?['draft','submitted','published']:['draft','submitted']).map(x=>[x,t('js_'+x)]);
+  openForm(t('journal')+' · '+k.name,[{k:'b',label:t('bfast'),type:'select',opts:mo},{k:'m',label:t('lunch'),type:'select',opts:mo},{k:'s',label:t('snackL'),type:'select',opts:mo},{k:'h',label:t('mood'),type:'select',opts:[['','—']].concat(['happy','calm','tired','sad'].map(x=>[x,t('h_'+x)]))},
+    {k:'nf',label:t('napF'),type:'time'},{k:'nt',label:t('napT'),type:'time'},{k:'r',label:t('remark'),type:'area'},{k:'st',label:t('status'),type:'select',opts:sts}],j,
+    async v=>{if(await safe(async()=>{ok(await sb.from('journal').upsert(jrRow4(d.id,v)));await loadDay();draw()},t('saved')))closeForm()})},
+jall:async()=>{const mg=isMgr(),rows=act().filter(k=>S.jr[k.id]&&(mg?S.jr[k.id].st!=='published':S.jr[k.id].st==='draft')).map(k=>jrRow4(k.id,Object.assign({},S.jr[k.id],{st:mg?'published':'submitted'})));
+  if(rows.length)await safe(async()=>{ok(await sb.from('journal').upsert(rows));await loadDay();draw()},t('saved'))},
+exit:d=>{const k=kid(d.id);if(!k)return;const early=!!d.early,ps=picks(k),opts=[].concat(k.parent?[[k.parent,k.parent+' ('+t('parent')+')']]:[],ps.map(x=>[x,x]),[['',t('other')]]);
+  openForm(t(early?'st_e':'exit')+' · '+k.name,[{type:'note',k:'_',label:ps.length?t('checkId'):t('noAuth')},{k:'by',label:t('by'),type:'select',opts},{k:'other',label:t('other')}],{by:opts[0][0]},
+  async v=>{const by=v.by||v.other;if(!by){toast(t('need')+t('by'));return}const cur=S.att[d.id]||{};if(await setAtt(d.id,Object.assign({out:nowHM(),by},early?{s:'e',in:cur.in||nowHM()}:{})))closeForm()})},
+xHist:()=>saveFile('presences-'+attM+'.csv',csv([[t('name'),t('cls'),t('st_p'),t('st_l'),t('st_a'),t('st_e'),t('rate')]].concat(histRows().map(r=>[r.k.name,clsName(r.k.classId),r.x.p,r.x.l,r.x.a,r.x.e,r.rate==null?'':r.rate+' %'])))),
+pcopy:async()=>{await safe(async()=>{const pv=addDays(week,-7),rows=ok(await sb.from('program').select('*').gte('day',pv).lte('day',addDays(pv,4)));if(!rows.length){toast(t('nothing'));return}
+  ok(await sb.from('program').upsert(rows.map(r=>({nursery_id:me.nursery_id,day:addDays(r.day,7),slot:r.slot,content:r.content}))));await loadWeek();draw(true);toast(t('copied'))})},
+ppub:async()=>{await safe(async()=>{ok(await sb.from('program_weeks').upsert({nursery_id:me.nursery_id,week_start:week,published:!S.progPub}));await loadWeek();draw(true)},t('saved'))},
+pprint:()=>{const h=`<!DOCTYPE html><html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}"><head><meta charset="utf-8"><title>${esc(t('program'))}</title><style>body{font-family:Tahoma,Arial,sans-serif;color:#111;margin:24px}h1{font-size:20px;margin:0}p{margin:4px 0 16px;color:#555}table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:8px;text-align:start;vertical-align:top;font-size:13px}thead th{background:#eee}@page{size:landscape}</style></head><body><h1>${esc(S.cfg.name||'')}</h1><p>${esc(t('program')+' · '+t('week')+' '+dmy(week)+' – '+dmy(addDays(week,4)))}</p>${progTable(false)}</body></html>`;
+  const w=window.open('','_blank');if(w){w.document.write(h);w.document.close();w.focus();setTimeout(()=>w.print(),300)}else saveFile('programme-'+week+'.html',h)}
+});
+const _att=A.att;A.att=d=>{if(d.s!=='e')return _att(d);if((S.att[d.id]||{}).s!=='e')A.exit({id:d.id,early:1})};
+document.addEventListener('change',e=>{const c=e.target.dataset?e.target.dataset.c:'';if(c==='jcls'){jCls=e.target.value;draw(true)}else if(c==='attM'&&e.target.value){attM=e.target.value;loadHist().then(()=>draw(true))}});
+
 const clsFields=()=>[{k:'name',label:t('name'),req:1},{k:'ageR',label:t('ageR')},{k:'cap',label:t('cap'),type:'number'},{k:'fee',label:t('fee'),type:'number'}];
 const staffFields=()=>[{k:'name',label:t('name'),req:1},{k:'job',label:t('job')},{k:'phone',label:t('phone'),type:'tel'},{k:'salary',label:t('salary'),type:'number'}];
 const newsFields=()=>[{k:'title',label:t('title'),req:1,wide:1},{k:'date',label:t('date'),type:'date',req:1},{k:'text',label:t('text'),type:'area'}];
