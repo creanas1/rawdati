@@ -344,6 +344,31 @@ nav button[aria-current="page"] span:first-child::before,nav button[aria-current
   .tb{padding:10px}
 }
 
+
+/* ===== v5 ===== */
+.qa{font:inherit;text-align:start;cursor:pointer;color:var(--ink);transition:transform .18s var(--ease),border-color .18s var(--ease)}
+.qa:hover{border-color:var(--accent);transform:translateY(-2px)}
+.qa span{font-weight:700;color:var(--ink);margin-top:38px}
+.thread{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;padding:4px}
+.msg{max-width:78%;padding:9px 13px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,var(--surface));align-self:flex-start}
+.msg.me{background:var(--accent);color:var(--accent-ink);align-self:flex-end}
+.msg small{display:block;opacity:.75;font-size:.75rem;margin-top:3px}
+#bell{position:relative;padding:7px 9px}
+#bell .bdg{position:absolute;top:-6px;inset-inline-end:-6px;box-shadow:0 0 0 2px var(--surface)}
+a.btn{text-decoration:none}
+.rowi span{min-width:0}
+@media (max-width:820px){
+  table:has(#arows){min-width:0}
+  table:has(#arows) thead{display:none}
+  table:has(#arows) tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:12px;border-bottom:1px solid var(--line)}
+  table:has(#arows) td{border:0;padding:0}
+  table:has(#arows) td:nth-child(1),table:has(#arows) td:nth-child(2),table:has(#arows) td:nth-child(5){grid-column:1/-1}
+  table:has(#arows) td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:.82rem}
+  table:has(#arows) .seg{width:100%;justify-content:space-between}
+  .msg{max-width:92%}
+  #qa{display:none}
+}
+
 /* people who ask for less motion or less transparency, and browsers without backdrop blur */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media (prefers-reduced-transparency: reduce){:root{--glass:var(--surface);--glass-strong:var(--surface);--rail-glass:var(--rail);--blur:none}}
@@ -367,7 +392,7 @@ nav button[aria-current="page"] span:first-child::before,nav button[aria-current
     <div class="me" id="me"></div>
     <div class="lang" style="margin-top:0"><button class="btn sm" data-a="lang" data-l="ar">العربية</button><button class="btn sm" data-a="lang" data-l="fr">Français</button></div>
   </aside>
-  <div class="work"><header class="top"><label class="sbox" id="gbox"><input id="gq" type="search"></label><span class="who" id="who"></span><button class="btn pri sm" data-a="go" data-v="attendance" id="qa"></button></header><main id="main"></main></div>
+  <div class="work"><header class="top"><label class="sbox" id="gbox"><input id="gq" type="search"></label><span class="who" id="who"></span><button class="btn sm" id="bell" data-a="go" data-v="notif" hidden></button><button class="btn pri sm" data-a="go" data-v="attendance" id="qa"></button></header><main id="main"></main></div>
 </div>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status"></div>
@@ -376,7 +401,7 @@ nav button[aria-current="page"] span:first-child::before,nav button[aria-current
 const L={
 home:["لوحة القيادة","Tableau de bord"],children:["الأطفال","Enfants"],attendance:["الحضور","Présences"],journal:["الدفتر اليومي","Carnet du jour"],
 classes:["الأقسام","Classes"],program:["الوجبات والأنشطة","Repas et activités"],finance:["المالية","Finances"],staff:["الموظفون","Personnel"],
-news:["الإعلانات","Annonces"],setup:["الإعدادات","Réglages"],
+news:["التواصل","Communication"],setup:["الإعدادات","Réglages"],
 appSub:["تسيير الروض","Gestion de la crèche"],dh:["درهم","DH"],
 enrolled:["طفل مسجل","enfants inscrits"],present:["الحاضرون اليوم","Présents aujourd'hui"],absent:["الغائبون","Absents"],unmarked:["لم يُسجَّلوا بعد","Non pointés"],
 revM:["مداخيل الشهر","Recettes du mois"],unpaid:["واجبات غير مؤداة","Impayés"],expM:["مصاريف الشهر","Dépenses du mois"],profit:["ربح الشهر","Résultat du mois"],
@@ -441,7 +466,34 @@ linkKids:["ربط الأطفال","Lier les enfants"],linkCls:["تحديد ال�
 pub:["نشر للآباء","Publier aux parents"],pubd:["منشور","Publié"],pubAll:["نشر الكل","Tout publier"],
 noFam:["لا يوجد أطفال مرتبطون بحسابك بعد. تواصل مع إدارة الروض.","Aucun enfant lié à votre compte. Contactez la direction."],noJr:["لم يُنشر دفتر هذا اليوم بعد.","Le carnet de ce jour n'est pas encore publié."],
 trialLeft:["الفترة التجريبية: الأيام المتبقية","Essai gratuit : jours restants"],expired:["انتهت صلاحية الاشتراك. يمكنك قراءة البيانات فقط. تواصل مع المزوّد للتجديد.","Abonnement expiré. Lecture seule. Contactez le fournisseur pour renouveler."],
-e_cred:["البريد أو كلمة السر غير صحيحة.","E-mail ou mot de passe incorrect."],e_nomail:["لا يوجد حساب بهذا البريد. اطلب من الشخص إنشاء حسابه أولًا.","Aucun compte avec cet e-mail. La personne doit d'abord créer son compte."],e_linked:["هذا الحساب مرتبط بروض من قبل.","Ce compte est déjà rattaché à une crèche."],e_conf:["يجب تأكيد البريد الإلكتروني أولًا.","Vous devez d'abord confirmer votre e-mail."],st_e:["خروج مبكر","Départ anticipé"],r_sp:["نشاط رياضي","Activité sportive"],r_cr:["ورشة إبداعية","Atelier créatif"],r_o:["خرجة تربوية","Sortie pédagogique"],
+e_cred:["البريد أو كلمة السر غير صحيحة.","E-mail ou mot de passe incorrect."],e_nomail:["لا يوجد حساب بهذا البريد. اطلب من الشخص إنشاء حسابه أولًا.","Aucun compte avec cet e-mail. La personne doit d'abord créer son compte."],e_linked:["هذا الحساب مرتبط بروض من قبل.","Ce compte est déjà rattaché à une crèche."],e_conf:["يجب تأكيد البريد الإلكتروني أولًا.","Vous devez d'abord confirmer votre e-mail."],security:["الأمان","Sécurité"],docs:["الوثائق والتقارير","Documents et rapports"],notif:["الإشعارات","Notifications"],
+secSub:["التراخيص، الدخول والخروج، والحوادث","Autorisations, entrées/sorties et incidents"],secCheck:["مراقبة الخروج","Contrôle de sortie"],secAuth:["المرخص لهم","Autorisations"],secLog:["الدخول والخروج","Entrées et sorties"],secInc:["الحوادث","Incidents"],
+pickKid:["اختر طفلًا…","Choisir un enfant…"],whoCame:["اسم الشخص الحاضر","Nom de la personne qui se présente"],okAuth:["مرخص له باستلام الطفل. تحقق من بطاقة هويته.","Personne autorisée. Vérifiez sa pièce d'identité."],
+noAuthV:["غير مرخص له. لا تسلّم الطفل واتصل بولي الأمر.","Personne non autorisée. Ne remettez pas l'enfant et appelez le parent."],logRefuse:["تسجيل محاولة مرفوضة","Enregistrer la tentative refusée"],refused:["محاولة استلام مرفوضة","Tentative de récupération refusée"],
+addAuth:["إضافة شخص مرخص له","Ajouter une personne autorisée"],relation:["الصلة","Lien"],idNo:["رقم البطاقة الوطنية","N° de CIN"],child:["الطفل","Enfant"],noAuthL:["لا يوجد أشخاص مرخص لهم بعد.","Aucune personne autorisée pour l'instant."],
+addInc:["تسجيل حادث","Déclarer un incident"],details:["التفاصيل","Détails"],actionT:["الإجراء المتخذ","Mesure prise"],noInc:["لا توجد حوادث مسجلة.","Aucun incident enregistré."],editTime:["تعديل الأوقات","Modifier les horaires"],lateAuto:["سُجّل متأخرًا: بعد","Enregistré en retard : après"],
+room:["القاعة","Salle"],assign:["تعيين الأطفال","Affecter des enfants"],listB:["القائمة","Liste"],educators:["المربيات","Éducatrices"],
+stTeam:["الفريق","Équipe"],stLeaves:["العطل والغيابات","Congés et absences"],stPay:["الأجور","Salaires"],sched:["أوقات العمل","Horaires"],hired:["تاريخ الالتحاق","Date d'embauche"],account:["الحساب","Compte"],noAcc:["بدون حساب","Sans compte"],
+addLeave:["طلب عطلة","Nouveau congé"],fromD:["من","Du"],toD:["إلى","Au"],kind:["النوع","Type"],lk_annual:["عطلة سنوية","Congé annuel"],lk_sick:["مرض","Maladie"],lk_other:["أخرى","Autre"],ls_pending:["في الانتظار","En attente"],ls_approved:["مقبولة","Approuvé"],ls_refused:["مرفوضة","Refusé"],approve:["قبول","Approuver"],refuse:["رفض","Refuser"],noLeave:["لا توجد عطل.","Aucun congé."],
+comMsg:["الرسائل","Messages"],comAnn:["الإعلانات","Annonces"],comEv:["الأحداث","Événements"],msgPh:["اكتب رسالتك…","Votre message…"],send:["إرسال","Envoyer"],noMsg:["لا توجد رسائل بعد. اكتب أول رسالة.","Aucun message. Écrivez le premier."],msgNote:["رسائل داخلية بين الإدارة وأولياء الأمور.","Messagerie interne entre la direction et les parents."],
+addEv:["حدث جديد","Nouvel événement"],place:["المكان","Lieu"],timeL:["الساعة","Heure"],
+alNow:["تنبيهات حالية","Alertes en cours"],history:["السجل","Historique"],aJr:["تقارير تنتظر المصادقة","Rapports du carnet à valider"],aLeave:["طلبات عطل في الانتظار","Demandes de congé en attente"],aEvent:["حدث قريب","Événement proche"],noLog:["لا يوجد نشاط مسجل بعد.","Aucune activité enregistrée."],
+dMonthly:["التقرير الشهري","Rapport mensuel"],dMonthlyS:["ملخص النشاط والمالية للطباعة","Synthèse activité et finances à imprimer"],dUnpaid:["لائحة المتأخرات","Liste des impayés"],dUnpaidS:["تصدير Excel للفواتير غير المؤداة","Export Excel des factures dues"],dReg:["سجل الأطفال","Registre des enfants"],dRegS:["تصدير Excel كامل","Export Excel complet"],dBak:["نسخة احتياطية","Sauvegarde"],dBakS:["ملف واحد بكل البيانات","Un fichier avec toutes les données"],
+addDoc:["إضافة وثيقة","Ajouter un document"],fileL:["الملف (10 ميغا كحد أقصى)","Fichier (10 Mo max)"],pVis:["مرئية للآباء","Visible par les parents"],allCat:["كل الأصناف","Toutes catégories"],dc_rules:["نظام داخلي","Règlement"],dc_contract:["عقود","Contrats"],dc_form:["استمارات","Formulaires"],dc_admin:["إداري","Administratif"],dc_other:["أخرى","Autres"],noDocs:["لا توجد وثائق.","Aucun document."],open:["فتح","Ouvrir"],e_file:["اختر ملفًا لا يتجاوز 10 ميغا.","Choisissez un fichier de 10 Mo maximum."],
+payments:["الأداءات","Paiements"],addInv:["فاتورة جديدة","Nouvelle facture"],report:["تقرير الشهر","Rapport du mois"],wa:["واتساب","WhatsApp"],noPay:["لا توجد أداءات هذا الشهر.","Aucun paiement ce mois."],
+remind:["السلام عليكم، نذكّركم بواجب {m} الخاص بـ {n}: {a}. شكرًا لكم. {c}","Bonjour, nous vous rappelons le règlement de {m} pour {n} : {a}. Merci. {c}"],
+jrMsg:["السلام عليكم، يوم {n} ({d}): الفطور {b}، الغداء {l}، اللمجة {s}، القيلولة {z}، المزاج {h}. {r} {c}","Bonjour, journée de {n} ({d}) : petit-déjeuner {b}, déjeuner {l}, goûter {s}, sieste {z}, humeur {h}. {r} {c}"],
+miss:["وثائق ناقصة","doc. manquants"],docsReq:["الوثائق المقدَّمة","Documents fournis"],
+sEst:["المؤسسة","Établissement"],sData:["البيانات والنسخ","Données et sauvegarde"],sLog:["سجل النشاط","Journal d'activité"],sLaw:["القانون 09-08","Conformité 09-08"],sLic:["الترخيص","Licence"],
+slogan:["الشعار المكتوب","Slogan"],address:["العنوان","Adresse"],website:["الموقع","Site web"],year:["السنة الدراسية","Année scolaire"],openT:["وقت الفتح","Ouverture"],lateT:["حد التأخر (متأخر بعد)","Heure limite d'arrivée (retard après)"],closeT:["وقت الإغلاق","Fermeture"],dueDay:["يوم استحقاق الفواتير","Jour d'échéance des factures"],reqDocsL:["الوثائق المطلوبة عند التسجيل (وثيقة في كل سطر)","Documents requis à l'inscription (un par ligne)"],
+restore:["استرجاع نسخة احتياطية","Restaurer une sauvegarde"],restoreT:["تأكيد الاسترجاع","Confirmer la restauration"],restoreP:["سيُدمج {n} سجلًّا من الملف مع البيانات الحالية. السجلات الموجودة بنفس المعرّف تُستبدل بنسخة الملف.","{n} enregistrements du fichier seront fusionnés avec les données actuelles. Ceux qui existent déjà seront remplacés par la version du fichier."],restored:["تم الاسترجاع.","Restauration terminée."],e_bak:["هذا الملف ليس نسخة احتياطية صالحة.","Ce fichier n'est pas une sauvegarde valide."],
+lawIn:["ما يوفّره التطبيق","Mesures intégrées"],lawOut:["ما يبقى على عاتق المؤسسة","À la charge de l'établissement"],
+law1:["صلاحيات حسب الدور، والمربية ترى أقسامها فقط|ولي الأمر يرى أطفاله فقط|المعلومات الطبية محجوبة عن المحاسب|تقارير الدفتر لا تصل للآباء إلا بعد المصادقة|سجل نشاط بالتاريخ والاسم|بيانات كل روض معزولة على الخادم","Accès par rôle ; l'éducatrice ne voit que ses classes|Un parent ne voit que ses enfants|Informations médicales masquées au comptable|Carnet visible des parents après validation|Journal d'activité horodaté|Données isolées par établissement"],
+law2:["التصريح بالمعالجة لدى اللجنة الوطنية CNDP|إخبار الآباء عند التسجيل|أخذ موافقة مكتوبة على الصور والخرجات|تحديد مدة الاحتفاظ بالبيانات|نسخ احتياطية منتظمة|معالجة طلبات الاطلاع والتصحيح","Déclarer le traitement auprès de la CNDP|Informer les parents à l'inscription|Recueillir les consentements écrits (photos, sorties)|Définir une durée de conservation|Sauvegardes régulières|Traiter les demandes d'accès et de rectification"],
+lawNote:["هذه ليست استشارة قانونية. راجع CNDP أو مستشارًا للتأكد من وضعيتك.","Ceci n'est pas un avis juridique. Rapprochez-vous de la CNDP ou d'un conseil."],
+licTrial:["فترة تجريبية","Période d'essai"],licPaid:["اشتراك ساري حتى","Abonnement valable jusqu'au"],licExp:["منتهي","Expiré"],licId:["معرّف المؤسسة","Identifiant de l'établissement"],licHow:["للتجديد أرسل هذا المعرّف إلى المزوّد.","Pour renouveler, envoyez cet identifiant au fournisseur."],
+enrChart:["تطور عدد المسجلين","Évolution des inscriptions"],attChart:["الحضور الشهري (%)","Présences mensuelles (%)"],
+st_e:["خروج مبكر","Départ anticipé"],r_sp:["نشاط رياضي","Activité sportive"],r_cr:["ورشة إبداعية","Atelier créatif"],r_o:["خرجة تربوية","Sortie pédagogique"],
 jToday:["إدخال اليوم","Saisie du jour"],jToVal:["للمصادقة","À valider"],jCount:["تقرير مُدخل","rapports saisis"],jPubAll:["مصادقة ونشر الكل","Tout valider et publier"],jSendAll:["إرسال الكل للمصادقة","Tout envoyer à valider"],jOpen:["فتح","Ouvrir"],
 js_draft:["مسودة","Brouillon"],js_submitted:["للمصادقة","À valider"],js_published:["منشور","Publié"],jLocked:["هذا التقرير منشور. تعديله من صلاحية الإدارة.","Rapport publié. Seule la direction peut le modifier."],
 bfast:["الفطور","Petit-déjeuner"],lunch:["الغداء","Déjeuner"],snackL:["اللمجة","Goûter"],napF:["بداية القيلولة","Début de sieste"],napT:["نهاية القيلولة","Fin de sieste"],meals:["الوجبات","Repas"],
@@ -555,7 +607,7 @@ const kid=id=>S.children.find(c=>c.id===id);
 const clsOf=id=>S.classes.find(c=>c.id===id);
 const clsName=id=>{const c=clsOf(id);return c?c.name:'—'};
 const feeOf=c=>Number(c.fee)||Number((clsOf(c.classId)||{}).fee)||Number(S.cfg.fee)||0;
-const picks=c=>String(c.pickup||'').split('\n').map(s=>s.trim()).filter(Boolean);
+let picks=c=>String(c.pickup||'').split('\n').map(s=>s.trim()).filter(Boolean);
 function ageOf(b){if(!b)return'—';const d=parseD(b),n=new Date();let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;if(m<0)m=0;const y=Math.floor(m/12);return (y?y+' '+t('y')+' ':'')+(m%12)+' '+t('mo')}
 const stOf=id=>(S.att[id]||{}).s||'';
 const unpaidInv=()=>S.invoices.filter(i=>!i.paid);
@@ -707,7 +759,7 @@ function kidRows(){
 
 
 /* ---------- v3: icons, avatars, tabs, richer views ---------- */
-const ICONS={"layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "baby": "<path d=\"M9 12h.01\" /> <path d=\"M15 12h.01\" /> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" />", "smile": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" />", "calendar-check": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"m9 16 2 2 4-4\" />", "book-open": "<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />", "school": "<path d=\"M14 22v-4a2 2 0 1 0-4 0v4\" /> <path d=\"m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10\" /> <path d=\"M18 5v17\" /> <path d=\"m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6\" /> <path d=\"M6 5v17\" /> <circle cx=\"12\" cy=\"9\" r=\"2\" />", "utensils": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" /> <path d=\"M7 2v20\" /> <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\" /> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "sliders-horizontal": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" /> <line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" /> <line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" /> <line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" /> <line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" /> <line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" /> <line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" /> <line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" /> <line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" />", "user-check": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <polyline points=\"16 11 18 13 22 9\" />", "user-x": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"17\" x2=\"22\" y1=\"8\" y2=\"13\" /> <line x1=\"22\" x2=\"17\" y1=\"8\" y2=\"13\" />", "activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />", "trending-up": "<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /> <polyline points=\"16 7 22 7 22 13\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"7 10 12 15 17 10\" /> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />", "log-out": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /> <polyline points=\"16 17 21 12 16 7\" /> <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"M12 8v4\" /> <path d=\"M12 16h.01\" />", "file-warning": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />", "receipt": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /> <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" /> <path d=\"M12 17.5v-11\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "calendar": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" />", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"17 8 12 3 7 8\" /> <line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\" />"};
+const ICONS={"layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "baby": "<path d=\"M9 12h.01\" /> <path d=\"M15 12h.01\" /> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" />", "smile": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" />", "calendar-check": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"m9 16 2 2 4-4\" />", "book-open": "<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />", "school": "<path d=\"M14 22v-4a2 2 0 1 0-4 0v4\" /> <path d=\"m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10\" /> <path d=\"M18 5v17\" /> <path d=\"m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6\" /> <path d=\"M6 5v17\" /> <circle cx=\"12\" cy=\"9\" r=\"2\" />", "utensils": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" /> <path d=\"M7 2v20\" /> <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\" /> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "sliders-horizontal": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" /> <line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" /> <line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" /> <line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" /> <line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" /> <line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" /> <line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" /> <line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" /> <line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" />", "user-check": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <polyline points=\"16 11 18 13 22 9\" />", "user-x": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"17\" x2=\"22\" y1=\"8\" y2=\"13\" /> <line x1=\"22\" x2=\"17\" y1=\"8\" y2=\"13\" />", "activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />", "trending-up": "<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /> <polyline points=\"16 7 22 7 22 13\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"7 10 12 15 17 10\" /> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />", "log-out": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /> <polyline points=\"16 17 21 12 16 7\" /> <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"M12 8v4\" /> <path d=\"M12 16h.01\" />", "file-warning": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />", "receipt": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /> <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" /> <path d=\"M12 17.5v-11\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "calendar": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" />", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"17 8 12 3 7 8\" /> <line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\" />", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />", "file-text": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "bell": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" /> <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />", "message-circle": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" />", "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "trash-2": "<path d=\"M3 6h18\" /> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />"};
 const NAVI={home:'layout-dashboard',family:'baby',children:'smile',attendance:'calendar-check',journal:'book-open',classes:'school',program:'utensils',finance:'wallet',staff:'briefcase',news:'megaphone',team:'users',setup:'sliders-horizontal'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
 const TONES=['#B5846B','#7C9A86','#8E7FB8','#C29B4B','#6F93A8','#B07A93'];
@@ -816,7 +868,7 @@ function draw(force){
   const un=unpaidInv().length;
   const al=allowed(),nb=v=>al.includes(v)?`<button data-a="go" data-v="${v}" ${v===view?'aria-current="page"':''}>${ic(NAVI[v])}<span>${t(v)}</span>${v==='finance'&&un?`<span class="bdg">${un}</span>`:''}</button>`:'';
   const grp=(k,vs)=>{const h=vs.map(nb).join('');return h?`<h4>${t(k)}</h4>`+h:''};
-  $('#nav').innerHTML=nb('home')+nb('family')+grp('g_day',['children','attendance','journal','classes','program'])+grp('g_mng',['finance','staff','news'])+grp('g_sys',['team','setup']);
+  $('#nav').innerHTML=nb('home')+nb('family')+grp('g_day',['children','attendance','journal','classes','program','security'])+grp('g_mng',['finance','staff','docs','news'])+grp('g_sys',['notif','team','setup']);
   $('#me').innerHTML=`<b>${esc(me.full_name)}</b><span>${t('r_'+me.role)}</span>`+pbtn('logout',t('logout'),'log-out','sm');
   $('#qa').hidden=!al.includes('attendance');$('#gbox').hidden=!al.includes('children');if(!$('#gbox svg'))$('#gbox').insertAdjacentHTML('afterbegin',ic('search'));
   const g=$('#gq');g.placeholder=t('gsearch');g.setAttribute('aria-label',t('gsearch'));if(document.activeElement!==g)g.value=q;
@@ -996,6 +1048,257 @@ pprint:()=>{const h=`<!DOCTYPE html><html lang="${lang}" dir="${lang==='ar'?'rtl
 });
 const _att=A.att;A.att=d=>{if(d.s!=='e')return _att(d);if((S.att[d.id]||{}).s!=='e')A.exit({id:d.id,early:1})};
 document.addEventListener('change',e=>{const c=e.target.dataset?e.target.dataset.c:'';if(c==='jcls'){jCls=e.target.value;draw(true)}else if(c==='attM'&&e.target.value){attM=e.target.value;loadHist().then(()=>draw(true))}});
+
+
+/* ---------- v5: security, staff leave, classes, communication, notifications, documents, finance, settings ---------- */
+const T=x=>sb.from(x);
+Object.assign(S,{auth:[],inc:[],leaves:[],msgs:[],docs:[],log:[],edu:[],attMon:[]});
+ALLV.push('security','docs','notif');ROLE_VIEWS.educator.push('security','notif');ROLE_VIEWS.parent.push('docs');
+Object.assign(NAVI,{security:'shield-check',docs:'file-text',notif:'bell'});
+let secTab='check',secKid='',secQ='',stTab='team',comTab='msg',msgKid='',setTab='est',docCat='';
+const ext=(col,to2,from2)=>{const m=MAP[col],t0=m.to,f0=m.from;m.to=r=>Object.assign(t0(r),to2(r));m.from=o=>Object.assign(f0(o),from2(o))};
+ext('classes',r=>({room:r.room||''}),o=>({room:nn(o.room)}));
+ext('children',r=>({docs:r.docs_done||''}),o=>({docs_done:nn(o.docs)}));
+ext('staff',r=>({sched:r.schedule||'',hired:r.hired_on||'',pid:r.profile_id||''}),o=>({schedule:nn(o.sched),hired_on:nn(o.hired),profile_id:nn(o.pid)}));
+ext('news',r=>({kind:r.kind||'announcement',time:hm(r.event_time),place:r.place||''}),o=>({kind:o.kind||'announcement',event_time:nn(o.time),place:nn(o.place)}));
+ext('invoices',r=>({kind:r.kind||'monthly',label:r.label||''}),o=>({kind:o.kind||'monthly',label:nn(o.label)}));
+const LD={auth:['authorized_persons'],inc:['incidents',x=>x.order('happened_on',{ascending:false})],leaves:['leaves',x=>x.order('from_date',{ascending:false})],msgs:['messages',x=>x.order('created_at',{ascending:true}).limit(800)],docs:['documents',x=>x.order('created_at',{ascending:false})],log:['activity',x=>x.order('created_at',{ascending:false}).limit(100)],edu:['educator_classes']};
+async function ld(k){try{let x=T(LD[k][0]).select('*');if(LD[k][1])x=LD[k][1](x);S[k]=ok(await x)||[]}catch(e){console.error(e);S[k]=[]}}
+const _la=loadAll;
+loadAll=async function(){await _la();const r=me.role;
+  await Promise.all((r==='parent'?['auth','msgs','docs']:r==='educator'?['auth','inc','docs']:r==='accountant'?['docs']:['auth','inc','leaves','msgs','docs','log','edu']).map(ld));
+  try{const n=ok(await T('nurseries').select('*').maybeSingle());if(n)Object.assign(S.cfg,{slogan:n.slogan||'',address:n.address||'',email:n.email||'',website:n.website||'',ice:n.ice||'',rc:n.rc||'',tax:n.tax_id||'',year:n.school_year||'',open:hm(n.open_time),late:hm(n.late_after),close:hm(n.close_time),due:n.due_day||'',reqDocs:n.required_docs||''})}catch(e){}
+  S.attMon=[];if(isMgr()){try{S.attMon=ok(await sb.rpc('attendance_monthly'))||[]}catch(e){}}
+};
+function log(action,detail){try{T('activity').insert({nursery_id:me.nursery_id,actor_name:me.full_name,action,detail:String(detail||'').slice(0,200)}).then(()=>{},()=>{})}catch(e){}}
+const _put=Store.put,_del=Store.del;
+Store.put=async(c,id,d)=>{await _put(c,id,d);log(c,d.name||d.title||d.label||'')};
+Store.del=async(c,id)=>{await _del(c,id);log(c+' −','')};
+picks=c=>S.auth.filter(a=>a.child_id===c.id).map(a=>a.full_name+(a.relation?' - '+a.relation:'')).concat(String(c.pickup||'').split('\n').map(x=>x.trim()).filter(Boolean));
+const reqDocs=()=>String(S.cfg.reqDocs||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const missing=c=>{const r=reqDocs();if(!r.length)return c.docsOk?0:1;const h=String(c.docs||'').split('\n');return r.filter(d=>!h.includes(d)).length};
+const waNum=x=>{let n=String(x||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='212'+n.slice(1);return n.length>=11?n:''};
+const waBtn=(phone,text)=>{const n=waNum(phone);return n?`<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(text)}">${ic('message-circle')}<span>${t('wa')}</span></a>`:''};
+const fill=(k,o)=>t(k).replace(/\{(\w)\}/g,(m,x)=>o[x]==null?'':o[x]).replace(/\s+/g,' ').trim();
+const printDoc=(title,body)=>{const h=`<!DOCTYPE html><html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Tahoma,Arial,sans-serif;color:#111;margin:28px;max-width:820px}h1{font-size:20px;margin:0}h2{font-size:15px;margin:22px 0 8px}p{margin:4px 0;color:#555}table{width:100%;border-collapse:collapse}th,td{border:1px solid #bbb;padding:7px 9px;text-align:start;font-size:13px}th{background:#eee}img{max-height:60px;margin-bottom:6px}</style></head><body>${logoOK(S.cfg.logo)?`<img src="${esc(S.cfg.logo)}" alt="">`:''}<h1>${esc(S.cfg.name||'')}</h1><p>${esc(title)}</p>${body}</body></html>`;
+  const w=window.open('','_blank');if(w){w.document.write(h);w.document.close();w.focus();setTimeout(()=>w.print(),300)}else saveFile('rawdati.html',h)};
+
+/* forms: static blocks and file inputs */
+const _fh=fieldHTML;
+fieldHTML=function(f,v){if(f.type==='static')return `<div style="grid-column:1/-1">${f.html}</div>`;if(f.type==='file')return `<label class="w">${esc(f.label)}<input id="f_${f.k}" type="file"></label>`;return _fh(f,v)};
+readForm=function(){const o={};for(const f of formCb.fields){if(f.type==='note'||f.type==='static')continue;const e=$('#f_'+f.k);
+  o[f.k]=f.type==='file'?(e.files&&e.files[0])||null:f.type==='check'?e.checked:f.type==='number'?(parseFloat(e.value)||0):e.value.trim();if(f.req&&!o[f.k]){toast(t('need')+f.label);e.focus();return null}}return o};
+function rawForm(title,k,fields,rec,defaults){const id=rec?rec.id:uid();
+  openForm(title,fields,rec||defaults||{},async v=>{const row=Object.assign({id,nursery_id:me.nursery_id},defaults||{},v);Object.keys(row).forEach(x=>{if(row[x]==='')row[x]=null});
+    if(await safe(async()=>{ok(await T(LD[k][0]).upsert(row));await ld(k);log(LD[k][0],row.full_name||row.title||'');draw(true)},t('saved')))closeForm()},
+    rec?async()=>{if(await safe(async()=>{ok(await T(LD[k][0]).delete().eq('id',id));await ld(k);draw(true)}))closeForm()}:null)}
+crud=function(col,prefix,title,fields,rec,defaults){const id=rec?rec.id:uid();
+  openForm(title,fields,rec||defaults||{},async v=>{const body=Object.assign({},defaults||{},rec||{},v);if(await safe(()=>Store.put(col,id,body),t('saved')))closeForm()},rec?async()=>{if(await safe(()=>Store.del(col,id)))closeForm()}:null)};
+const kidOpts=()=>[['',t('pickKid')]].concat(act().map(k=>[k.id,k.name+' — '+clsName(k.classId)]));
+
+/* children: one checkbox per required document */
+function kidForm(rec){const req=reqDocs(),have=String((rec&&rec.docs)||'').split('\n'),mg=isMgr();
+  const fields=kidFields().filter(f=>f.k!=='pickup'&&(f.k!=='docsOk'||!req.length)).concat(req.length?[{type:'static',k:'_d',html:`<b>${t('docsReq')}</b>`}].concat(req.map((d,i)=>({k:'doc'+i,label:d,type:'check'}))):[]);
+  const vals=Object.assign({active:true,classId:fcls},rec||{});req.forEach((d,i)=>{vals['doc'+i]=have.includes(d)});const id=rec?rec.id:uid();
+  openForm(t(rec?'editKid':'addKid'),fields,vals,async v=>{const got=req.filter((d,i)=>v['doc'+i]);const body=Object.assign({},rec||{},v,req.length?{docs:got.join('\n'),docsOk:got.length===req.length}:{});
+    if(await safe(()=>Store.put('children',id,body),t('saved')))closeForm()},rec&&mg?async()=>{if(await safe(()=>Store.del('children',id)))closeForm()}:null)}
+kidRows=function(){
+  const q2=q.trim().toLowerCase();
+  const l=S.children.filter(c=>(kidTab==='arch'?c.active===false:c.active!==false)&&(kidTab!=='inc'||missing(c))&&(!fcls||c.classId===fcls)&&(!q2||(String(c.name)+' '+String(c.parent)+' '+String(c.phone)).toLowerCase().includes(q2))).sort((a,b)=>String(a.name).localeCompare(String(b.name),lang));
+  if(!l.length)return `<tr><td colspan="6" class="empty">${t('noKids')}</td></tr>`;
+  return l.map(c=>{const n=missing(c);return `<tr data-a="editKid" data-id="${esc(c.id)}" tabindex="0"><td>${who(c.name,c.since?esc(t('since')+' '+dmy(c.since)):'')}</td><td class="n">${esc(ageOf(c.birth))}</td><td>${esc(clsName(c.classId))}</td>
+    <td>${esc(c.parent||'')}<small>${esc(c.phone||'')}</small></td><td>${c.allergy?`<span class="pill bad">${esc(c.allergy)}</span>`:'—'}</td><td><span class="pill ${n?'warn':'ok'}">${n?(reqDocs().length?n+' '+t('miss'):t('incomplete')):t('complete')}</span></td></tr>`}).join('');
+};
+const _kids=V.children;
+V.children=function(){const a=S.children.filter(c=>c.active!==false),inc=a.filter(c=>missing(c)).length;return _kids().replace(/(data-t="inc">[^(<]*\()\d+/,'$1'+inc)};
+
+/* attendance: manual time edit, automatic late */
+attRows=function(){
+  const q2=attQ.trim().toLowerCase(),kids=act().filter(k=>(!attCls||k.classId===attCls)&&(!q2||String(k.name).toLowerCase().includes(q2)));
+  if(!kids.length)return `<tr><td colspan="5" class="empty">${t('noKids')}</td></tr>`;
+  return kids.map(k=>{const a=S.att[k.id]||{},st=a.s||'';
+    return `<tr><td>${who(k.name,esc(clsName(k.classId))+(k.allergy?' · <span class="neg">'+esc(k.allergy)+'</span>':''))}</td>
+    <td><div class="seg">${[['p','ok'],['l','warn'],['a','no'],['e','warn']].map(x=>`<button class="btn sm ${st===x[0]?'on '+x[1]:''}" data-a="att" data-id="${esc(k.id)}" data-s="${x[0]}" aria-pressed="${st===x[0]}">${t('st_'+x[0])}</button>`).join('')}</div></td>
+    <td class="n" data-l="${t('arr')}">${esc(a.in||'—')}</td><td class="n" data-l="${t('dep')}">${a.out?esc(a.out):(st==='p'||st==='l'?pbtn('exit',t('dep'),'log-out','sm','data-id="'+esc(k.id)+'"'):'—')}</td>
+    <td data-l="${t('by')}"><div class="acts" style="justify-content:space-between;align-items:center"><span>${esc(a.by||'—')}</span>${isIn(st)?`<button class="btn sm" data-a="attEdit" data-id="${esc(k.id)}" aria-label="${t('editTime')}">${ic('pencil')}</button>`:''}</div></td></tr>`}).join('');
+};
+
+/* classes */
+const eduOf=cid=>S.edu.filter(e=>e.class_id===cid).map(e=>(S.team.find(p=>p.id===e.profile_id)||{}).full_name).filter(Boolean);
+V.classes=function(){const mg=isMgr(),tot=act().length,cap=sum(S.classes,c=>c.cap);
+  return head(t('classes'),S.classes.length+' · '+tot+' / '+cap+' '+t('places'),mg?pbtn('addCls',t('addCls'),'plus','pri'):'')+
+  (S.classes.length?`<div class="grid2">${S.classes.map(c=>{const n=act().filter(k=>k.classId===c.id).length,cp=Number(c.cap)||0,pc=cp?Math.min(100,Math.round(n/cp*100)):0,ed=eduOf(c.id);
+    return `<div class="card"><h2>${esc(c.name)}</h2><p class="hint" style="margin:0">${esc([c.ageR,c.room].filter(Boolean).join(' · ')||'—')}</p><div class="kv" style="margin-top:12px"><span>${n} / ${cp} ${t('places')}</span><span>${pc} %</span></div><div class="meter"><i style="width:${pc}%"></i></div>
+    <div class="kv"><span>${t('educators')}</span></div><div class="acts" style="margin:4px 0 10px">${ed.length?ed.map(x=>`<span class="pill mut">${esc(x)}</span>`).join(''):'<span class="hint" style="margin:0">—</span>'}</div>
+    <div class="kv"><span>${t('fee')}</span><b style="color:var(--ink)">${esc(money(c.fee))}</b></div>
+    <div class="acts" style="margin-top:12px">${pbtn('clsList',t('listB'),'users','sm','data-id="'+esc(c.id)+'"')}${mg?pbtn('clsAssign',t('assign'),'plus','sm','data-id="'+esc(c.id)+'"')+`<button class="btn sm" data-a="editCls" data-id="${esc(c.id)}" aria-label="${t('edit')}">${ic('pencil')}</button>`:''}</div></div>`}).join('')}</div>`:`<div class="card empty">${t('noCls')}</div>`);
+};
+
+/* security */
+function secVerdict(){const k=kid(secKid);if(!k)return `<p class="hint">${t('pickKid')}</p>`;const ps=S.auth.filter(a=>a.child_id===k.id),q2=secQ.trim().toLowerCase();
+  const names=ps.map(a=>a.full_name).concat(k.parent?[k.parent]:[]).concat(String(k.pickup||'').split('\n').map(x=>x.trim()).filter(Boolean));
+  const hit=q2.length>1&&names.some(n=>String(n).toLowerCase().includes(q2));
+  return (q2.length>1?`<div class="al ${hit?'info':'bad'}">${ic(hit?'shield-check':'shield-alert')}<div><b>${t(hit?'okAuth':'noAuthV')}</b></div>${hit?'':pbtn('secRefuse',t('logRefuse'),'pencil','sm')}</div>`:'')+
+  (k.parent?`<div class="rowi">${who(k.parent,esc(t('parent')+(k.phone?' · '+k.phone:'')))}</div>`:'')+(ps.length?ps.map(a=>`<div class="rowi">${who(a.full_name,esc([a.relation,a.phone,a.id_number].filter(Boolean).join(' · ')))}</div>`).join(''):(k.parent?'':`<p class="empty">${t('noAuthL')}</p>`));}
+V.security=function(){const mg=isMgr();
+  const hd=head(t('security'),t('secSub'),secTab==='auth'&&mg?pbtn('addAuth',t('addAuth'),'plus','pri'):secTab==='inc'?pbtn('addInc',t('addInc'),'plus','pri'):'')+`<div class="al info">${ic('shield-check')}<div><b>${t('checkId')}</b></div></div>`+
+    tabs('sectab',secTab,[['check',t('secCheck')],['auth',t('secAuth')+' ('+S.auth.length+')'],['log',t('secLog')],['inc',t('secInc')+' ('+S.inc.length+')']]);
+  if(secTab==='check')return hd+`<div class="cols wide"><div class="card"><h2>${t('secCheck')}</h2><div class="fg" style="grid-template-columns:1fr"><label>${t('child')}<select id="seck" data-c="seck">${kidOpts().map(o=>opt(o[0],o[1],secKid)).join('')}</select></label>
+     <label>${t('whoCame')}<input id="secq" type="text" value="${esc(secQ)}" autocomplete="off"></label></div></div><div class="card"><h2>${t('secAuth')}</h2><div id="secv">${secVerdict()}</div></div></div>`;
+  if(secTab==='auth')return hd+(S.auth.length?`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('child')}</th><th>${t('relation')}</th><th>${t('phone')}</th><th>${t('idNo')}</th></tr></thead><tbody>${S.auth.map(a=>`<tr ${mg?'data-a="editAuth" tabindex="0"':''} data-id="${esc(a.id)}"><td>${who(a.full_name)}</td><td>${esc((kid(a.child_id)||{}).name||'—')}</td><td>${esc(a.relation||'')}</td><td class="n">${esc(a.phone||'')}</td><td class="n">${esc(a.id_number||'')}</td></tr>`).join('')}</tbody></table></div>`:`<div class="card empty">${t('noAuthL')}</div>`);
+  if(secTab==='log'){const rows=act().filter(k=>isIn(stOf(k.id)));return hd+`<div class="tw"><div class="tb"><input type="date" id="day" data-c="day" value="${day}" aria-label="${t('date')}"></div>${rows.length?`<table><thead><tr><th>${t('name')}</th><th>${t('arr')}</th><th>${t('dep')}</th><th>${t('by')}</th></tr></thead><tbody>${rows.map(k=>{const a=S.att[k.id]||{};return `<tr><td>${who(k.name,esc(clsName(k.classId)))}</td><td class="n">${esc(a.in||'—')}</td><td class="n">${esc(a.out||'—')}</td><td>${esc(a.by||'—')}</td></tr>`}).join('')}</tbody></table>`:`<p class="empty">${t('jrHint')}</p>`}</div>`}
+  return hd+(S.inc.length?`<div class="card">${S.inc.map(i=>`<div class="news"><time>${dmy(i.happened_on).slice(0,5)}</time><div><h3>${esc(i.title)}</h3><p>${esc([(kid(i.child_id)||{}).name,i.details].filter(Boolean).join(' · '))}</p>${i.action_taken?`<p class="hint">${esc(t('actionT')+': '+i.action_taken)}</p>`:''}<p class="hint">${esc(i.reported_by||'')}</p></div>${mg?`<button class="btn sm" data-a="editInc" data-id="${esc(i.id)}" aria-label="${t('edit')}">${ic('pencil')}</button>`:''}</div>`).join('')}</div>`:`<div class="card empty">${t('noInc')}</div>`);
+};
+const authFields=()=>[{k:'child_id',label:t('child'),type:'select',opts:kidOpts(),req:1},{k:'full_name',label:t('name'),req:1},{k:'relation',label:t('relation')},{k:'phone',label:t('phone'),type:'tel'},{k:'id_number',label:t('idNo')}];
+const incFields=()=>[{k:'title',label:t('title'),req:1,wide:1},{k:'child_id',label:t('child'),type:'select',opts:kidOpts()},{k:'happened_on',label:t('date'),type:'date',req:1},{k:'details',label:t('details'),type:'area'},{k:'action_taken',label:t('actionT'),type:'area'}];
+
+/* staff */
+const accOf=x=>S.team.find(p=>p.id===x.pid);
+V.staff=function(){const pend=S.leaves.filter(l=>l.status==='pending').length,mg=isMgr();
+  const hd=head(t('staff'),S.staff.length+' · '+t('payroll')+': '+money(sum(S.staff,x=>x.salary)),stTab==='leaves'?(mg?pbtn('addLeave',t('addLeave'),'plus','pri'):''):pbtn('addStaff',t('addStaff'),'plus','pri'))+tabs('sttab',stTab,[['team',t('stTeam')],['leaves',t('stLeaves')+' ('+pend+')'],['pay',t('stPay')]]);
+  if(!S.staff.length)return hd+`<div class="card empty">${t('noStaff')}</div>`;
+  if(stTab==='team')return hd+`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('job')}</th><th>${t('sched')}</th><th>${t('phone')}</th><th>${t('account')}</th></tr></thead><tbody>${S.staff.map(x=>{const a=accOf(x);return `<tr data-a="editStaff" data-id="${esc(x.id)}" tabindex="0"><td>${who(x.name,x.hired?esc(t('hired')+' '+dmy(x.hired)):'')}</td><td>${esc(x.job||'')}</td><td>${esc(x.sched||'—')}</td><td class="n">${esc(x.phone||'')}</td><td>${a?`<span class="pill ok">${t('r_'+a.role)}</span>`:`<span class="pill mut">${t('noAcc')}</span>`}</td></tr>`}).join('')}</tbody></table></div>`;
+  if(stTab==='pay')return hd+`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('job')}</th><th>${t('salary')}</th></tr></thead><tbody>${S.staff.map(x=>`<tr><td>${who(x.name)}</td><td>${esc(x.job||'')}</td><td class="n">${esc(money(x.salary))}</td></tr>`).join('')}<tr><td><b>${t('payroll')}</b></td><td></td><td class="n"><b>${esc(money(sum(S.staff,x=>x.salary)))}</b></td></tr></tbody></table></div>`;
+  return hd+(S.leaves.length?`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('kind')}</th><th>${t('fromD')}</th><th>${t('toD')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${S.leaves.map(l=>{const x=S.staff.find(z=>z.id===l.staff_id)||{};return `<tr><td>${who(x.name,l.note?esc(l.note):'')}</td><td>${t('lk_'+(l.kind||'other'))}</td><td class="n">${dmy(l.from_date)}</td><td class="n">${dmy(l.to_date)}</td><td><span class="pill ${l.status==='approved'?'ok':l.status==='refused'?'bad':'warn'}">${t('ls_'+l.status)}</span></td>
+     <td><div class="acts">${l.status==='pending'?pbtn('lvSet',t('approve'),'check','sm pri','data-id="'+esc(l.id)+'" data-s="approved"')+btn('lvSet',t('refuse'),'sm','data-id="'+esc(l.id)+'" data-s="refused"'):`<button class="btn sm" data-a="editLeave" data-id="${esc(l.id)}" aria-label="${t('edit')}">${ic('pencil')}</button>`}</div></td></tr>`}).join('')}</tbody></table></div>`:`<div class="card empty">${t('noLeave')}</div>`);
+};
+const staffF=()=>[{k:'name',label:t('name'),req:1},{k:'job',label:t('job')},{k:'phone',label:t('phone'),type:'tel'},{k:'salary',label:t('salary'),type:'number'},{k:'sched',label:t('sched')},{k:'hired',label:t('hired'),type:'date'},{k:'pid',label:t('account'),type:'select',opts:[['',t('noAcc')]].concat(S.team.filter(p=>p.role!=='parent').map(p=>[p.id,p.full_name+' ('+t('r_'+p.role)+')']))}];
+const leaveF=()=>[{k:'staff_id',label:t('name'),type:'select',opts:S.staff.map(x=>[x.id,x.name]),req:1},{k:'kind',label:t('kind'),type:'select',opts:['annual','sick','other'].map(x=>[x,t('lk_'+x)])},{k:'from_date',label:t('fromD'),type:'date',req:1},{k:'to_date',label:t('toD'),type:'date',req:1},{k:'note',label:t('remark'),type:'area'}];
+
+/* communication: messages, announcements, events */
+const thread=()=>{const l=S.msgs.filter(m=>m.child_id===msgKid);return l.length?l.map(m=>{const mine=m.sender_id===(user&&user.id);return `<div class="msg ${mine?'me':''}"><p>${esc(m.body)}</p><small>${esc(m.sender_name)} · ${esc(new Date(m.created_at).toLocaleString(lang==='ar'?'ar-MA':'fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</small></div>`}).join(''):`<p class="empty">${t('noMsg')}</p>`};
+V.news=function(){const mg=isMgr(),canMsg=mg||me.role==='parent',tb=[];if(canMsg)tb.push(['msg',t('comMsg')]);tb.push(['ann',t('comAnn')],['ev',t('comEv')]);if(!canMsg&&comTab==='msg')comTab='ann';
+  const hd=head(t('news'),'',mg&&comTab==='ann'?pbtn('addNews',t('addNews'),'plus','pri'):mg&&comTab==='ev'?pbtn('addEv',t('addEv'),'plus','pri'):'')+tabs('comtab',comTab,tb);
+  if(comTab==='msg'){const kids=me.role==='parent'?S.children:act();if(!kids.some(k=>k.id===msgKid))msgKid=(kids.find(k=>S.msgs.some(m=>m.child_id===k.id))||kids[0]||{}).id||'';
+    return hd+`<div class="card"><div class="tb" style="padding:0 0 12px"><select id="msgk" data-c="msgk" aria-label="${t('child')}">${kids.map(k=>opt(k.id,k.name+(k.parent?' — '+k.parent:''),msgKid)).join('')}</select></div>
+    <div class="thread" id="thread">${msgKid?thread():`<p class="empty">${t('noFam')}</p>`}</div>${msgKid?`<form id="msgf" class="tb" style="border:0;padding:12px 0 0"><input id="msgb" type="text" maxlength="2000" placeholder="${t('msgPh')}" aria-label="${t('msgPh')}" style="flex:1" autocomplete="off" required><button class="btn pri" type="submit">${ic('send')}<span>${t('send')}</span></button></form>`:''}<p class="hint">${t('msgNote')}</p></div>`}
+  const ev=comTab==='ev',l=S.news.filter(n=>ev?n.kind==='event':n.kind!=='event').sort((a,b)=>String(ev?a.date:b.date).localeCompare(String(ev?b.date:a.date)));
+  return hd+`<div class="card">${l.length?l.map(n=>`<div class="news"><time>${dmy(n.date).slice(0,5)}</time><div><h3>${esc(n.title)}</h3>${ev&&(n.time||n.place)?`<p class="hint" style="margin:0">${esc([n.time,n.place].filter(Boolean).join(' · '))}</p>`:''}<p>${esc(n.text||'')}</p></div>${mg?`<button class="btn sm" data-a="editNews" data-id="${esc(n.id)}" aria-label="${t('edit')}">${ic('pencil')}</button>`:''}</div>`).join(''):`<p class="empty">${t(ev?'noEv':'noNews')}</p>`}</div>`;
+};
+const newsF=ev=>[{k:'title',label:t('title'),req:1,wide:1},{k:'date',label:t('date'),type:'date',req:1}].concat(ev?[{k:'time',label:t('timeL'),type:'time'},{k:'place',label:t('place'),wide:1}]:[]).concat([{k:'text',label:t('text'),type:'area'}]);
+
+/* notifications */
+function alertsAll(){const kids=act(),al=[],un=unpaidInv(),full=me.role!=='accountant',mg=isMgr();
+  if(seesMoney()&&un.length)al.push(['bad','receipt',t('aUnpaid'),un.length+' '+t('inv')+' · '+money(sum(un,i=>i.amount)),'finance']);
+  const sb2=Object.values(S.jr).filter(j=>j.st==='submitted').length;if(mg&&sb2)al.push(['warn','book-open',t('aJr'),String(sb2),'journal']);
+  const np=kids.filter(c=>!picks(c).length&&!c.parent);if(full&&np.length)al.push(['bad','shield-alert',t('aPick'),np.map(c=>c.name).join('، '),'security']);
+  const nd=kids.filter(c=>missing(c));if(full&&nd.length)al.push(['warn','file-warning',t('aDocs'),nd.map(c=>c.name).join('، '),'children']);
+  const pl=S.leaves.filter(l=>l.status==='pending').length;if(mg&&pl)al.push(['info','briefcase',t('aLeave'),String(pl),'staff']);
+  const alg=kids.filter(c=>day===today()&&isIn(stOf(c.id))&&c.allergy);if(alg.length)al.push(['info','heart',t('aAllergy'),alg.map(c=>c.name+' ('+c.allergy+')').join('، '),'children']);
+  S.news.filter(n=>n.kind==='event'&&n.date>=today()&&n.date<=addDays(today(),7)).forEach(n=>al.push(['info','calendar',t('aEvent')+': '+n.title,dmy(n.date)+(n.time?' · '+n.time:'')+(n.place?' · '+n.place:''),'news']));
+  return al}
+const alHTML=al=>al.map(a=>`<div class="al ${a[0]}">${ic(a[1])}<div><b>${esc(a[2])}</b><small>${esc(a[3])}</small></div>${allowed().includes(a[4])?btn('go',t('see'),'sm','data-v="'+a[4]+'"'):''}</div>`).join('');
+const logHTML=()=>S.log.length?`<div class="tw"><table><thead><tr><th>${t('date')}</th><th>${t('name')}</th><th>${t('details')}</th></tr></thead><tbody>${S.log.map(x=>`<tr><td class="n">${esc(new Date(x.created_at).toLocaleString(lang==='ar'?'ar-MA':'fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</td><td>${esc(x.actor_name)}</td><td>${esc(x.action+(x.detail?' · '+x.detail:''))}</td></tr>`).join('')}</tbody></table></div>`:`<p class="empty">${t('noLog')}</p>`;
+V.notif=function(){const al=alertsAll();return head(t('notif'),'')+`<div class="card"><h2>${t('alNow')} (${al.length})</h2>${al.length?alHTML(al):`<p class="empty">${t('noAlerts')}</p>`}</div>`+(isMgr()?`<h2 style="margin:18px 0 10px">${t('history')}</h2>${logHTML()}`:'')};
+const _home=V.home;
+V.home=function(){let h=_home();if(!isMgr())return h;const ms=months6();
+  const enr=ms.map(m=>S.children.filter(c=>c.active!==false&&(!c.since||c.since.slice(0,7)<=m)).length),mx=Math.max(1,...enr);
+  const am=ms.map(m=>{const r=S.attMon.find(x=>x.month===m);return r&&Number(r.total)?Math.round(Number(r.present)/Number(r.total)*100):0});
+  const one=(vals,max,cls,suf)=>`<div class="chart">${vals.map(v=>`<div class="m"><span class="${cls}" style="height:${Math.round(v/max*100)}%;width:60%;max-width:34px" title="${v}${suf}"></span></div>`).join('')}</div><div class="cx">${ms.map((x,i)=>`<span>${esc(mLabel(x,true))}<br><b>${vals[i]}${suf}</b></span>`).join('')}</div>`;
+  return h+`<div class="cols" style="margin-top:14px"><div class="card"><h2>${t('enrChart')}</h2>${one(enr,mx,'in','')}</div><div class="card"><h2>${t('attChart')}</h2>${one(am,100,'out',' %')}</div></div>`};
+
+/* documents */
+const DCAT=['rules','contract','form','admin','other'];
+V.docs=function(){const mg=isMgr(),l=S.docs.filter(d=>!docCat||d.category===docCat);
+  const qa=(a,ti,su,icn)=>`<button class="kpi qa" data-a="${a}"><em class="chip">${ic(icn)}</em><span>${esc(ti)}</span><small>${esc(su)}</small></button>`;
+  return head(t('docs'),'',mg?pbtn('addDoc',t('addDoc'),'upload','pri'):'')+
+  (mg?`<div class="kpis">${qa('report',t('dMonthly'),t('dMonthlyS'),'trending-up')}${qa('xUnpaid',t('dUnpaid'),t('dUnpaidS'),'triangle-alert')}${qa('xKids',t('dReg'),t('dRegS'),'smile')}${qa('backup',t('dBak'),t('dBakS'),'download')}</div>`:'')+
+  `<div class="tw"><div class="tb"><select id="dcat" data-c="dcat" aria-label="${t('cat')}">${opt('',t('allCat'),docCat)}${DCAT.map(c=>opt(c,t('dc_'+c),docCat)).join('')}</select></div>
+  ${l.length?`<table><tbody>${l.map(d=>`<tr><td><div class="who"><em class="chip" style="position:static">${ic('file-text')}</em><div><b>${esc(d.title)}</b><small>${esc(t('dc_'+(DCAT.includes(d.category)?d.category:'other'))+' · '+dmy(String(d.created_at).slice(0,10))+' · '+Math.max(1,Math.round((d.size||0)/1024))+' Ko')}${d.parent_visible?' · '+t('pVis'):''}</small></div></div></td>
+   <td><div class="acts" style="justify-content:flex-end">${pbtn('docOpen',t('open'),'download','sm','data-id="'+esc(d.id)+'"')}${mg?`<button class="btn sm bad" data-a="docDel" data-id="${esc(d.id)}" aria-label="${t('del')}">${ic('trash-2')}</button>`:''}</div></td></tr>`).join('')}</tbody></table>`:`<p class="empty">${t('noDocs')}</p>`}</div>`;
+};
+
+/* finance: manual invoices, payments tab, WhatsApp reminders, monthly report */
+V.finance=function(){
+  const rev=revOf(finM),ex=expOf(finM),un=unpaidInv(),nm=i=>(kid(i.childId)||{}).name||'';
+  const inv=S.invoices.filter(i=>i.month===finM).sort((a,b)=>nm(a).localeCompare(nm(b),lang));
+  const pays=S.invoices.filter(i=>i.paid&&String(i.paidOn||'').startsWith(finM)).sort((a,b)=>String(b.paidOn).localeCompare(String(a.paidOn)));
+  const exps=S.expenses.filter(e=>String(e.date||'').startsWith(finM)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const acts=`<input type="month" id="finM" data-c="finM" value="${finM}" aria-label="${t('month')}">`+(finTab==='exp'?pbtn('xExp',t('xls'),'download')+pbtn('addExp',t('addExp'),'plus','pri'):finTab==='inv'?pbtn('xInv',t('xls'),'download')+pbtn('addInv',t('addInv'),'plus')+pbtn('gen',t('gen'),'refresh-cw','pri'):pbtn('report',t('report'),'printer')+pbtn('gen',t('gen'),'refresh-cw','pri'));
+  const hd=head(t('finance'),mLabel(finM),acts)+tabs('ftab',finTab,[['ov',t('overview')],['inv',t('invoices')+' ('+inv.length+')'],['pay',t('payments')+' ('+pays.length+')'],['exp',t('expenses')+' ('+exps.length+')']]);
+  if(finTab==='ov')return hd+`<div class="kpis">${tile(t('revM'),money(rev),mLabel(finM),'trending-up','warn')}${tile(t('expM'),money(ex),'','wallet','bad')}${tile(t('profit'),money(rev-ex),'','activity','info',rev-ex<0?'neg':'pos')}${tile(t('unpaid'),money(sum(un,i=>i.amount)),un.length+' '+t('inv'),'triangle-alert','bad',un.length?'neg':'')}</div>
+    <div class="cols wide"><div class="card"><h2>${t('chart')}</h2>${barChart()}</div><div class="card"><h2>${t('topUnpaid')}</h2>${topUnpaid()}</div></div>`;
+  if(finTab==='inv')return hd+(inv.length?`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('parent')}</th><th>${t('amount')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${inv.map(i=>{const k=kid(i.childId)||{};
+     return `<tr><td>${who(k.name,esc(clsName(k.classId)+(i.label?' · '+i.label:'')))}</td><td>${esc(k.parent||'')}<small>${esc(k.phone||'')}</small></td><td class="n">${esc(money(i.amount))}</td>
+     <td>${i.paid?`<span class="pill ok">${t('paid')}</span><small>${dmy(i.paidOn)} · ${esc(t(i.method||'cash'))}</small>`:`<span class="pill bad">${t('due')}</span>`}</td>
+     <td><div class="acts">${i.paid?pbtn('rcpt',t('rcpt'),'printer','sm','data-id="'+esc(i.id)+'"')+btn('unpay',t('unpay'),'sm','data-id="'+esc(i.id)+'"'):pbtn('pay',t('pay'),'check','sm pri','data-id="'+esc(i.id)+'"')+waBtn(k.phone,fill('remind',{m:mLabel(i.month),n:k.name,a:money(i.amount),c:S.cfg.name}))}</div></td></tr>`}).join('')}</tbody></table></div>`:`<div class="card empty">${t('noInv')}</div>`);
+  if(finTab==='pay')return hd+(pays.length?`<div class="tw"><table><thead><tr><th>${t('date')}</th><th>${t('name')}</th><th>${t('month')}</th><th>${t('method')}</th><th>${t('amount')}</th><th></th></tr></thead><tbody>${pays.map(i=>{const k=kid(i.childId)||{};return `<tr><td class="n">${dmy(i.paidOn)}</td><td>${who(k.name)}</td><td>${esc(mLabel(i.month))}</td><td>${esc(t(i.method||'cash'))}</td><td class="n">${esc(money(i.amount))}</td><td>${pbtn('rcpt',t('rcpt'),'printer','sm','data-id="'+esc(i.id)+'"')}</td></tr>`}).join('')}</tbody></table></div>`:`<div class="card empty">${t('noPay')}</div>`);
+  return hd+(exps.length?`<div class="tw"><table><thead><tr><th>${t('date')}</th><th>${t('label')}</th><th>${t('cat')}</th><th>${t('amount')}</th></tr></thead><tbody>${exps.map(e=>`<tr data-a="editExp" data-id="${esc(e.id)}" tabindex="0"><td class="n">${dmy(e.date)}</td><td>${esc(e.label)}</td><td>${esc(t('c_'+(e.cat||'oth')))}</td><td class="n">${esc(money(e.amount))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="card empty">${t('noExp')}</div>`);
+};
+
+/* journal: add the WhatsApp summary once a report is published */
+const _jr=V.journal;
+V.journal=function(){let h=_jr();act().forEach(k=>{const j=S.jr[k.id];if(!j||j.st!=='published')return;const w=waBtn(k.phone,fill('jrMsg',{n:k.name,d:dmy(day),b:j.b?t('ms_'+j.b):'—',l:j.m?t('ms_'+j.m):'—',s:j.s?t('ms_'+j.s):'—',z:(j.nf||'')+(j.nt?'–'+j.nt:'')||'—',h:j.h?t('h_'+j.h):'—',r:j.r||'',c:S.cfg.name}));
+  if(w)h=h.replace(new RegExp('(<button class="btn sm" data-a="jopen" data-id="'+k.id+'">[^<]*</button>)'),'<div class="acts">$1'+w.replace(/\$/g,'$$$$')+'</div>')});return h};
+
+/* settings */
+V.setup=function(){const c=S.cfg,mg=isMgr();
+  const f=(id,l,v,ty,x)=>`<label class="${x||''}">${l}<input id="${id}" type="${ty||'text'}" value="${esc(v??'')}"></label>`;
+  const hd=head(t('setup'),'')+tabs('settab',setTab,[['est',t('sEst')],['data',t('sData')],['log',t('sLog')],['law',t('sLaw')],['lic',t('sLic')]]);
+  if(setTab==='est')return hd+`<div class="card"><h2>${t('brandT')}</h2><div class="idrow"><div class="mark big">${logoOK(c.logo)?`<img alt="" src="${esc(c.logo)}">`:'ر'}</div>
+      <div class="acts"><label class="btn">${ic('upload')}<span>${t('upLogo')}</span><input type="file" id="s_logo" data-c="logo" accept="image/png,image/jpeg,image/webp" hidden></label>${logoOK(c.logo)?btn('rmLogo',t('rmLogo'),'bad'):''}
+      <label class="swatch">${t('colorL')}<input type="color" id="s_color" data-c="color" value="${colorOK(c.color)?esc(c.color):'#5B3A9E'}"></label>${colorOK(c.color)?btn('rmColor',t('colorReset')):''}</div></div><p class="hint">${t('logoHint')}</p></div>
+    <form id="cfg2" class="card" style="margin-top:14px"><div class="fg">${f('c_name',t('nursery'),c.name)}${f('c_slogan',t('slogan'),c.slogan)}${f('c_year',t('year'),c.year)}${f('c_city',t('city'),c.city)}${f('c_address',t('address'),c.address,'text','w')}
+      ${f('c_phone',t('phone'),c.phone,'tel')}${f('c_email',t('email'),c.email,'email')}${f('c_website',t('website'),c.website)}${f('c_ice','ICE',c.ice)}${f('c_rc','RC',c.rc)}${f('c_tax','IF',c.tax)}
+      ${f('c_open',t('openT'),c.open,'time')}${f('c_late',t('lateT'),c.late,'time')}${f('c_close',t('closeT'),c.close,'time')}${f('c_reg',t('regFee'),c.reg,'number')}${f('c_fee',t('feeDef'),c.fee,'number')}${f('c_due',t('dueDay'),c.due,'number')}
+      <label class="w">${t('reqDocsL')}<textarea id="c_docs">${esc(c.reqDocs||'')}</textarea></label></div><div class="fb" style="margin-top:14px"><span class="sp"></span><button class="btn pri" type="submit">${ic('check')}<span>${t('saveSet')}</span></button></div></form>`;
+  if(setTab==='data')return hd+`<div class="cols"><div class="card"><h2>${t('backupT')}</h2><p>${t('backupP')}</p><div class="acts" style="margin-top:12px">${pbtn('backup',t('backupBtn'),'download','pri')}${mg?`<label class="btn">${ic('upload')}<span>${t('restore')}</span><input type="file" data-c="restore" accept="application/json,.json" hidden></label>`:''}</div></div><div class="card"><h2>${t('instT')}</h2><p>${t('instP')}</p></div></div>`;
+  if(setTab==='log')return hd+logHTML();
+  if(setTab==='law'){const li=k=>t(k).split('|').map(x=>`<div class="rowi"><span>${esc(x)}</span></div>`).join('');return hd+`<div class="cols"><div class="card"><h2>${t('lawIn')}</h2>${li('law1')}</div><div class="card"><h2>${t('lawOut')}</h2>${li('law2')}</div></div><p class="hint">${t('lawNote')}</p>`}
+  const paid=c.paid&&c.paid>=today(),left=c.trial?Math.ceil((new Date(c.trial)-new Date())/864e5):0;
+  return hd+`<div class="card"><h2>${t('sLic')}</h2><div class="kv" style="padding:6px 0"><span>${t('status')}</span><span class="pill ${paid||left>0?'ok':'bad'}">${paid?t('licPaid')+' '+dmy(c.paid):left>0?t('licTrial')+': '+left+' '+t('days'):t('licExp')}</span></div><div class="kv" style="padding:6px 0"><span>${t('licId')}</span><b class="n" style="color:var(--ink);user-select:all">${esc(c.id||'')}</b></div><p class="hint">${t('licHow')}</p></div>`;
+};
+
+Object.assign(A,{
+addKid:()=>kidForm(null),editKid:d=>{const k=kid(d.id);if(!k)return;isMgr()?kidForm(k):openForm(t('editKid'),[{type:'static',k:'_',html:`<p>${esc(k.name)} · ${esc(clsName(k.classId))}</p><p class="hint">${esc([k.parent,k.phone].filter(Boolean).join(' · '))}</p>${k.allergy?`<p><span class="pill bad">${esc(k.allergy)}</span></p>`:''}`}],{},async()=>closeForm())},
+addCls:()=>crud('classes','c',t('addCls'),clsF()),editCls:d=>crud('classes','c',t('editCls'),clsF(),clsOf(d.id)),
+clsList:d=>{const c=clsOf(d.id)||{},l=act().filter(k=>k.classId===d.id);openForm(c.name||'',[{type:'static',k:'_',html:l.length?l.map(k=>`<div class="rowi">${who(k.name,esc([k.parent,k.phone].filter(Boolean).join(' · ')))}</div>`).join(''):`<p class="empty">${t('noKids')}</p>`}],{},async()=>closeForm())},
+clsAssign:d=>{const c=clsOf(d.id)||{},kids=act(),vals={};kids.forEach((k,i)=>{vals['k'+i]=k.classId===d.id});
+  openForm(t('assign')+' · '+(c.name||''),kids.map((k,i)=>({k:'k'+i,label:k.name+(k.classId&&k.classId!==d.id?' ('+clsName(k.classId)+')':''),type:'check'})),vals,async v=>{
+    if(await safe(async()=>{for(let i=0;i<kids.length;i++){const k=kids[i],inC=k.classId===d.id;if(v['k'+i]&&!inC)await Store.put('children',k.id,Object.assign({},k,{classId:d.id}));else if(!v['k'+i]&&inC)await Store.put('children',k.id,Object.assign({},k,{classId:''}))}},t('saved')))closeForm()})},
+attEdit:d=>{const a=S.att[d.id]||{},k=kid(d.id)||{};openForm(t('editTime')+' · '+(k.name||''),[{k:'in',label:t('arr'),type:'time'},{k:'out',label:t('dep'),type:'time'},{k:'by',label:t('by'),wide:1}],a,async v=>{if(await setAtt(d.id,v))closeForm()})},
+sectab:d=>{secTab=d.t;draw(true)},sttab:d=>{stTab=d.t;draw(true)},comtab:d=>{comTab=d.t;draw(true)},settab:d=>{setTab=d.t;draw(true)},
+addAuth:()=>rawForm(t('addAuth'),'auth',authFields(),null,{child_id:secKid}),editAuth:d=>rawForm(t('secAuth'),'auth',authFields(),S.auth.find(x=>x.id===d.id)),
+addInc:()=>rawForm(t('addInc'),'inc',incFields(),null,{happened_on:today(),reported_by:me.full_name}),editInc:d=>rawForm(t('secInc'),'inc',incFields(),S.inc.find(x=>x.id===d.id)),
+secRefuse:async()=>{const k=kid(secKid);if(!k)return;await safe(async()=>{ok(await T('incidents').insert({nursery_id:me.nursery_id,child_id:k.id,title:t('refused'),details:secQ.trim(),reported_by:me.full_name}));await ld('inc');secQ='';draw(true)},t('saved'))},
+addStaff:()=>crud('staff','s',t('addStaff'),staffF()),editStaff:d=>crud('staff','s',t('staff'),staffF(),S.staff.find(x=>x.id===d.id)),
+addLeave:()=>rawForm(t('addLeave'),'leaves',leaveF(),null,{kind:'annual',status:'pending',from_date:today(),to_date:today()}),editLeave:d=>rawForm(t('stLeaves'),'leaves',leaveF(),S.leaves.find(x=>x.id===d.id)),
+lvSet:d=>safe(async()=>{ok(await T('leaves').update({status:d.s}).eq('id',d.id));await ld('leaves');draw(true)},t('saved')),
+addNews:()=>crud('news','n',t('addNews'),newsF(false),null,{date:today(),kind:'announcement'}),addEv:()=>crud('news','n',t('addEv'),newsF(true),null,{date:today(),kind:'event'}),
+editNews:d=>{const n=S.news.find(x=>x.id===d.id);if(n)crud('news','n',t(n.kind==='event'?'comEv':'comAnn'),newsF(n.kind==='event'),n)},
+addInv:()=>openForm(t('addInv'),[{k:'childId',label:t('child'),type:'select',opts:kidOpts(),req:1},{k:'month',label:t('month'),type:'month',req:1},{k:'label',label:t('label'),req:1,wide:1},{k:'amount',label:t('amount'),type:'number',req:1}],{month:finM},
+  async v=>{if(await safe(()=>Store.put('invoices',uid(),Object.assign({paid:false,kind:'other'},v)),t('saved')))closeForm()}),
+xUnpaid:()=>saveFile('impayes-'+today()+'.csv',csv([[t('name'),t('parent'),t('phone'),t('month'),t('label'),t('amount')]].concat(unpaidInv().map(i=>{const k=kid(i.childId)||{};return [k.name,k.parent,k.phone,i.month,i.label,String(i.amount).replace('.',',')]})))),
+report:()=>{const m=finM,rev=revOf(m),ex=expOf(m),un=unpaidInv(),cats={};S.expenses.filter(e=>String(e.date||'').startsWith(m)).forEach(e=>{const c=e.cat||'oth';cats[c]=(cats[c]||0)+(Number(e.amount)||0)});
+  const am=S.attMon.find(x=>x.month===m),rate=am&&Number(am.total)?Math.round(Number(am.present)/Number(am.total)*100)+' %':'—',row=(a,b)=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`;
+  printDoc(t('dMonthly')+' · '+mLabel(m),`<h2>${esc(t('overview'))}</h2><table>${row(t('children'),act().length)}${row(t('rate'),rate)}${row(t('revM'),money(rev))}${row(t('expM'),money(ex))}${row(t('profit'),money(rev-ex))}${row(t('unpaid'),money(sum(un,i=>i.amount))+' · '+un.length+' '+t('inv'))}</table>
+   <h2>${esc(t('expSplit'))}</h2><table>${Object.entries(cats).map(c=>row(t('c_'+c[0]),money(c[1]))).join('')||row('—','—')}</table>
+   <h2>${esc(t('dUnpaid'))}</h2><table><tr><th>${esc(t('name'))}</th><th>${esc(t('parent'))}</th><th>${esc(t('month'))}</th><th>${esc(t('amount'))}</th></tr>${un.map(i=>{const k=kid(i.childId)||{};return `<tr><td>${esc(k.name||'')}</td><td>${esc((k.parent||'')+' '+(k.phone||''))}</td><td>${esc(mLabel(i.month))}</td><td>${esc(money(i.amount))}</td></tr>`}).join('')}</table>`)},
+addDoc:()=>openForm(t('addDoc'),[{k:'title',label:t('title'),req:1,wide:1},{k:'category',label:t('cat'),type:'select',opts:DCAT.map(c=>[c,t('dc_'+c)])},{k:'file',label:t('fileL'),type:'file'},{k:'parent_visible',label:t('pVis'),type:'check'}],{category:'other'},
+  async v=>{const f=v.file;if(!f||f.size>10485760){toast(t('e_file'));return}const ext=(String(f.name).match(/\.[A-Za-z0-9]{1,8}$/)||[''])[0],path=me.nursery_id+'/'+uid()+ext;
+    if(await safe(async()=>{const up=await sb.storage.from('docs').upload(path,f);if(up.error)throw up.error;ok(await T('documents').insert({nursery_id:me.nursery_id,title:v.title,category:v.category,path,size:f.size,parent_visible:v.parent_visible}));await ld('docs');log('documents',v.title);draw(true)},t('saved')))closeForm()}),
+docOpen:async d=>{const x=S.docs.find(z=>z.id===d.id);if(!x)return;const w=window.open('','_blank');await safe(async()=>{const r=await sb.storage.from('docs').createSignedUrl(x.path,120);if(r.error)throw r.error;if(w)w.location=r.data.signedUrl;else location.href=r.data.signedUrl})},
+docDel:async d=>{const x=S.docs.find(z=>z.id===d.id);if(!x)return;const b=document.querySelector('[data-a="docDel"][data-id="'+d.id+'"]');if(b&&!b.dataset.arm){b.dataset.arm='1';b.insertAdjacentHTML('beforeend','<span>'+t('wipe2')+'</span>');return}
+  await safe(async()=>{const r=await sb.storage.from('docs').remove([x.path]);if(r.error)throw r.error;ok(await T('documents').delete().eq('id',x.id));await ld('docs');draw(true)},t('saved'))}
+});
+const clsF=()=>[{k:'name',label:t('name'),req:1},{k:'ageR',label:t('ageR')},{k:'room',label:t('room')},{k:'cap',label:t('cap'),type:'number'},{k:'fee',label:t('fee'),type:'number'}];
+const _att5=A.att;
+A.att=d=>{const cur=S.att[d.id]||{},late=S.cfg.late;if(d.s==='p'&&!cur.s&&late&&day===today()&&nowHM()>late){toast(t('lateAuto')+' '+late);return _att5(Object.assign({},d,{s:'l'}))}return _att5(d)};
+const _draw=draw;
+draw=function(f){_draw(f);const b=$('#bell');if(!b)return;if(stage!=='app'||!allowed().includes('notif')){b.hidden=true;return}const n=alertsAll().length;b.hidden=false;b.innerHTML=ic('bell')+(n?`<span class="bdg">${n}</span>`:'');b.setAttribute('aria-label',t('notif'))};
+document.addEventListener('input',e=>{if(e.target.id==='secq'){secQ=e.target.value;const v=$('#secv');if(v)v.innerHTML=secVerdict()}});
+document.addEventListener('change',e=>{const el=e.target,c=el.dataset?el.dataset.c:'';
+  if(c==='seck'){secKid=el.value;secQ='';draw(true)}else if(c==='msgk'){msgKid=el.value;draw(true)}else if(c==='dcat'){docCat=el.value;draw(true)}
+  else if(c==='restore'){const f=el.files&&el.files[0];if(!f)return;f.text().then(tx=>{let b;try{b=JSON.parse(tx)}catch(x){b=null}if(!b||b.app!=='rawdati'||!b.tables){toast(t('e_bak'));return}
+    const order=['classes','children','staff','invoices','expenses','news','attendance','journal','program'],n=order.reduce((a,k)=>a+((b.tables[k]||[]).length),0);
+    openForm(t('restoreT'),[{type:'note',k:'_',label:t('restoreP').replace('{n}',n)}],{},async()=>{if(await safe(async()=>{for(const k of order){const rows=(b.tables[k]||[]).map(r=>{const x=Object.assign({},r);if('nursery_id' in x)x.nursery_id=me.nursery_id;return x});for(let i=0;i<rows.length;i+=400)ok(await T(k).upsert(rows.slice(i,i+400)))}log('restore',String(n));await loadAll();draw(true)},t('restored')))closeForm()})})}
+});
+document.addEventListener('submit',async e=>{
+  if(e.target.id==='msgf'){e.preventDefault();const b=$('#msgb'),body=b.value.trim();if(!body||!msgKid)return;b.value='';await safe(async()=>{ok(await T('messages').insert({nursery_id:me.nursery_id,child_id:msgKid,sender_name:me.full_name,from_parent:me.role==='parent',body}));await ld('msgs');draw(true);const th=$('#thread');if(th)th.scrollTop=th.scrollHeight})}
+  else if(e.target.id==='cfg2'){e.preventDefault();const g=id=>$('#'+id).value.trim(),num=id=>parseFloat($('#'+id).value)||0;
+    const pt={name:g('c_name'),slogan:nn(g('c_slogan')),school_year:nn(g('c_year')),city:nn(g('c_city')),address:nn(g('c_address')),phone:nn(g('c_phone')),email:nn(g('c_email')),website:nn(g('c_website')),ice:nn(g('c_ice')),rc:nn(g('c_rc')),tax_id:nn(g('c_tax')),open_time:nn(g('c_open')),late_after:nn(g('c_late')),close_time:nn(g('c_close')),registration_fee:num('c_reg'),default_fee:num('c_fee'),due_day:Math.round(num('c_due'))||null,required_docs:nn($('#c_docs').value.trim())};
+    if(!pt.name){toast(t('need')+t('nursery'));return}if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();await safe(async()=>{ok(await T('nurseries').update(pt).eq('id',S.cfg.id));log('settings','');await loadAll();draw(true)},t('saved'))}
+});
 
 const clsFields=()=>[{k:'name',label:t('name'),req:1},{k:'ageR',label:t('ageR')},{k:'cap',label:t('cap'),type:'number'},{k:'fee',label:t('fee'),type:'number'}];
 const staffFields=()=>[{k:'name',label:t('name'),req:1},{k:'job',label:t('job')},{k:'phone',label:t('phone'),type:'tel'},{k:'salary',label:t('salary'),type:'number'}];
