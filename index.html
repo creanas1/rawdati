@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>روضتي Rawdati</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2A1F45">
@@ -149,6 +149,137 @@ dialog form{padding:20px;display:flex;flex-direction:column;gap:14px}
 .sp{flex:1}
 #toast{position:fixed;inset-block-end:18px;inset-inline:0;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.show{opacity:1}
+/* ===== Liquid glass layer =====
+   Glass goes on chrome and controls (rail, toolbar, buttons, tabs, dialogs, toasts, summary tiles).
+   Data surfaces (tables, forms, long cards) stay solid so text keeps full contrast. */
+:root{
+  --r-s:12px; --r-m:18px; --r-l:26px; --ease:cubic-bezier(.4,0,.2,1);
+  --glass:rgba(255,255,255,.56); --glass-strong:rgba(255,255,255,.80); --glass-brd:rgba(255,255,255,.78);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.9); --rail-glass:rgba(42,31,69,.80); --btn-a:rgba(255,255,255,.92); --btn-b:rgba(255,255,255,.60); --field:rgba(255,255,255,.55);
+  --shadow-1:0 1px 2px rgba(34,27,54,.05),0 10px 28px -14px rgba(34,27,54,.22);
+  --shadow-2:0 2px 6px rgba(34,27,54,.08),0 28px 64px -22px rgba(34,27,54,.42);
+  --blur:blur(22px) saturate(170%);
+  --bgfx:radial-gradient(62vw 52vh at 100% 0%,rgba(169,139,234,.30),transparent 62%),radial-gradient(52vw 46vh at 0% 100%,rgba(245,180,0,.17),transparent 60%),radial-gradient(40vw 40vh at 30% 10%,rgba(120,190,255,.14),transparent 60%);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --glass:rgba(46,37,66,.50); --glass-strong:rgba(40,32,58,.82); --glass-brd:rgba(255,255,255,.13);
+    --glass-hi:inset 0 1px 0 rgba(255,255,255,.14); --rail-glass:rgba(22,17,32,.66); --btn-a:rgba(255,255,255,.16); --btn-b:rgba(255,255,255,.07); --field:rgba(255,255,255,.07);
+    --shadow-1:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6); --shadow-2:0 2px 6px rgba(0,0,0,.35),0 28px 64px -22px rgba(0,0,0,.8);
+    --bgfx:radial-gradient(62vw 52vh at 100% 0%,rgba(169,139,234,.20),transparent 62%),radial-gradient(52vw 46vh at 0% 100%,rgba(245,180,0,.09),transparent 60%);
+  }
+}
+:root[data-theme="dark"]{
+  --glass:rgba(46,37,66,.50); --glass-strong:rgba(40,32,58,.82); --glass-brd:rgba(255,255,255,.13);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.14); --rail-glass:rgba(22,17,32,.66); --btn-a:rgba(255,255,255,.16); --btn-b:rgba(255,255,255,.07); --field:rgba(255,255,255,.07);
+  --shadow-1:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6); --shadow-2:0 2px 6px rgba(0,0,0,.35),0 28px 64px -22px rgba(0,0,0,.8);
+  --bgfx:radial-gradient(62vw 52vh at 100% 0%,rgba(169,139,234,.20),transparent 62%),radial-gradient(52vw 46vh at 0% 100%,rgba(245,180,0,.09),transparent 60%);
+}
+body{background:var(--bgfx),var(--bg);background-attachment:fixed}
+.app{gap:12px;padding:12px;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+
+/* rail: one floating dark pane */
+aside{background:var(--rail-glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-l);box-shadow:var(--shadow-2),inset 0 1px 0 rgba(255,255,255,.16)}
+nav{gap:2px}
+nav h4{margin:9px 12px 3px}
+nav button{padding:8px 12px;border-radius:var(--r-s);transition:background .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+nav button:hover{background:rgba(255,255,255,.10)}
+nav button:active{transform:scale(.98)}
+nav button[aria-current="page"]{background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.09));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px -10px rgba(0,0,0,.6);color:#fff}
+nav button[aria-current="page"] span:first-child{position:relative;padding-inline-start:14px}
+nav button[aria-current="page"] span:first-child::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--sun);box-shadow:0 0 10px var(--sun)}
+.mark{border-radius:13px;background:linear-gradient(160deg,#FFD24A,var(--sun));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 14px -6px rgba(245,180,0,.7);overflow:hidden}
+.mark.has-logo,.mark.big{background:#fff}
+.mark img{width:100%;height:100%;object-fit:contain;display:block}
+.mark.big{width:72px;height:72px;border-radius:20px;font-size:2rem;flex:none;border:1px solid var(--line)}
+
+/* toolbar */
+.work{gap:12px}
+.top{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-brd);border-radius:var(--r-m);box-shadow:var(--shadow-1),var(--glass-hi);padding:10px 14px}
+.top input{background:var(--field);border-color:var(--glass-brd)}
+main{padding:6px clamp(4px,1.6vw,18px) 60px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+
+/* buttons: tactile glass capsules */
+.btn{border-radius:999px;padding:8px 16px;background:linear-gradient(180deg,var(--btn-a),var(--btn-b));border:1px solid var(--glass-brd);
+  box-shadow:var(--glass-hi),0 1px 2px rgba(34,27,54,.08),0 8px 18px -10px rgba(34,27,54,.30);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease),opacity .18s var(--ease);display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.3;text-align:center}
+.btn:hover{transform:translateY(-1px);border-color:var(--glass-brd);box-shadow:var(--glass-hi),0 2px 4px rgba(34,27,54,.10),0 14px 24px -12px rgba(34,27,54,.38)}
+.btn:active{transform:translateY(0) scale(.975);box-shadow:inset 0 2px 5px rgba(34,27,54,.16)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.45;pointer-events:none;box-shadow:none}
+.btn.sm{padding:5px 12px}
+.btn.pri,.btn.on{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 78%,#fff),var(--accent));border-color:color-mix(in srgb,var(--accent) 82%,#000);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 1px 2px rgba(34,27,54,.12),0 12px 22px -12px color-mix(in srgb,var(--accent) 80%,transparent)}
+.btn.pri:hover,.btn.on:hover{border-color:color-mix(in srgb,var(--accent) 82%,#000);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 4px rgba(34,27,54,.14),0 16px 26px -12px color-mix(in srgb,var(--accent) 85%,transparent)}
+.btn.on.ok{background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 78%,#fff),var(--ok));border-color:var(--ok)}
+.btn.on.warn{background:linear-gradient(180deg,color-mix(in srgb,var(--warn) 78%,#fff),var(--warn));border-color:var(--warn)}
+.btn.on.no{background:linear-gradient(180deg,color-mix(in srgb,var(--bad) 78%,#fff),var(--bad));border-color:var(--bad)}
+.btn.bad{border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.lang .btn,.me .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.lang .btn:hover,.me .btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.lang .btn.on{background:linear-gradient(180deg,#FFD24A,var(--sun));border-color:var(--sun)}
+.seg{gap:4px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent);width:fit-content}
+.seg .btn:not(.on):not(.pri){background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.seg .btn:not(.on):not(.pri):hover{background:var(--glass-strong)}
+
+/* summary tiles and notes: light glass; tables and long cards: solid */
+.kpi{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-brd);border-radius:var(--r-m);box-shadow:var(--shadow-1),var(--glass-hi);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.kpi:hover{transform:translateY(-2px)}
+.note{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-color:var(--glass-brd);border-radius:var(--r-m);box-shadow:var(--glass-hi)}
+.note.warn{border-color:color-mix(in srgb,var(--warn) 55%,transparent)}
+.card,.tw{border-radius:var(--r-m);border-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:var(--shadow-1)}
+tr[data-a]{transition:background .15s var(--ease)}
+.pill{background:color-mix(in srgb,currentColor 10%,transparent);border-color:color-mix(in srgb,currentColor 35%,transparent);padding:2px 10px}
+.bdg{box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.meter{height:9px}
+.meter i{border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent))}
+.chart .in{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent))}
+.chart .out{background:linear-gradient(180deg,#FFD86B,var(--sun))}
+.head h1{letter-spacing:-.01em}
+
+/* fields */
+input,select,textarea{border-radius:var(--r-s);transition:border-color .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease)}
+input:not([type=checkbox]):not([type=color]):focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+input[type=color]{width:46px;height:34px;padding:3px;border-radius:10px;cursor:pointer}
+.swatch{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.92rem}
+.idrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.88rem;margin-top:8px}
+nav button:focus-visible,.btn:focus-visible,tr[data-a]:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,#fff);outline-offset:2px}
+
+/* floating layers */
+dialog{background:var(--glass-strong);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--glass-brd);border-radius:var(--r-l);box-shadow:var(--shadow-2),var(--glass-hi)}
+dialog[open]{animation:pop .22s var(--ease)}
+dialog::backdrop{background:rgba(20,14,34,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+#toast{background:rgba(34,27,54,.82);color:#fff;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 20px;box-shadow:var(--shadow-2);transform:translateY(8px);transition:opacity .22s var(--ease),transform .22s var(--ease)}
+#toast.show{opacity:1;transform:none}
+.auth .card{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-brd);border-radius:var(--r-l);box-shadow:var(--shadow-2),var(--glass-hi);padding:24px}
+.auth .btn{padding:11px 16px}
+
+/* phone and small tablet: the rail becomes a floating tab bar at the bottom */
+@media (max-width:820px){
+  .app{grid-template-rows:1fr auto;padding:8px;gap:8px}
+  aside{order:2;min-height:56px;border-radius:22px;padding:7px 9px;gap:8px;margin-bottom:env(safe-area-inset-bottom);scrollbar-width:none}
+  aside::-webkit-scrollbar{display:none}
+  .brand{display:none}
+  nav{gap:2px}
+  nav button{padding:8px 13px;border-radius:15px;font-size:.93rem}
+  nav button[aria-current="page"] span:first-child{padding-inline-start:0}
+  nav button[aria-current="page"] span:first-child::before{display:none}
+  .me{flex-direction:row;align-items:center}
+  .top{padding:8px 10px;margin-top:env(safe-area-inset-top)}
+  main{padding:4px 2px 24px}
+  .head{align-items:flex-start}
+  h1{font-size:1.4rem}
+  .btn{padding:9px 15px}
+}
+@media (min-width:821px) and (max-width:1100px){.app{grid-template-columns:200px 1fr}}
+
+/* people who ask for less motion or less transparency, and browsers without backdrop blur */
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (prefers-reduced-transparency: reduce){:root{--glass:var(--surface);--glass-strong:var(--surface);--rail-glass:var(--rail);--blur:none}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root{--glass:var(--surface);--glass-strong:var(--surface);--rail-glass:var(--rail)}}
+
 @media (prefers-reduced-motion: reduce){#toast{transition:none}}
 @media (max-width:820px){
   .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
@@ -162,7 +293,7 @@ dialog form{padding:20px;display:flex;flex-direction:column;gap:14px}
 <body>
 <div class="app">
   <aside>
-    <div class="brand"><div class="mark">ر</div><div><b id="bname">روضتي</b><small id="bsub"></small></div></div>
+    <div class="brand"><div class="mark" id="bmark">ر</div><div><b id="bname">روضتي</b><small id="bsub"></small></div></div>
     <nav id="nav"></nav>
     <div class="me" id="me"></div>
     <div class="lang" style="margin-top:0"><button class="btn sm" data-a="lang" data-l="ar">العربية</button><button class="btn sm" data-a="lang" data-l="fr">Français</button></div>
@@ -241,7 +372,9 @@ linkKids:["ربط الأطفال","Lier les enfants"],linkCls:["تحديد ال�
 pub:["نشر للآباء","Publier aux parents"],pubd:["منشور","Publié"],pubAll:["نشر الكل","Tout publier"],
 noFam:["لا يوجد أطفال مرتبطون بحسابك بعد. تواصل مع إدارة الروض.","Aucun enfant lié à votre compte. Contactez la direction."],noJr:["لم يُنشر دفتر هذا اليوم بعد.","Le carnet de ce jour n'est pas encore publié."],
 trialLeft:["الفترة التجريبية: الأيام المتبقية","Essai gratuit : jours restants"],expired:["انتهت صلاحية الاشتراك. يمكنك قراءة البيانات فقط. تواصل مع المزوّد للتجديد.","Abonnement expiré. Lecture seule. Contactez le fournisseur pour renouveler."],
-e_cred:["البريد أو كلمة السر غير صحيحة.","E-mail ou mot de passe incorrect."],e_nomail:["لا يوجد حساب بهذا البريد. اطلب من الشخص إنشاء حسابه أولًا.","Aucun compte avec cet e-mail. La personne doit d'abord créer son compte."],e_linked:["هذا الحساب مرتبط بروض من قبل.","Ce compte est déjà rattaché à une crèche."],e_conf:["يجب تأكيد البريد الإلكتروني أولًا.","Vous devez d'abord confirmer votre e-mail."],backupT:["النسخة الاحتياطية","Sauvegarde"],backupP:["نزّل نسخة كاملة من بيانات الروض في ملف واحد. احفظه في مكان آمن لأنه يحتوي بيانات شخصية. يُنصح بنسخة كل أسبوع.","Téléchargez une copie complète des données dans un seul fichier. Conservez-le en lieu sûr : il contient des données personnelles. Une copie par semaine est conseillée."],backupBtn:["تحميل نسخة احتياطية","Télécharger la sauvegarde"],backupOk:["تم تحميل النسخة الاحتياطية.","Sauvegarde téléchargée."],
+e_cred:["البريد أو كلمة السر غير صحيحة.","E-mail ou mot de passe incorrect."],e_nomail:["لا يوجد حساب بهذا البريد. اطلب من الشخص إنشاء حسابه أولًا.","Aucun compte avec cet e-mail. La personne doit d'abord créer son compte."],e_linked:["هذا الحساب مرتبط بروض من قبل.","Ce compte est déjà rattaché à une crèche."],e_conf:["يجب تأكيد البريد الإلكتروني أولًا.","Vous devez d'abord confirmer votre e-mail."],brandT:["هوية الروض","Identité de la crèche"],upLogo:["رفع الشعار","Importer le logo"],rmLogo:["حذف الشعار","Retirer le logo"],colorL:["اللون الرئيسي","Couleur principale"],colorReset:["اللون الافتراضي","Couleur par défaut"],
+e_img:["تعذر قراءة الصورة. اختر ملف PNG أو JPG.","Image illisible. Choisissez un fichier PNG ou JPG."],logoHint:["يظهر الشعار في القائمة وعلى الوصولات. يُصغَّر تلقائيًا.","Le logo apparaît dans le menu et sur les reçus. Il est réduit automatiquement."],
+backupT:["النسخة الاحتياطية","Sauvegarde"],backupP:["نزّل نسخة كاملة من بيانات الروض في ملف واحد. احفظه في مكان آمن لأنه يحتوي بيانات شخصية. يُنصح بنسخة كل أسبوع.","Téléchargez une copie complète des données dans un seul fichier. Conservez-le en lieu sûr : il contient des données personnelles. Une copie par semaine est conseillée."],backupBtn:["تحميل نسخة احتياطية","Télécharger la sauvegarde"],backupOk:["تم تحميل النسخة الاحتياطية.","Sauvegarde téléchargée."],
 instT:["تثبيت التطبيق على الهاتف","Installer sur le téléphone"],instP:["أندرويد (Chrome): القائمة ⋮ ثم «إضافة إلى الشاشة الرئيسية». آيفون (Safari): زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».","Android (Chrome) : menu ⋮ puis « Ajouter à l'écran d'accueil ». iPhone (Safari) : bouton Partager puis « Sur l'écran d'accueil »."],
 e_lib:["تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت وأعد تحميل الصفحة.","Bibliothèque de connexion introuvable. Vérifiez Internet et rechargez la page."]
 };
@@ -309,10 +442,19 @@ const jrRow=(id,j)=>({child_id:id,day,meal:nn(j.m),nap:nn(j.n),mood:nn(j.h),note
 async function saveJr(id,patch){const j=Object.assign({},S.jr[id]||{},patch);return safe(async()=>{ok(await sb.from('journal').upsert(jrRow(id,j)));await loadDay();draw()})}
 async function loadAll(){
   await Promise.all(ROLE_COLS[me.role].map(load));
-  try{const n=ok(await sb.from('nurseries').select('*').maybeSingle());S.cfg=n?{id:n.id,name:n.name,city:n.city||'',phone:n.phone||'',fee:Number(n.default_fee),reg:Number(n.registration_fee),trial:n.trial_ends_at,paid:n.paid_until}:{}}catch(e){S.cfg={}}
+  try{const n=ok(await sb.from('nurseries').select('*').maybeSingle());S.cfg=n?{id:n.id,name:n.name,city:n.city||'',phone:n.phone||'',fee:Number(n.default_fee),reg:Number(n.registration_fee),trial:n.trial_ends_at,paid:n.paid_until,logo:n.logo_url||'',color:n.brand_color||''}:{}}catch(e){S.cfg={}}
   S.team=[];if(isMgr()){try{S.team=ok(await sb.from('profiles').select('*'))}catch(e){}}
   await loadDay();await loadWeek();
 }
+const logoOK=u=>typeof u==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
+const colorOK=c=>typeof c==='string'&&/^#[0-9a-fA-F]{6}$/.test(c);
+function applyBrand(){const r=document.documentElement.style,c=S.cfg.color;
+  if(stage==='app'&&colorOK(c)){const n=parseInt(c.slice(1),16),l=(0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255;r.setProperty('--accent',c);r.setProperty('--accent-ink',l>0.6?'#1B1530':'#FFFFFF')}
+  else{r.removeProperty('--accent');r.removeProperty('--accent-ink')}
+  const m=$('#bmark');if(m){if(stage==='app'&&logoOK(S.cfg.logo)){m.innerHTML='<img alt="">';m.firstChild.src=S.cfg.logo;m.classList.add('has-logo')}else{m.textContent='ر';m.classList.remove('has-logo')}}}
+function shrinkImage(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej(new Error(t('e_img')));fr.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error(t('e_img')));
+  im.onload=()=>{const k=Math.min(1,256/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'))};im.src=fr.result};fr.readAsDataURL(file)})}
+async function saveBrand(patch,msg){return safe(async()=>{ok(await sb.from('nurseries').update(patch).eq('id',S.cfg.id));await loadAll();draw(true)},msg||t('saved'))}
 async function safe(fn,okMsg){try{await fn();if(okMsg)toast(okMsg);return true}catch(e){onErr(e);return false}}
 function subDay(){loadDay().then(()=>draw(true))}
 function subWeek(){loadWeek().then(()=>draw(true))}
@@ -323,7 +465,7 @@ const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[";\n]/.tes
 const csv=rows=>'\uFEFF'+rows.map(r=>r.map(cell).join(';')).join('\r\n');
 function receiptHTML(i){const k=kid(i.childId)||{},c=S.cfg,no=String(i.id).slice(0,8).toUpperCase(),row=(a,b)=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`;
   return `<!DOCTYPE html><html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}"><head><meta charset="utf-8"><title>${esc(t('rcptT'))} ${esc(no)}</title><style>body{font-family:Tahoma,Arial,sans-serif;color:#111;max-width:640px;margin:32px auto;padding:0 20px}h1{font-size:22px;margin:0}header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #111;padding-bottom:12px}table{width:100%;border-collapse:collapse;margin:24px 0}th,td{text-align:start;padding:10px 8px;border-bottom:1px solid #ccc}th{width:40%;color:#555;font-weight:normal}.amt{font-size:26px;font-weight:bold}.sig{margin-top:60px;display:flex;justify-content:flex-end}.sig div{width:220px;border-top:1px solid #111;padding-top:6px;text-align:center}.hint{color:#777;font-size:12px;margin-top:40px}@media print{.hint{display:none}}</style></head><body>
-<header><div><h1>${esc(c.name||'')}</h1><div>${esc([c.city,c.phone].filter(Boolean).join(' · '))}</div></div><div><b>${esc(t('rcptT'))}</b><br>${esc(t('rno'))}: ${esc(no)}</div></header>
+<header><div>${logoOK(c.logo)?`<img src="${esc(c.logo)}" alt="" style="max-height:64px;max-width:160px;display:block;margin-bottom:6px">`:''}<h1>${esc(c.name||'')}</h1><div>${esc([c.city,c.phone].filter(Boolean).join(' · '))}</div></div><div><b>${esc(t('rcptT'))}</b><br>${esc(t('rno'))}: ${esc(no)}</div></header>
 <table>${row(t('recv'),k.parent||'')}${row(t('name'),k.name||'')}${row(t('cls'),clsName(k.classId))}${row(t('forM'),mLabel(i.month))}${row(t('method'),t(i.method||'cash'))}${row(t('date'),dmy(i.paidOn))}<tr><th>${esc(t('amount'))}</th><td class="amt">${esc(money(i.amount))}</td></tr></table>
 <div class="sig"><div>${esc(t('sign'))}</div></div><p class="hint">${esc(t('printHint'))}</p></body></html>`}
 
@@ -442,6 +584,9 @@ setup(){
     <label>${t('nursery')}<input id="s_name" type="text" value="${esc(c.name||'')}"></label><label>${t('city')}<input id="s_city" type="text" value="${esc(c.city||'')}"></label>
     <label>${t('phone')}<input id="s_phone" type="tel" value="${esc(c.phone||'')}"></label><label>${t('feeDef')}<input id="s_fee" type="number" min="0" step="1" value="${esc(c.fee||'')}"></label>
     <label>${t('regFee')}<input id="s_reg" type="number" min="0" step="1" value="${esc(c.reg||'')}"></label></div><div class="fb" style="margin-top:14px"><button class="btn pri" type="submit">${t('saveSet')}</button></div></form></div>
+    ${isMgr()?`<div class="card"><h2>${t('brandT')}</h2><div class="idrow"><div class="mark big">${logoOK(c.logo)?`<img alt="" src="${esc(c.logo)}">`:'ر'}</div>
+      <div class="acts"><label class="btn">${t('upLogo')}<input type="file" id="s_logo" data-c="logo" accept="image/png,image/jpeg,image/webp" hidden></label>${logoOK(c.logo)?btn('rmLogo',t('rmLogo'),'bad'):''}</div></div><p class="hint">${t('logoHint')}</p>
+      <div class="idrow" style="margin-top:14px"><label class="swatch">${t('colorL')}<input type="color" id="s_color" data-c="color" value="${colorOK(c.color)?esc(c.color):'#5B3A9E'}"></label>${colorOK(c.color)?btn('rmColor',t('colorReset')):''}</div></div>`:''}
     ${isMgr()?`<div class="card"><h2>${t('backupT')}</h2><p>${t('backupP')}</p><div style="margin-top:10px">${btn('backup',t('backupBtn'),'pri')}</div></div>`:''}
     <div class="card"><h2>${t('instT')}</h2><p>${t('instP')}</p></div>
     <div class="card"><h2>${t('privT')}</h2><p>${t('privP')}</p>${hasDemo?`<h2 style="margin-top:16px">${t('demoT')}</h2><p>${t('demoP')}</p><div style="margin-top:10px">${btn('wipe',wipeArmed?t('wipe2'):t('wipe'),'bad')}</div>`:''}</div></div>`;
@@ -486,7 +631,7 @@ function draw(force){
   if(!force&&typing()){dirty=true;return}
   dirty=false;
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  document.body.className=stage==='app'?'':'guest';
+  document.body.className=stage==='app'?'':'guest';applyBrand();
   if(stage!=='app'){$('#main').innerHTML=stage==='auth'?authHTML():stage==='onboard'?onbHTML():`<p class="empty">${t('loading')}</p>`;document.querySelectorAll('[data-a="lang"]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));return}
   $('#bname').textContent=S.cfg.name||'روضتي Rawdati';$('#bsub').textContent=t('appSub');
   const un=unpaidInv().length;
@@ -559,6 +704,8 @@ pay:d=>{const i=S.invoices.find(x=>x.id===d.id);if(!i)return;const k=kid(i.child
   openForm(t('pay')+' · '+(k.name||'')+' · '+money(i.amount),[{k:'method',label:t('method'),type:'select',opts:[['cash',t('cash')],['transfer',t('transfer')],['cheque',t('cheque')]]},{k:'paidOn',label:t('date'),type:'date',req:1}],{method:'cash',paidOn:today()},
   async v=>{if(await safe(()=>Store.put('invoices',i.id,Object.assign({},i,{paid:true},v)),t('saved')))closeForm()})},
 unpay:d=>{const i=S.invoices.find(x=>x.id===d.id);if(i)safe(()=>Store.put('invoices',i.id,Object.assign({},i,{paid:false,paidOn:'',method:''})),t('saved'))},
+rmLogo:()=>saveBrand({logo_url:null}),
+rmColor:()=>saveBrand({brand_color:null}),
 backup:async()=>{await safe(async()=>{const out={app:'rawdati',version:1,exported_at:new Date().toISOString(),tables:{}};
   for(const tb of ['nurseries','profiles','classes','educator_classes','children','child_parents','attendance','journal','program','invoices','expenses','staff','news']){let all=[],from=0;
     for(;;){const rows=ok(await sb.from(tb).select('*').range(from,from+999));all=all.concat(rows);if(rows.length<1000)break;from+=1000}out.tables[tb]=all}
@@ -591,6 +738,8 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;con
 document.addEventListener('change',e=>{const el=e.target,c=el.dataset?el.dataset.c:'';if(!c)return;
   if(c==='fcls'){fcls=el.value;draw(true)}
   else if(c==='arch'){showArch=el.checked;draw(true)}
+  else if(c==='logo'){const f=el.files&&el.files[0];if(f)shrinkImage(f).then(u=>logoOK(u)&&u.length<400000?saveBrand({logo_url:u}):toast(t('e_img'))).catch(e=>toast(e.message))}
+  else if(c==='color'){if(colorOK(el.value))saveBrand({brand_color:el.value})}
   else if(c==='day'){if(el.value){day=el.value;subDay()}}
   else if(c==='finM'){if(el.value){finM=el.value;draw(true)}}
   else if(c==='jr'){saveJr(el.dataset.id,{[el.dataset.f]:el.value})}
