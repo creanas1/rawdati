@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>روضتي Rawdati</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2A1F45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="روضتي">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -235,7 +241,9 @@ linkKids:["ربط الأطفال","Lier les enfants"],linkCls:["تحديد ال�
 pub:["نشر للآباء","Publier aux parents"],pubd:["منشور","Publié"],pubAll:["نشر الكل","Tout publier"],
 noFam:["لا يوجد أطفال مرتبطون بحسابك بعد. تواصل مع إدارة الروض.","Aucun enfant lié à votre compte. Contactez la direction."],noJr:["لم يُنشر دفتر هذا اليوم بعد.","Le carnet de ce jour n'est pas encore publié."],
 trialLeft:["الفترة التجريبية: الأيام المتبقية","Essai gratuit : jours restants"],expired:["انتهت صلاحية الاشتراك. يمكنك قراءة البيانات فقط. تواصل مع المزوّد للتجديد.","Abonnement expiré. Lecture seule. Contactez le fournisseur pour renouveler."],
-e_cred:["البريد أو كلمة السر غير صحيحة.","E-mail ou mot de passe incorrect."],e_nomail:["لا يوجد حساب بهذا البريد. اطلب من الشخص إنشاء حسابه أولًا.","Aucun compte avec cet e-mail. La personne doit d'abord créer son compte."],e_linked:["هذا الحساب مرتبط بروض من قبل.","Ce compte est déjà rattaché à une crèche."],e_conf:["يجب تأكيد البريد الإلكتروني أولًا.","Vous devez d'abord confirmer votre e-mail."],e_lib:["تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت وأعد تحميل الصفحة.","Bibliothèque de connexion introuvable. Vérifiez Internet et rechargez la page."]
+e_cred:["البريد أو كلمة السر غير صحيحة.","E-mail ou mot de passe incorrect."],e_nomail:["لا يوجد حساب بهذا البريد. اطلب من الشخص إنشاء حسابه أولًا.","Aucun compte avec cet e-mail. La personne doit d'abord créer son compte."],e_linked:["هذا الحساب مرتبط بروض من قبل.","Ce compte est déjà rattaché à une crèche."],e_conf:["يجب تأكيد البريد الإلكتروني أولًا.","Vous devez d'abord confirmer votre e-mail."],backupT:["النسخة الاحتياطية","Sauvegarde"],backupP:["نزّل نسخة كاملة من بيانات الروض في ملف واحد. احفظه في مكان آمن لأنه يحتوي بيانات شخصية. يُنصح بنسخة كل أسبوع.","Téléchargez une copie complète des données dans un seul fichier. Conservez-le en lieu sûr : il contient des données personnelles. Une copie par semaine est conseillée."],backupBtn:["تحميل نسخة احتياطية","Télécharger la sauvegarde"],backupOk:["تم تحميل النسخة الاحتياطية.","Sauvegarde téléchargée."],
+instT:["تثبيت التطبيق على الهاتف","Installer sur le téléphone"],instP:["أندرويد (Chrome): القائمة ⋮ ثم «إضافة إلى الشاشة الرئيسية». آيفون (Safari): زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».","Android (Chrome) : menu ⋮ puis « Ajouter à l'écran d'accueil ». iPhone (Safari) : bouton Partager puis « Sur l'écran d'accueil »."],
+e_lib:["تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت وأعد تحميل الصفحة.","Bibliothèque de connexion introuvable. Vérifiez Internet et rechargez la page."]
 };
 let lang='ar';
 try{lang=localStorage.getItem('rw_lang')||'ar'}catch(e){}
@@ -310,7 +318,7 @@ function subDay(){loadDay().then(()=>draw(true))}
 function subWeek(){loadWeek().then(()=>draw(true))}
 
 /* ---------- files ---------- */
-async function saveFile(filename,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.csv')?'text/csv;charset=utf-8':'text/html;charset=utf-8'}));a.download=filename;document.body.appendChild(a);a.click();a.remove()}
+async function saveFile(filename,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.csv')?'text/csv;charset=utf-8':filename.endsWith('.json')?'application/json':'text/html;charset=utf-8'}));a.download=filename;document.body.appendChild(a);a.click();a.remove()}
 const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 const csv=rows=>'\uFEFF'+rows.map(r=>r.map(cell).join(';')).join('\r\n');
 function receiptHTML(i){const k=kid(i.childId)||{},c=S.cfg,no=String(i.id).slice(0,8).toUpperCase(),row=(a,b)=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`;
@@ -434,6 +442,8 @@ setup(){
     <label>${t('nursery')}<input id="s_name" type="text" value="${esc(c.name||'')}"></label><label>${t('city')}<input id="s_city" type="text" value="${esc(c.city||'')}"></label>
     <label>${t('phone')}<input id="s_phone" type="tel" value="${esc(c.phone||'')}"></label><label>${t('feeDef')}<input id="s_fee" type="number" min="0" step="1" value="${esc(c.fee||'')}"></label>
     <label>${t('regFee')}<input id="s_reg" type="number" min="0" step="1" value="${esc(c.reg||'')}"></label></div><div class="fb" style="margin-top:14px"><button class="btn pri" type="submit">${t('saveSet')}</button></div></form></div>
+    ${isMgr()?`<div class="card"><h2>${t('backupT')}</h2><p>${t('backupP')}</p><div style="margin-top:10px">${btn('backup',t('backupBtn'),'pri')}</div></div>`:''}
+    <div class="card"><h2>${t('instT')}</h2><p>${t('instP')}</p></div>
     <div class="card"><h2>${t('privT')}</h2><p>${t('privP')}</p>${hasDemo?`<h2 style="margin-top:16px">${t('demoT')}</h2><p>${t('demoP')}</p><div style="margin-top:10px">${btn('wipe',wipeArmed?t('wipe2'):t('wipe'),'bad')}</div>`:''}</div></div>`;
 }
 };
@@ -549,6 +559,10 @@ pay:d=>{const i=S.invoices.find(x=>x.id===d.id);if(!i)return;const k=kid(i.child
   openForm(t('pay')+' · '+(k.name||'')+' · '+money(i.amount),[{k:'method',label:t('method'),type:'select',opts:[['cash',t('cash')],['transfer',t('transfer')],['cheque',t('cheque')]]},{k:'paidOn',label:t('date'),type:'date',req:1}],{method:'cash',paidOn:today()},
   async v=>{if(await safe(()=>Store.put('invoices',i.id,Object.assign({},i,{paid:true},v)),t('saved')))closeForm()})},
 unpay:d=>{const i=S.invoices.find(x=>x.id===d.id);if(i)safe(()=>Store.put('invoices',i.id,Object.assign({},i,{paid:false,paidOn:'',method:''})),t('saved'))},
+backup:async()=>{await safe(async()=>{const out={app:'rawdati',version:1,exported_at:new Date().toISOString(),tables:{}};
+  for(const tb of ['nurseries','profiles','classes','educator_classes','children','child_parents','attendance','journal','program','invoices','expenses','staff','news']){let all=[],from=0;
+    for(;;){const rows=ok(await sb.from(tb).select('*').range(from,from+999));all=all.concat(rows);if(rows.length<1000)break;from+=1000}out.tables[tb]=all}
+  await saveFile('rawdati-backup-'+today()+'.json',JSON.stringify(out,null,1))},t('backupOk'))},
 amode:()=>{authMode=authMode==='in'?'up':'in';authMsg='';draw(true)},
 logout:async()=>{try{await sb.auth.signOut()}catch(e){}me=null;user=null;stage='auth';authMode='in';authMsg='';draw(true)},
 pub:d=>saveJr(d.id,{pub:true}),
@@ -588,7 +602,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();
   else if(e.target.id==='cfg'){const c={name:$('#s_name').value.trim(),city:nn($('#s_city').value.trim()),phone:nn($('#s_phone').value.trim()),default_fee:parseFloat($('#s_fee').value)||0,registration_fee:parseFloat($('#s_reg').value)||0};
     if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();await safe(async()=>{ok(await sb.from('nurseries').update(c).eq('id',S.cfg.id));await loadAll();draw(true)},t('saved'))}
   else if(e.target.id==='auth'){const email=$('#a_email').value.trim(),password=$('#a_pw').value;authMsg='';let r;
-    try{r=authMode==='in'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password})}catch(x){r={error:x}}
+    try{r=authMode==='in'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}})}catch(x){r={error:x}}
     if(r.error){authMsg=trErr(r.error.message);draw(true);return}
     if(!r.data.session){authMsg=t('confirmMail');authMode='in';draw(true);return}
     await enter(r.data.session)}
@@ -608,6 +622,7 @@ async function enter(session){
   me=r.data;await loadAll();S.ready=true;stage='app';
   const h=location.hash.slice(1);view=allowed().includes(h)?h:allowed()[0];draw(true);
 }
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async function start(){
   const C=window.RAWDATI_CONFIG;
   if(!window.supabase||!C){stage='auth';authMsg=t('e_lib');draw(true);return}
