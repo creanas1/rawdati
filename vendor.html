@@ -100,6 +100,7 @@ td.act{text-align:end;white-space:nowrap}
 .badge.paid{background:var(--ok-bg);color:var(--ok)}
 .badge.trial{background:var(--warn-bg);color:var(--warn)}
 .badge.expired{background:var(--bad-bg);color:var(--bad)}
+.badge.off{background:var(--line);color:var(--muted);text-decoration:line-through}
 .badge.free{background:var(--soft);color:var(--accent)}
 .empty{padding:34px 18px;text-align:center;color:var(--muted)}
 .empty b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
@@ -197,12 +198,13 @@ const I={
   bolt:sv('<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>'),
   clock:sv('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
   stop:sv('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>'),
+  undo:sv('<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>'),
   cal:sv('<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>')
 };
 const ST={paid:'مشترك',trial:'تجربة',expired:'منتهٍ'};
 const MONTHS=[[1,'شهر واحد'],[3,'3 أشهر'],[6,'6 أشهر'],[12,'سنة (12 شهرًا)'],[24,'سنتان (24 شهرًا)']];
 const PAY={cash:'نقدًا',transfer:'تحويل بنكي',other:'طريقة أخرى',gift:'مجاني (هدية)'};
-const ACT={generate:'توليد كود',activate:'تفعيل مباشر',dates:'تعديل التواريخ',delete_code:'حذف كود',team_add:'إضافة بائع',team_remove:'حذف بائع'};
+const ACT={generate:'توليد كود',activate:'تفعيل مباشر',dates:'تعديل التواريخ',delete_code:'حذف كود',revoke:'إلغاء تفعيل',team_add:'إضافة بائع',team_remove:'حذف بائع'};
 const DEF={currency:'درهم',prices:{1:'',3:'',6:'',12:'',24:''},tpl:{
   code:'السلام عليكم،\nهذا كود تفعيل اشتراك {name} ({months}):\n{code}\n\nطريقة التفعيل: الإعدادات ← الترخيص ← أدخل الكود.\n{url}',
   activated:'السلام عليكم،\nتم تفعيل اشتراك {name} ({months}). الاشتراك صالح حتى {date}.\nشكرًا لثقتكم.\n{url}',
@@ -264,7 +266,7 @@ function view(){
       ${S.tab==='n'
         ?`<select id="fs" aria-label="الحالة"><option value="all">كل الحالات</option><option value="paid">مشترك</option><option value="trial">تجربة</option><option value="expired">منتهٍ</option><option value="soon">ينتهي خلال 30 يومًا</option></select>
           <span class="sp"></span><button class="btn" data-a="csvn">تصدير CSV</button>`
-        :`<select id="fc" aria-label="الحالة"><option value="all">كل الأكواد</option><option value="free">لم تُستعمل</option><option value="used">مستعملة</option></select>
+        :`<select id="fc" aria-label="الحالة"><option value="all">كل الأكواد</option><option value="free">لم تُستعمل</option><option value="used">مستعملة</option><option value="off">ملغاة</option></select>
           <span class="sp"></span><button class="btn" data-a="csvc">تصدير CSV</button><button class="btn pri" data-a="gen">${I.key}توليد أكواد حرة</button>`}
       </div><div class="card" id="list"></div>`;
     const sel=$(S.tab==='n'?'#fs':'#fc');sel.value=S.tab==='n'?S.fs:S.fc;list();
@@ -275,7 +277,7 @@ function view(){
 function revenueByMonth(){
   const out=[],now=new Date();
   for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);out.push({k:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),l:String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getFullYear()).slice(2),v:0,n:0})}
-  S.codes.forEach(c=>{if(c.price==null)return;const m=out.find(o=>o.k===iso(c.created_at).slice(0,7));if(m){m.v+=+c.price;m.n++}});
+  S.codes.forEach(c=>{if(c.price==null||c.revoked_at)return;const m=out.find(o=>o.k===iso(c.created_at).slice(0,7));if(m){m.v+=+c.price;m.n++}});
   return out;
 }
 function chart(data){
@@ -294,7 +296,7 @@ function chart(data){
 }
 function dash(){
   const N=S.nurseries,C=S.codes,now=new Date(),ym=iso(now).slice(0,7),yy=ym.slice(0,4);
-  const priced=C.filter(c=>c.price!=null);
+  const priced=C.filter(c=>c.price!=null&&!c.revoked_at);
   const rm=priced.filter(c=>iso(c.created_at).slice(0,7)===ym).reduce((s,c)=>s+ +c.price,0);
   const ry=priced.filter(c=>iso(c.created_at).slice(0,4)===yy).reduce((s,c)=>s+ +c.price,0);
   const soon=N.filter(n=>n.status==='paid'&&n.days_left<=30);
@@ -347,7 +349,7 @@ function list(){
       <td class="num" data-l="المدفوع">${+n.revenue?money(n.revenue):'—'}</td>
       <td class="act"><button class="btn sm pri" data-a="gen" data-id="${esc(n.id)}">${I.key}كود / تفعيل</button></td></tr>`}).join('')}</tbody></table>`;
   }else{
-    const rows=S.codes.filter(c=>(S.fc==='all'||(S.fc==='used')===!!c.used_at)
+    const rows=S.codes.filter(c=>(S.fc==='all'||(S.fc==='off'?!!c.revoked_at:!c.revoked_at&&(S.fc==='used')===!!c.used_at))
       &&(!q||[c.code,c.note,c.for_name,c.used_name,c.customer,c.customer_phone].some(x=>String(x||'').toLowerCase().includes(q))));
     if(!rows.length){box.innerHTML=`<div class="empty"><b>${S.codes.length?'لا نتائج':'لم يُولَّد أي كود بعد'}</b>${S.codes.length?'غيّر البحث أو الحالة.':'ولّد الكود عند استلام الأداء من تبويب الرياض.'}</div>`;return}
     box.innerHTML=codeTable(rows,true);
@@ -363,8 +365,8 @@ function codeTable(rows,full){
     <td class="num" data-l="المبلغ">${c.price!=null?money(c.price):'—'}${c.pay_method?`<span class="sub">${esc(PAY[c.pay_method]||c.pay_method)}</span>`:''}</td>
     ${full?`<td data-l="الملاحظة">${esc(c.note||'—')}</td>`:''}
     <td class="num" data-l="أُنشئ">${fmt(c.created_at)}</td>
-    <td data-l="الحالة">${c.used_at?`<span class="badge paid">استُعمل ${fmt(c.used_at)}</span>`:'<span class="badge free">لم يُستعمل</span>'}</td>
-    <td class="act">${c.used_at?'':`<button class="btn sm" data-a="copy" data-v="${esc(c.code)}" aria-label="نسخ الكود">${I.copy}</button>
+    <td data-l="الحالة">${c.revoked_at?`<span class="badge off">أُلغي ${fmt(c.revoked_at)}</span>`:c.used_at?`<span class="badge paid">استُعمل ${fmt(c.used_at)}</span>`:'<span class="badge free">لم يُستعمل</span>'}</td>
+    <td class="act">${c.revoked_at?'':c.used_at?`<button class="btn sm danger" data-a="rev" data-v="${esc(c.code)}">${I.undo}إلغاء التفعيل</button>`:`<button class="btn sm" data-a="copy" data-v="${esc(c.code)}" aria-label="نسخ الكود">${I.copy}</button>
       <a class="btn sm" target="_blank" rel="noopener" href="${esc(wa((nur&&nur.phone)||c.customer_phone,text))}" aria-label="إرسال عبر واتساب">${I.send}</a>
       <button class="btn sm danger" data-a="del" data-v="${esc(c.code)}" aria-label="حذف الكود">${I.trash}</button>`}</td></tr>`}).join('')}</tbody></table>`;
 }
@@ -524,10 +526,14 @@ document.addEventListener('click',async e=>{
   else if(a==='dates')datesDialog(id);
   else if(a==='close')$('#dlg').close();
   else if(a==='copy')copy(v);
-  else if(a==='csvc')download('codes',[['code','months','price','method','note','for','customer','phone','created','used','used_by']].concat(S.codes.map(c=>[c.code,c.months,c.price,c.pay_method,c.note,c.for_name,c.customer,c.customer_phone,c.created_at?iso(c.created_at):'',c.used_at?iso(c.used_at):'',c.used_name])));
+  else if(a==='csvc')download('codes',[['code','months','price','method','note','for','customer','phone','created','used','used_by','cancelled']].concat(S.codes.map(c=>[c.code,c.months,c.price,c.pay_method,c.note,c.for_name,c.customer,c.customer_phone,c.created_at?iso(c.created_at):'',c.used_at?iso(c.used_at):'',c.used_name,c.revoked_at?iso(c.revoked_at):''])));
   else if(a==='csvn')download('nurseries',[['name','city','phone','admin','email','joined','status','trial_end','paid_until','days_left','children','accounts','paid_total','last_activity','note']].concat(S.nurseries.map(n=>[n.name,n.city,n.phone,n.admin_name,n.admin_email,n.joined,n.status,n.trial_end,n.paid_until,n.days_left,n.children,n.members,n.revenue,n.last_activity,n.note])));
   else if(a==='del')confirmDialog('حذف الكود؟',`سيُحذف الكود <span class="code">${esc(v)}</span> نهائيًا ولن يستطيع أحد استعماله.`,'حذف الكود','delok',v);
   else if(a==='delok'){b.disabled=true;await rpc('vendor_delete_code',{target_code:v},'حُذف الكود');$('#dlg').close();refresh()}
+  else if(a==='rev'){const c=S.codes.find(x=>x.code===v),n=c&&S.nurseries.find(x=>x.id===c.used_by);
+    confirmDialog('إلغاء تفعيل الكود؟',`ستُسحب ${esc(mLabel(c.months))} من اشتراك <b>${esc(c.used_name||'الروض')}</b>${n&&n.paid_until?` (ينتهي حاليًا ${fmt(n.paid_until)})`:''}. إن لم يبقَ له اشتراك ولا تجربة يصير تطبيقه للقراءة فقط. الكود يبقى في السجل كملغى، ولا يُحسب مبلغه في المداخيل.`,'إلغاء التفعيل','revok',v)}
+  else if(a==='revok'){b.disabled=true;const r=await sb.rpc('vendor_revoke_code',{target_code:v});$('#dlg').close();
+    if(r.error||!r.data||!r.data.ok)toast('لم يُلغَ التفعيل. حاول من جديد.');else toast(r.data.paid_until?'أُلغي التفعيل. الاشتراك الآن حتى '+fmt(r.data.paid_until):'أُلغي التفعيل. لم يبقَ للروض اشتراك');refresh()}
   else if(a==='stop'){const n=S.nurseries.find(x=>x.id===id);confirmDialog('إيقاف حساب '+n.name+'؟','يصير التطبيق عنده للقراءة فقط فورًا: لا إضافة ولا تعديل. بياناته تبقى محفوظة، ويمكنك إعادة تفعيله في أي وقت.','إيقاف الحساب','stopok',id)}
   else if(a==='stopok'){b.disabled=true;await rpc('vendor_set_dates',{target:v,new_trial_end:iso(addDays(new Date(),-1)),new_paid_until:null,clear_paid:true},'أُوقف الحساب');await refresh();nurseryDialog(v)}
   else if(a==='vrm')confirmDialog('حذف البائع؟',`لن يستطيع <span class="ltr">${esc(b.dataset.e)}</span> دخول لوحة البائع بعد الآن.`,'حذف البائع','vrmok',v);
