@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة البائع</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+window.RAWDATI_CONFIG={supabaseUrl:"https://hpttysezelqtrezfupkf.supabase.co",supabaseKey:"sb_publishable_M1qCJkJv251hSLF72ggp9w_nuPlFdcG"};
+</script>
+<style>
+:root{
+  --bg:#F3F1F8;--surface:#FFFFFF;--ink:#221B36;--muted:#6B6480;--line:#E1DCEC;
+  --accent:#5B3A9E;--accent-ink:#FFFFFF;--soft:#EEE8FA;--sun:#F5B400;
+  --ok:#1E8E5A;--ok-bg:#E3F4EB;--warn:#B86E00;--warn-bg:#FBEFD9;--bad:#C6373C;--bad-bg:#FBE6E6;
+  --rail:#2A1F45;--rail-ink:#EFEAF8;--rail-mut:#A99DC4;
+  --display:"Baloo Bhaijaan 2","Tajawal",system-ui,sans-serif;
+  --body:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17131F;--surface:#211B2E;--ink:#EEEAF6;--muted:#A79FBB;--line:#372E4B;
+  --accent:#A98BEA;--accent-ink:#1A1326;--soft:#2C2440;--sun:#F5C542;
+  --ok:#5CCB95;--ok-bg:#1B3529;--warn:#F0B056;--warn-bg:#3A2C14;--bad:#F0787C;--bad-bg:#3D1E20;--rail:#120E19;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.25}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{background:var(--rail);color:var(--rail-ink);padding:14px clamp(14px,4vw,32px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top .mark{width:38px;height:38px;border-radius:12px;background:var(--sun);color:#221B36;display:grid;place-items:center;flex:none}
+.top h1{font-size:1.2rem}
+.top small{display:block;color:var(--rail-mut);font-family:var(--body);font-weight:400;font-size:.82rem}
+.top .sp{flex:1}
+.top .who{color:var(--rail-mut);font-size:.88rem;direction:ltr}
+.top .btn{background:transparent;color:var(--rail-ink);border-color:rgba(255,255,255,.28)}
+.top .btn:hover{background:rgba(255,255,255,.1)}
+
+main{max-width:1180px;margin:0 auto;padding:22px clamp(14px,4vw,32px) 60px}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:8px 14px;cursor:pointer;min-height:40px;white-space:nowrap;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.sm{padding:5px 11px;min-height:34px;font-size:.92rem}
+.btn.danger{color:var(--bad)}
+.btn.danger:hover{border-color:var(--bad)}
+.btn.wa{background:#1E8E5A;border-color:#1E8E5A;color:#fff;font-weight:700}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn svg{width:17px;height:17px;flex:none}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi span{color:var(--muted);font-size:.9rem;display:block}
+.kpi b{font-family:var(--display);font-size:1.7rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi.alert b{color:var(--warn)}
+
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.tabs{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.tabs button{border:0;background:transparent;border-radius:9px;padding:7px 16px;cursor:pointer;min-height:38px;color:var(--muted);font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(34,27,54,.12)}
+.bar .sp{flex:1}
+input[type=search],input[type=text],input[type=email],input[type=password],select,textarea{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:8px 12px;min-height:40px;width:100%}
+.bar input[type=search]{width:min(260px,100%)}
+.bar select{width:auto}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{font-size:.84rem;color:var(--muted);font-weight:500;text-align:start;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td .sub{display:block;color:var(--muted);font-size:.86rem}
+td.num{font-variant-numeric:tabular-nums}
+td.act{text-align:end;white-space:nowrap}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.code{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;display:inline-block;letter-spacing:.03em;font-size:.95rem}
+.badge{display:inline-block;border-radius:999px;padding:2px 11px;font-size:.84rem;font-weight:700;white-space:nowrap}
+.badge.paid{background:var(--ok-bg);color:var(--ok)}
+.badge.trial{background:var(--warn-bg);color:var(--warn)}
+.badge.expired{background:var(--bad-bg);color:var(--bad)}
+.badge.free{background:var(--soft);color:var(--accent)}
+.empty{padding:38px 18px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
+
+.auth{max-width:400px;margin:9vh auto 0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.auth p{margin:0;color:var(--muted)}
+label{display:flex;flex-direction:column;gap:5px;font-size:.92rem;color:var(--muted)}
+label>span{color:var(--ink);font-weight:500}
+.pw{position:relative}
+.pw input{padding-inline-end:46px}
+.pw button{position:absolute;inset-inline-end:4px;top:4px;bottom:4px;width:38px;border:0;background:transparent;border-radius:8px;cursor:pointer;color:var(--muted);display:grid;place-items:center}
+.pw svg{width:19px;height:19px}
+.msg{border-radius:11px;padding:9px 13px;font-size:.93rem}
+.msg.bad{background:var(--bad-bg);color:var(--bad)}
+
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:0;width:min(480px,calc(100vw - 28px));box-shadow:0 30px 70px -20px rgba(34,27,54,.5)}
+dialog::backdrop{background:rgba(23,19,31,.55)}
+dialog form,dialog .body{padding:22px;display:flex;flex-direction:column;gap:14px}
+dialog h2{font-size:1.2rem}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.check{flex-direction:row;align-items:center;gap:9px;color:var(--ink)}
+.check input{width:19px;height:19px;accent-color:var(--accent)}
+.result{background:var(--soft);border-radius:14px;padding:18px;text-align:center}
+.result .code{font-size:1.45rem;font-weight:700;color:var(--accent)}
+.result small{display:block;color:var(--muted);margin-top:4px}
+.toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:fit-content;max-width:calc(100vw - 28px);background:var(--rail);color:var(--rail-ink);padding:10px 18px;border-radius:12px;z-index:50;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+
+@media (max-width:760px){
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  tr:last-child{border-bottom:0}
+  td{padding:3px 0;border:0}
+  td[data-l]::before{content:attr(data-l) "： ";color:var(--muted);font-size:.86rem}
+  td.act{text-align:start;padding-top:9px}
+  .bar input[type=search]{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="dlg"></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I={
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.73 5.08a10.74 10.74 0 0 1 11.2 6.57 1 1 0 0 1 0 .7 10.8 10.8 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path d="M17.48 17.5a10.75 10.75 0 0 1-15.42-5.15 1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/></svg>'
+};
+const ST={paid:'مشترك',trial:'تجربة',expired:'منتهٍ'};
+const MONTHS=[[1,'شهر واحد'],[3,'3 أشهر'],[6,'6 أشهر'],[12,'سنة (12 شهرًا)'],[24,'سنتان (24 شهرًا)']];
+const mLabel=m=>(MONTHS.find(x=>x[0]===m)||[0,m+' شهرًا'])[1];
+const fmt=d=>d?new Date(d).toLocaleDateString('fr-FR'):'—';
+const today=()=>new Date().toLocaleDateString('fr-FR');
+const waNum=x=>{let n=String(x||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='212'+n.slice(1);return n.length>=11?n:''};
+const appUrl=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
+
+let sb=null,S={stage:'load',email:'',msg:'',tab:'n',q:'',fs:'all',fc:'all',nurseries:[],codes:[]};
+
+function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast('تم النسخ')}catch(e){toast('تعذّر النسخ، انسخه يدويًا')}}
+
+function waText(code,months){return `السلام عليكم،\nهذا كود تفعيل اشتراككم (${mLabel(months)}):\n${code}\n\nطريقة التفعيل: الإعدادات ← الترخيص ← أدخل الكود.\n${appUrl()}`}
+function waLink(phone,code,months){const n=waNum(phone);return 'https://wa.me/'+(n||'')+'?text='+encodeURIComponent(waText(code,months))}
+
+/* ---------- views ---------- */
+function draw(){
+  const a=$('#app');
+  if(S.stage==='load'){a.innerHTML='<main><div class="empty">جارٍ التحميل…</div></main>';return}
+  if(S.stage==='auth'){a.innerHTML=`<main><form class="auth" id="login">
+    <h1>لوحة البائع</h1><p>سجّل الدخول بحساب البائع لإدارة الرياض وأكواد التفعيل.</p>
+    ${S.msg?`<div class="msg bad" role="alert">${esc(S.msg)}</div>`:''}
+    <label><span>البريد الإلكتروني</span><input type="email" name="email" required autocomplete="username" dir="ltr"></label>
+    <label><span>كلمة السر</span><span class="pw"><input type="password" name="password" required autocomplete="current-password" dir="ltr"><button type="button" data-a="eye" aria-label="إظهار كلمة السر">${I.eye}</button></span></label>
+    <button class="btn pri" type="submit">تسجيل الدخول</button></form></main>`;return}
+  if(S.stage==='denied'){a.innerHTML=`<main><div class="auth"><h1>غير مسموح</h1>
+    <p>الحساب <span class="ltr">${esc(S.email)}</span> ليس حساب بائع. هذه الصفحة خاصة بصاحب التطبيق.</p>
+    <a class="btn pri" href="./">الذهاب إلى التطبيق</a><button class="btn" data-a="out">تسجيل الخروج</button></div></main>`;return}
+  const N=S.nurseries,C=S.codes;
+  const soon=N.filter(n=>n.status==='paid'&&n.days_left<=30).length;
+  a.innerHTML=`<header class="top"><div class="mark">${I.key}</div><h1>لوحة البائع<small>الرياض وأكواد التفعيل</small></h1><span class="sp"></span>
+    <span class="who">${esc(S.email)}</span><button class="btn sm" data-a="reload">تحديث</button><button class="btn sm" data-a="out">خروج</button></header>
+  <main>
+    <section class="kpis" aria-label="ملخص">
+      <div class="kpi"><span>كل الرياض</span><b>${N.length}</b></div>
+      <div class="kpi"><span>مشتركون</span><b>${N.filter(n=>n.status==='paid').length}</b></div>
+      <div class="kpi"><span>في التجربة</span><b>${N.filter(n=>n.status==='trial').length}</b></div>
+      <div class="kpi"><span>منتهون</span><b>${N.filter(n=>n.status==='expired').length}</b></div>
+      <div class="kpi${soon?' alert':''}"><span>ينتهون خلال 30 يومًا</span><b>${soon}</b></div>
+      <div class="kpi"><span>أكواد لم تُستعمل</span><b>${C.filter(c=>!c.used_at).length}</b></div>
+    </section>
+    <div class="bar">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="${S.tab==='n'}" data-a="tab" data-v="n">الرياض</button>
+        <button role="tab" aria-selected="${S.tab==='c'}" data-a="tab" data-v="c">الأكواد</button>
+      </div>
+      <span class="sp"></span>
+      <input type="search" id="q" placeholder="بحث…" value="${esc(S.q)}" aria-label="بحث">
+      ${S.tab==='n'
+        ?`<select id="fs" aria-label="الحالة"><option value="all">كل الحالات</option><option value="paid">مشترك</option><option value="trial">تجربة</option><option value="expired">منتهٍ</option><option value="soon">ينتهي قريبًا</option></select>`
+        :`<select id="fc" aria-label="الحالة"><option value="all">كل الأكواد</option><option value="free">لم تُستعمل</option><option value="used">مستعملة</option></select>
+          <button class="btn" data-a="csv">تصدير CSV</button><button class="btn pri" data-a="gen">${I.key}توليد كود حر</button>`}
+    </div>
+    <div class="card" id="list"></div>
+  </main>`;
+  const sel=$(S.tab==='n'?'#fs':'#fc');if(sel)sel.value=S.tab==='n'?S.fs:S.fc;
+  list();
+}
+
+function list(){
+  const q=S.q.trim().toLowerCase(),box=$('#list');if(!box)return;
+  if(S.tab==='n'){
+    const rows=S.nurseries.filter(n=>(S.fs==='all'||(S.fs==='soon'?n.status==='paid'&&n.days_left<=30:n.status===S.fs))
+      &&(!q||[n.name,n.city,n.phone,n.admin_email].some(x=>String(x||'').toLowerCase().includes(q))));
+    if(!rows.length){box.innerHTML=`<div class="empty"><b>${S.nurseries.length?'لا نتائج':'لا يوجد أي روض بعد'}</b>${S.nurseries.length?'غيّر البحث أو الحالة.':'كل روض يسجّل في التطبيق يظهر هنا تلقائيًا.'}</div>`;return}
+    box.innerHTML=`<table><thead><tr><th>الروض</th><th>التواصل</th><th>الأطفال</th><th>الحالة</th><th>ينتهي في</th><th></th></tr></thead><tbody>${rows.map(n=>{
+      const end=n.status==='paid'?n.paid_until:n.trial_end;
+      return `<tr><td><b>${esc(n.name)}</b><span class="sub">${esc(n.city||'')}${n.city?' · ':''}منذ ${fmt(n.joined)}</span></td>
+      <td data-l="التواصل">${n.phone?`<span class="ltr">${esc(n.phone)}</span>`:'—'}<span class="sub ltr">${esc(n.admin_email||'')}</span></td>
+      <td class="num" data-l="الأطفال">${n.children}</td>
+      <td data-l="الحالة"><span class="badge ${esc(n.status)}">${ST[n.status]||esc(n.status)}</span></td>
+      <td class="num" data-l="ينتهي في">${fmt(end)}${n.status!=='expired'?`<span class="sub">باقٍ ${n.days_left} يومًا</span>`:''}</td>
+      <td class="act"><button class="btn sm pri" data-a="gen" data-id="${esc(n.id)}">${I.key}توليد كود</button></td></tr>`}).join('')}</tbody></table>`;
+  }else{
+    const rows=S.codes.filter(c=>(S.fc==='all'||(S.fc==='used')===!!c.used_at)
+      &&(!q||[c.code,c.note,c.for_name,c.used_name].some(x=>String(x||'').toLowerCase().includes(q))));
+    if(!rows.length){box.innerHTML=`<div class="empty"><b>${S.codes.length?'لا نتائج':'لم يُولَّد أي كود بعد'}</b>${S.codes.length?'غيّر البحث أو الحالة.':'ولّد الكود عند استلام الأداء من تبويب الرياض.'}</div>`;return}
+    box.innerHTML=`<table><thead><tr><th>الكود</th><th>المدة</th><th>لمن</th><th>الملاحظة</th><th>أُنشئ</th><th>الحالة</th><th></th></tr></thead><tbody>${rows.map(c=>{
+      const nur=S.nurseries.find(n=>n.id===(c.for_nursery||c.used_by));
+      return `<tr><td><span class="code">${esc(c.code)}</span></td>
+      <td data-l="المدة">${esc(mLabel(c.months))}</td>
+      <td data-l="لمن">${c.used_name?esc(c.used_name):c.for_name?esc(c.for_name):'<span class="sub">أي روض</span>'}</td>
+      <td data-l="الملاحظة">${esc(c.note||'—')}</td>
+      <td class="num" data-l="أُنشئ">${fmt(c.created_at)}</td>
+      <td data-l="الحالة">${c.used_at?`<span class="badge paid">استُعمل ${fmt(c.used_at)}</span>`:'<span class="badge free">لم يُستعمل</span>'}</td>
+      <td class="act">${c.used_at?'':`<button class="btn sm" data-a="copy" data-v="${esc(c.code)}" aria-label="نسخ الكود">${I.copy}</button>
+        <a class="btn sm" target="_blank" rel="noopener" href="${esc(waLink(nur&&nur.phone,c.code,c.months))}" aria-label="إرسال عبر واتساب">${I.send}</a>
+        <button class="btn sm danger" data-a="del" data-v="${esc(c.code)}" aria-label="حذف الكود">${I.trash}</button>`}</td></tr>`}).join('')}</tbody></table>`;
+  }
+}
+
+/* ---------- dialogs ---------- */
+function genDialog(id){
+  const n=S.nurseries.find(x=>x.id===id),d=$('#dlg');
+  const note=n?[n.name,n.city,'أداء '+today()].filter(Boolean).join(' - '):'';
+  d.innerHTML=`<form id="genf"><h2>${n?'كود تفعيل لـ '+esc(n.name):'توليد كود حر'}</h2>
+    <label><span>مدة الاشتراك</span><select name="months">${MONTHS.map(m=>`<option value="${m[0]}"${m[0]===12?' selected':''}>${m[1]}</option>`).join('')}</select></label>
+    <label><span>ملاحظة (لك فقط)</span><input type="text" name="note" maxlength="200" value="${esc(note)}" placeholder="مثال: روض النجاح - أداء نقدًا"></label>
+    ${n?`<label class="check"><input type="checkbox" name="bind" checked><span>الكود يعمل لهذا الروض فقط</span></label>`:''}
+    <div class="msg bad" id="generr" role="alert" hidden></div>
+    <div class="row"><button type="button" class="btn" data-a="close">إلغاء</button><button type="submit" class="btn pri">توليد الكود</button></div>
+    <input type="hidden" name="nid" value="${esc(id||'')}"></form>`;
+  d.showModal();
+}
+function resultDialog(code,months,n){
+  const d=$('#dlg');
+  d.innerHTML=`<div class="body"><h2>الكود جاهز</h2>
+    <div class="result"><span class="code">${esc(code)}</span><small>${esc(mLabel(months))}${n?' · '+esc(n.name):''}</small></div>
+    <div class="row"><button class="btn" data-a="close">إغلاق</button><button class="btn" data-a="copy" data-v="${esc(code)}">${I.copy}نسخ</button>
+    <a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(n&&n.phone,code,months))}">${I.send}إرسال عبر واتساب</a></div></div>`;
+  if(!d.open)d.showModal();
+}
+function delDialog(code){
+  const d=$('#dlg');
+  d.innerHTML=`<div class="body"><h2>حذف الكود؟</h2><p style="margin:0">سيُحذف الكود <span class="code">${esc(code)}</span> نهائيًا ولن يستطيع أحد استعماله.</p>
+    <div class="row"><button class="btn" data-a="close">إبقاء الكود</button><button class="btn danger" data-a="delok" data-v="${esc(code)}">حذف الكود</button></div></div>`;
+  d.showModal();
+}
+
+/* ---------- data ---------- */
+async function load(){
+  const [a,b]=await Promise.all([sb.rpc('vendor_nurseries'),sb.rpc('vendor_codes')]);
+  if(a.error||b.error){toast('تعذّر تحميل البيانات: '+((a.error||b.error).message||''));return false}
+  S.nurseries=a.data||[];S.codes=b.data||[];return true;
+}
+async function enter(session){
+  if(!session){S.stage='auth';draw();return}
+  S.email=session.user.email||'';S.stage='load';draw();
+  const r=await sb.rpc('is_vendor');
+  if(r.error){S.stage='auth';S.msg='تعذّر الاتصال بالخادم. حاول من جديد.';draw();return}
+  if(!r.data){S.stage='denied';draw();return}
+  await load();S.stage='app';draw();
+}
+function csv(){
+  const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+  const rows=[['code','months','note','for','created','used','used_by']].concat(S.codes.map(c=>[c.code,c.months,c.note,c.for_name,c.created_at?c.created_at.slice(0,10):'',c.used_at?c.used_at.slice(0,10):'',c.used_name]));
+  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='codes-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+  if(a==='eye'){const i=b.parentElement.querySelector('input'),show=i.type==='password';i.type=show?'text':'password';b.innerHTML=show?I.eyeOff:I.eye;b.setAttribute('aria-label',show?'إخفاء كلمة السر':'إظهار كلمة السر')}
+  else if(a==='tab'){S.tab=v;S.q='';draw()}
+  else if(a==='reload'){b.disabled=true;if(await load())toast('تم التحديث');draw()}
+  else if(a==='out'){await sb.auth.signOut();S.stage='auth';S.msg='';draw()}
+  else if(a==='gen')genDialog(b.dataset.id||'');
+  else if(a==='close')$('#dlg').close();
+  else if(a==='copy')copy(v);
+  else if(a==='csv')csv();
+  else if(a==='del')delDialog(v);
+  else if(a==='delok'){b.disabled=true;const r=await sb.rpc('vendor_delete_code',{target_code:v});$('#dlg').close();
+    if(r.error||!r.data)toast('لم يُحذف: الكود مستعمل أو غير موجود');else toast('حُذف الكود');await load();draw()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;list()}});
+document.addEventListener('change',e=>{if(e.target.id==='fs'){S.fs=e.target.value;list()}if(e.target.id==='fc'){S.fc=e.target.value;list()}});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,btn=f.querySelector('[type=submit]');
+  if(f.id==='login'){btn.disabled=true;
+    const r=await sb.auth.signInWithPassword({email:f.email.value.trim(),password:f.password.value});
+    if(r.error){S.msg='البريد أو كلمة السر غير صحيحة.';S.stage='auth';draw();return}
+    S.msg='';enter(r.data.session)}
+  if(f.id==='genf'){btn.disabled=true;
+    const id=f.nid.value||null,months=+f.months.value,n=S.nurseries.find(x=>x.id===id);
+    const bind=id&&f.bind&&f.bind.checked;
+    const r=await sb.rpc('vendor_generate',{valid_months:months,code_note:f.note.value,target:bind?id:null});
+    if(r.error||!r.data){const m=$('#generr');m.textContent='تعذّر توليد الكود. حاول من جديد.';m.hidden=false;btn.disabled=false;return}
+    resultDialog(r.data,months,n);await load();list();
+    const k=document.querySelectorAll('.kpi b')[5];if(k)k.textContent=S.codes.filter(c=>!c.used_at).length}
+});
+
+(async()=>{
+  const C=window.RAWDATI_CONFIG;
+  if(!window.supabase||!C){S.stage='auth';S.msg='تعذّر تحميل المكتبة. تحقق من الاتصال ثم أعد تحميل الصفحة.';draw();return}
+  sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
+  draw();
+  let s=null;try{s=(await sb.auth.getSession()).data.session}catch(e){}
+  enter(s);
+})();
+</script>
+</body>
+</html>
