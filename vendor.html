@@ -212,7 +212,10 @@ const DEF={currency:'درهم',prices:{1:'',3:'',6:'',12:'',24:''},tpl:{
   trial:'السلام عليكم،\nالفترة التجريبية لـ {name} تنتهي يوم {date}.\nهل تودّون تفعيل الاشتراك السنوي؟',
   expired:'السلام عليكم،\nانتهت صلاحية حساب {name} وصار للقراءة فقط. بياناتكم محفوظة كاملة.\nلإعادة التفعيل يكفي الرد على هذه الرسالة.'}};
 const TPL_LABEL={code:'رسالة إرسال الكود',activated:'رسالة التفعيل المباشر',remind:'تذكير قبل انتهاء الاشتراك',trial:'رسالة نهاية التجربة',expired:'رسالة الحساب المنتهي'};
-const mLabel=m=>(MONTHS.find(x=>x[0]===+m)||[0,m+' شهرًا'])[1];
+const TRIALS=[3,7,14,30];
+const dLabel=d=>d+(d>=3&&d<=10?' أيام':' يومًا');
+const mLabel=m=>typeof m==='string'&&m[0]==='d'?'تجربة '+dLabel(+m.slice(1)):(MONTHS.find(x=>x[0]===+m)||[0,m+' شهرًا'])[1];
+const cm=c=>c.days?'d'+c.days:c.months;
 const D=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)?new Date(d+'T00:00'):new Date(d);
 const fmt=d=>d?D(d).toLocaleDateString('fr-FR'):'—';
 const iso=d=>{const x=D(d);return new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
@@ -358,9 +361,9 @@ function list(){
 function codeTable(rows,full){
   return `<table class="${full?'resp':''}"><thead><tr><th>الكود</th><th>المدة</th>${full?'<th>لمن</th>':''}<th>المبلغ</th>${full?'<th>الملاحظة</th>':''}<th>أُنشئ</th><th>الحالة</th><th></th></tr></thead><tbody>${rows.map(c=>{
     const nur=S.nurseries.find(n=>n.id===(c.for_nursery||c.used_by)),who=c.used_name||c.for_name||c.customer;
-    const text=fill(tpl('code'),{name:who||'',code:c.code,months:mLabel(c.months),url:appUrl(),price:c.price??''});
+    const text=fill(tpl('code'),{name:who||'',code:c.code,months:mLabel(cm(c)),url:appUrl(),price:c.price??''});
     return `<tr><td><span class="code">${esc(c.code)}</span></td>
-    <td data-l="المدة">${esc(mLabel(c.months))}</td>
+    <td data-l="المدة">${esc(mLabel(cm(c)))}</td>
     ${full?`<td data-l="لمن">${who?esc(who):'<span class="sub">أي روض</span>'}${c.customer_phone?`<span class="sub ltr">${esc(c.customer_phone)}</span>`:''}</td>`:''}
     <td class="num" data-l="المبلغ">${c.price!=null?money(c.price):'—'}${c.pay_method?`<span class="sub">${esc(PAY[c.pay_method]||c.pay_method)}</span>`:''}</td>
     ${full?`<td data-l="الملاحظة">${esc(c.note||'—')}</td>`:''}
@@ -441,7 +444,7 @@ function genDialog(id,now){
       <label><input type="radio" name="mode" value="code"${now?'':' checked'}><span>كود أرسله للزبون<small>يدخله هو في التطبيق</small></span></label>
       <label><input type="radio" name="mode" value="now"${now?' checked':''}><span>تفعيل مباشر الآن<small>بدون أي كتابة من الزبون</small></span></label></div>`:''}
     <div class="cols">
-      <label><span>مدة الاشتراك</span><select name="months" id="gmonths">${MONTHS.map(m=>`<option value="${m[0]}"${m[0]===12?' selected':''}>${m[1]}</option>`).join('')}</select></label>
+      <label><span>المدة</span><select name="months" id="gmonths"><optgroup label="اشتراك">${MONTHS.map(m=>`<option value="${m[0]}"${m[0]===12?' selected':''}>${m[1]}</option>`).join('')}</optgroup><optgroup label="تجربة مجانية">${TRIALS.map(d=>`<option value="d${d}">${mLabel('d'+d)}</option>`).join('')}</optgroup></select></label>
       <label><span>المبلغ المستلم (${esc(cur())})</span><input type="number" name="price" id="gprice" min="0" step="1" inputmode="numeric" value="${esc(p[12]??'')}" placeholder="اختياري"></label>
       <label><span>طريقة الأداء</span><select name="pay"><option value="">—</option>${Object.keys(PAY).map(k=>`<option value="${k}">${PAY[k]}</option>`).join('')}</select></label>
       ${n?'':`<label><span>عدد الأكواد</span><input type="number" name="qty" min="1" max="50" value="1" inputmode="numeric"></label>
@@ -451,16 +454,16 @@ function genDialog(id,now){
     <label><span>ملاحظة (لك فقط)</span><input type="text" name="note" maxlength="200" value="${esc(note)}" placeholder="مثال: أداء نقدًا"></label>
     ${n?`<label class="check" id="bindrow"${now?' hidden':''}><input type="checkbox" name="bind" checked><span>الكود يعمل لهذا الروض فقط</span></label>`:''}
     <div class="msg bad" id="generr" role="alert" hidden></div>
-    <div class="row end"><button type="button" class="btn" data-a="close">إلغاء</button><button type="submit" class="btn pri" id="gsub">${now&&n?'تفعيل الاشتراك الآن':'توليد الكود'}</button></div></form>`);
+    <div class="row end"><button type="button" class="btn" data-a="close">إلغاء</button><button type="submit" class="btn pri" id="gsub">${now&&n?'تفعيل الآن':'توليد الكود'}</button></div></form>`);
 }
 function resultDialog(codes,months,n,price,applied,phone,customer){
-  const single=codes.length===1,code=codes[0];
+  const single=codes.length===1,code=codes[0],isT=typeof months==='string';
   const n2=applied&&n?S.nurseries.find(x=>x.id===n.id)||n:n;
-  const text=applied?fill(tpl('activated'),{name:n2.name,months:mLabel(months),date:fmt(n2.paid_until),url:appUrl(),code,days:n2.days_left})
+  const text=applied&&isT?`السلام عليكم،\nمُدّدت الفترة التجريبية لـ ${n2.name} حتى ${fmt(n2.trial_end)}.\n${appUrl()}`:applied?fill(tpl('activated'),{name:n2.name,months:mLabel(months),date:fmt(n2.paid_until),url:appUrl(),code,days:n2.days_left})
     :fill(tpl('code'),{name:(n&&n.name)||customer||'',code,months:mLabel(months),url:appUrl(),price:price??''});
   const to=(n&&n.phone)||phone;
-  show(`<div class="body"><h2>${applied?'تم تفعيل الاشتراك':single?'الكود جاهز':codes.length+' أكواد جاهزة'}</h2>
-    ${applied?`<div class="msg ok">اشتراك ${esc(n2.name)} صالح الآن حتى ${fmt(n2.paid_until)}. لا يحتاج الزبون إلى إدخال أي كود.</div>`
+  show(`<div class="body"><h2>${applied&&isT?'تم تمديد التجربة':applied?'تم تفعيل الاشتراك':single?'الكود جاهز':codes.length+' أكواد جاهزة'}</h2>
+    ${applied&&isT?`<div class="msg ok">تجربة ${esc(n2.name)} سارية الآن حتى ${fmt(n2.trial_end)}. لا يحتاج الزبون إلى إدخال أي كود.</div>`:applied?`<div class="msg ok">اشتراك ${esc(n2.name)} صالح الآن حتى ${fmt(n2.paid_until)}. لا يحتاج الزبون إلى إدخال أي كود.</div>`
       :single?`<div class="result"><span class="code">${esc(code)}</span><small>${esc(mLabel(months))}${n?' · '+esc(n.name):customer?' · '+esc(customer):''}${price!=null?' · '+esc(money(price)):''}</small></div>`
       :`<textarea readonly rows="${Math.min(codes.length,10)}" class="code" style="width:100%;text-align:center" aria-label="الأكواد">${esc(codes.join('\n'))}</textarea>`}
     <div class="row end"><button class="btn" data-a="close">إغلاق</button>
@@ -526,14 +529,14 @@ document.addEventListener('click',async e=>{
   else if(a==='dates')datesDialog(id);
   else if(a==='close')$('#dlg').close();
   else if(a==='copy')copy(v);
-  else if(a==='csvc')download('codes',[['code','months','price','method','note','for','customer','phone','created','used','used_by','cancelled']].concat(S.codes.map(c=>[c.code,c.months,c.price,c.pay_method,c.note,c.for_name,c.customer,c.customer_phone,c.created_at?iso(c.created_at):'',c.used_at?iso(c.used_at):'',c.used_name,c.revoked_at?iso(c.revoked_at):''])));
+  else if(a==='csvc')download('codes',[['code','months','price','method','note','for','customer','phone','created','used','used_by','cancelled','trial_days']].concat(S.codes.map(c=>[c.code,c.months,c.price,c.pay_method,c.note,c.for_name,c.customer,c.customer_phone,c.created_at?iso(c.created_at):'',c.used_at?iso(c.used_at):'',c.used_name,c.revoked_at?iso(c.revoked_at):'',c.days])));
   else if(a==='csvn')download('nurseries',[['name','city','phone','admin','email','joined','status','trial_end','paid_until','days_left','children','accounts','paid_total','last_activity','note']].concat(S.nurseries.map(n=>[n.name,n.city,n.phone,n.admin_name,n.admin_email,n.joined,n.status,n.trial_end,n.paid_until,n.days_left,n.children,n.members,n.revenue,n.last_activity,n.note])));
   else if(a==='del')confirmDialog('حذف الكود؟',`سيُحذف الكود <span class="code">${esc(v)}</span> نهائيًا ولن يستطيع أحد استعماله.`,'حذف الكود','delok',v);
   else if(a==='delok'){b.disabled=true;await rpc('vendor_delete_code',{target_code:v},'حُذف الكود');$('#dlg').close();refresh()}
   else if(a==='rev'){const c=S.codes.find(x=>x.code===v),n=c&&S.nurseries.find(x=>x.id===c.used_by);
-    confirmDialog('إلغاء تفعيل الكود؟',`ستُسحب ${esc(mLabel(c.months))} من اشتراك <b>${esc(c.used_name||'الروض')}</b>${n&&n.paid_until?` (ينتهي حاليًا ${fmt(n.paid_until)})`:''}. إن لم يبقَ له اشتراك ولا تجربة يصير تطبيقه للقراءة فقط. الكود يبقى في السجل كملغى، ولا يُحسب مبلغه في المداخيل.`,'إلغاء التفعيل','revok',v)}
+    confirmDialog('إلغاء تفعيل الكود؟',`ستُسحب ${esc(mLabel(cm(c)))} من ${c.days?'تجربة':'اشتراك'} <b>${esc(c.used_name||'الروض')}</b>${n&&n.paid_until?` (ينتهي حاليًا ${fmt(n.paid_until)})`:''}. إن لم يبقَ له اشتراك ولا تجربة يصير تطبيقه للقراءة فقط. الكود يبقى في السجل كملغى، ولا يُحسب مبلغه في المداخيل.`,'إلغاء التفعيل','revok',v)}
   else if(a==='revok'){b.disabled=true;const r=await sb.rpc('vendor_revoke_code',{target_code:v});$('#dlg').close();
-    if(r.error||!r.data||!r.data.ok)toast('لم يُلغَ التفعيل. حاول من جديد.');else toast(r.data.paid_until?'أُلغي التفعيل. الاشتراك الآن حتى '+fmt(r.data.paid_until):'أُلغي التفعيل. لم يبقَ للروض اشتراك');refresh()}
+    if(r.error||!r.data||!r.data.ok)toast('لم يُلغَ التفعيل. حاول من جديد.');else toast(r.data.trial?'أُلغي كود التجربة وسُحبت أيامه':r.data.paid_until?'أُلغي التفعيل. الاشتراك الآن حتى '+fmt(r.data.paid_until):'أُلغي التفعيل. لم يبقَ للروض اشتراك');refresh()}
   else if(a==='stop'){const n=S.nurseries.find(x=>x.id===id);confirmDialog('إيقاف حساب '+n.name+'؟','يصير التطبيق عنده للقراءة فقط فورًا: لا إضافة ولا تعديل. بياناته تبقى محفوظة، ويمكنك إعادة تفعيله في أي وقت.','إيقاف الحساب','stopok',id)}
   else if(a==='stopok'){b.disabled=true;await rpc('vendor_set_dates',{target:v,new_trial_end:iso(addDays(new Date(),-1)),new_paid_until:null,clear_paid:true},'أُوقف الحساب');await refresh();nurseryDialog(v)}
   else if(a==='vrm')confirmDialog('حذف البائع؟',`لن يستطيع <span class="ltr">${esc(b.dataset.e)}</span> دخول لوحة البائع بعد الآن.`,'حذف البائع','vrmok',v);
@@ -545,8 +548,8 @@ document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='fs'){S.fs=t.value;list()}
   if(t.id==='fc'){S.fc=t.value;list()}
-  if(t.id==='gmonths'){const p=(S.set.prices||{})[t.value];$('#gprice').value=p??''}
-  if(t.name==='mode'){const now=t.value==='now';$('#bindrow').hidden=now;$('#gsub').textContent=now?'تفعيل الاشتراك الآن':'توليد الكود'}
+  if(t.id==='gmonths'){const p=(S.set.prices||{})[t.value];$('#gprice').value=p??'';const nt=document.querySelector('#genf [name=note]');if(nt)nt.value=nt.value.replace(/(أداء|تجربة) (\d\d\/)/,(t.value[0]==='d'?'تجربة':'أداء')+' $2')}
+  if(t.name==='mode'){const now=t.value==='now';$('#bindrow').hidden=now;$('#gsub').textContent=now?'تفعيل الآن':'توليد الكود'}
 });
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,btn=f.querySelector('[type=submit]'),fid=f.getAttribute('id');
@@ -556,11 +559,11 @@ document.addEventListener('submit',async e=>{
     if(r.error){S.msg='البريد أو كلمة السر غير صحيحة.';S.stage='auth';draw();return}
     S.msg='';enter(r.data.session)}
   else if(fid==='genf'){
-    const id=f.nid.value||null,months=+f.months.value,n=S.nurseries.find(x=>x.id===id);
+    const id=f.nid.value||null,raw=f.months.value,td=raw[0]==='d'?+raw.slice(1):null,months=td?raw:+raw,n=S.nurseries.find(x=>x.id===id);
     const now=!!(id&&f.mode&&f.mode.value==='now'),bind=!!(id&&(now||f.bind.checked));
     const price=f.price.value===''?null:+f.price.value,qty=f.qty?Math.max(1,Math.min(50,+f.qty.value||1)):1;
     const customer=f.customer?f.customer.value:null,phone=f.phone?f.phone.value:null;
-    const r=await sb.rpc('vendor_generate',{valid_months:months,code_note:f.note.value,target:bind?id:null,code_price:price,method:f.pay.value||null,customer_name:customer,phone,qty,apply_now:now});
+    const r=await sb.rpc('vendor_generate',Object.assign({valid_months:td?12:months,code_note:f.note.value,target:bind?id:null,code_price:price,method:f.pay.value||null,customer_name:customer,phone,qty,apply_now:now},td?{trial_days:td}:{}));
     if(r.error||!r.data||!r.data.length){const m=$('#generr');m.textContent='تعذّر تنفيذ العملية. حاول من جديد.';m.hidden=false;btn.disabled=false;return}
     await load();draw();resultDialog(r.data,months,n,price,now,phone,customer)}
   else if(fid==='quickf'){

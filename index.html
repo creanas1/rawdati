@@ -482,7 +482,7 @@ fpSent:["إن كان هذا البريد مسجّلًا فقد أرسلنا إل
 npT:["كلمة سر جديدة","Nouveau mot de passe"],npL:["كلمة السر الجديدة","Nouveau mot de passe"],npC:["تأكيد كلمة السر","Confirmer le mot de passe"],npSave:["حفظ كلمة السر","Enregistrer le mot de passe"],npDone:["تم تغيير كلمة السر.","Mot de passe modifié."],
 e_pwMatch:["كلمتا السر غير متطابقتين.","Les deux mots de passe ne correspondent pas."],e_pwLen:["كلمة السر يجب ألا تقل عن 8 أحرف.","Le mot de passe doit contenir au moins 8 caractères."],showPw:["إظهار كلمة السر","Afficher le mot de passe"],hidePw:["إخفاء كلمة السر","Masquer le mot de passe"],chPw:["تغيير كلمة السر","Changer le mot de passe"],
 actT:["تفعيل الاشتراك","Activer l'abonnement"],actP:["أدخل كود التفعيل الذي توصلت به بعد الأداء. كل كود يضيف مدة اشتراك ويُستعمل مرة واحدة.","Saisissez le code d'activation reçu après paiement. Chaque code ajoute une durée d'abonnement et ne sert qu'une fois."],actCode:["كود التفعيل","Code d'activation"],actBtn:["تفعيل","Activer"],
-actOk:["تم التفعيل. الاشتراك ساري حتى","Activation réussie. Abonnement valable jusqu'au"],e_code:["الكود غير صحيح أو سبق استعماله.","Code incorrect ou déjà utilisé."],e_many:["محاولات كثيرة. أعد المحاولة بعد ساعة.","Trop de tentatives. Réessayez dans une heure."],e_forb:["تفعيل الاشتراك من صلاحية الإدارة فقط.","Seule la direction peut activer l'abonnement."],
+actOkT:["تم التفعيل. الفترة التجريبية سارية حتى","Activation réussie. Période d'essai valable jusqu'au"],actOk:["تم التفعيل. الاشتراك ساري حتى","Activation réussie. Abonnement valable jusqu'au"],e_code:["الكود غير صحيح أو سبق استعماله.","Code incorrect ou déjà utilisé."],e_many:["محاولات كثيرة. أعد المحاولة بعد ساعة.","Trop de tentatives. Réessayez dans une heure."],e_forb:["تفعيل الاشتراك من صلاحية الإدارة فقط.","Seule la direction peut activer l'abonnement."],
 soon:["ينتهي الاشتراك خلال (أيام):","L'abonnement expire dans (jours) :"],renew:["تجديد","Renouveler"],activate:["تفعيل الاشتراك","Activer"],
 security:["الأمان","Sécurité"],docs:["الوثائق والتقارير","Documents et rapports"],notif:["الإشعارات","Notifications"],
 secSub:["التراخيص، الدخول والخروج، والحوادث","Autorisations, entrées/sorties et incidents"],secCheck:["مراقبة الخروج","Contrôle de sortie"],secAuth:["المرخص لهم","Autorisations"],secLog:["الدخول والخروج","Entrées et sorties"],secInc:["الحوادث","Incidents"],
@@ -1356,7 +1356,7 @@ document.addEventListener('submit',async e=>{const id=e.target.id;
     let r;try{r=await sb.auth.updateUser({password:a})}catch(x){r={error:x}}if(r.error){authMsg=trErr(r.error.message);draw(true);return}
     RECOVERY=false;try{history.replaceState(null,'',location.pathname)}catch(x){}authMsg='';authMode='in';toast(t('npDone'));const g=await sb.auth.getSession();await enter(g.data.session)}
   else if(id==='actf'){e.preventDefault();const code=$('#act_code').value.trim();if(!code)return;await safe(async()=>{const r=ok(await sb.rpc('redeem_code',{input_code:code}))||{};
-    if(!r.ok)throw new Error(t(r.error==='too_many'?'e_many':r.error==='forbidden'?'e_forb':'e_code'));log('licence',String(r.paid_until));await loadAll();draw(true);toast(t('actOk')+' '+dmy(String(r.paid_until)))})}
+    if(!r.ok)throw new Error(t(r.error==='too_many'?'e_many':r.error==='forbidden'?'e_forb':'e_code'));log('licence',String(r.paid_until));await loadAll();draw(true);toast(t(r.trial?'actOkT':'actOk')+' '+dmy(String(r.paid_until)))})}
 });
 
 const clsFields=()=>[{k:'name',label:t('name'),req:1},{k:'ageR',label:t('ageR')},{k:'cap',label:t('cap'),type:'number'},{k:'fee',label:t('fee'),type:'number'}];
