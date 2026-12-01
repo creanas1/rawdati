@@ -394,6 +394,9 @@ a.btn{text-decoration:none}
   nav{flex-direction:row} nav h4,.top .who,.me b,.me span{display:none} .me{margin:0;flex:none} nav button{white-space:nowrap;padding:7px 11px}
   .lang{margin:0}
 }
+dialog .box{padding:20px;display:flex;flex-direction:column;gap:14px}dialog .box p{margin:0}
+.sumline{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:12px}.sumline div{display:flex;flex-direction:column}.sumline small{color:var(--muted)}.sumline b{font-variant-numeric:tabular-nums;font-size:1.1rem}
+.btn.ico{padding-inline:9px}.btn.ico span{display:none}tfoot td{font-weight:700;border-top:2px solid var(--line)}
 .dmbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dmbar span{flex:1;min-width:200px}.dmbar svg{flex:none}
 .mark svg.lg{width:100%;height:100%;display:block}
 .mark{background:#5B3A9E;box-shadow:none}
@@ -460,6 +463,14 @@ dmBar:["وضع التجربة: كل ما تراه بيانات وهمية، ول
 dmNo:["غير متاح في وضع التجربة.","Indisponible en mode démonstration."],
 dmIn:["أنت الآن في وضع التجربة","Vous êtes en mode démonstration"],dmOut:["عدت إلى بياناتك الحقيقية","Vous êtes revenu à vos données"],
 dmActive:["وضع التجربة مشغّل الآن.","Le mode démonstration est actif."],
+close:["إغلاق","Fermer"],dues:["المتأخرات","Impayés"],rest:["الباقي من","Reste de"],recvAmt:["المبلغ المستلم","Montant reçu"],payOver:["المبلغ أكبر من قيمة الفاتورة.","Le montant dépasse la facture."],
+payBad:["أدخل مبلغًا أكبر من صفر.","Saisissez un montant supérieur à zéro."],payDoneT:["تم تسجيل الأداء","Paiement enregistré"],payPart:["أداء جزئي: بقيت فاتورة غير مؤداة بمبلغ","Paiement partiel : il reste une facture impayée de"],
+prRcpt:["طباعة الوصل","Imprimer le reçu"],waRcptB:["إرسال الوصل بواتساب","Envoyer le reçu par WhatsApp"],waRemB:["تذكير بواتساب","Rappel WhatsApp"],noPhone:["لا يوجد رقم هاتف صالح للوليّ في ملف الطفل، فلا يمكن الإرسال بواتساب.","Aucun numéro valide pour le parent : envoi WhatsApp impossible."],
+waRcpt:["السلام عليكم، توصلنا بمبلغ {a} عن {m} الخاص بـ {n} بتاريخ {d}. رقم الوصل: {r}. شكرًا لكم. {c}","Bonjour, nous avons bien reçu {a} pour {m} concernant {n}, le {d}. Reçu n° {r}. Merci. {c}"],
+waDue:["السلام عليكم، نذكّركم بأن مجموع الواجبات غير المؤداة الخاصة بـ {n} هو {a} ({m}). شكرًا لكم. {c}","Bonjour, nous vous rappelons que le total impayé concernant {n} est de {a} ({m}). Merci. {c}"],
+editInvT:["تعديل الفاتورة","Modifier la facture"],unpayQ:["سيرجع هذا الأداء إلى «غير مؤداة» ويُحذف تاريخه وطريقته.","Ce paiement repassera en « impayée » ; sa date et son mode seront effacés."],
+billed:["المفوتر","Facturé"],collected:["المحصّل","Encaissé"],remaining:["الباقي","Reste"],collRate:["نسبة التحصيل","Taux d\'encaissement"],fAll:["كل الحالات","Tous les statuts"],
+genNone:["كل فواتير هذا الشهر مولّدة من قبل.","Toutes les factures du mois existent déjà."],noDue:["لا توجد واجبات متأخرة.","Aucun impayé."],invCount:["فواتير","factures"],months:["الأشهر","Mois"],totalL:["المجموع","Total"],noRes:["لا نتائج.","Aucun résultat."],
 saveSet:["حفظ الإعدادات","Enregistrer"],demoT:["البيانات التجريبية","Données de démonstration"],
 demoP:["التطبيق يحتوي الآن على بيانات وهمية للتجربة. احذفها قبل إدخال بيانات الروض الحقيقية.","L'application contient des données fictives. Supprimez-les avant de saisir vos données réelles."],
 wipe:["حذف البيانات التجريبية","Supprimer les données de démonstration"],wipe2:["اضغط مرة أخرى للتأكيد","Cliquez encore pour confirmer"],wiped:["حُذفت البيانات التجريبية.","Données de démonstration supprimées."],
@@ -627,7 +638,7 @@ const csv=rows=>'\uFEFF'+rows.map(r=>r.map(cell).join(';')).join('\r\n');
 function receiptHTML(i){const k=kid(i.childId)||{},c=S.cfg,no=String(i.id).slice(0,8).toUpperCase(),row=(a,b)=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`;
   return `<!DOCTYPE html><html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}"><head><meta charset="utf-8"><title>${esc(t('rcptT'))} ${esc(no)}</title><style>body{font-family:Tahoma,Arial,sans-serif;color:#111;max-width:640px;margin:32px auto;padding:0 20px}h1{font-size:22px;margin:0}header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #111;padding-bottom:12px}table{width:100%;border-collapse:collapse;margin:24px 0}th,td{text-align:start;padding:10px 8px;border-bottom:1px solid #ccc}th{width:40%;color:#555;font-weight:normal}.amt{font-size:26px;font-weight:bold}.sig{margin-top:60px;display:flex;justify-content:flex-end}.sig div{width:220px;border-top:1px solid #111;padding-top:6px;text-align:center}.hint{color:#777;font-size:12px;margin-top:40px}@media print{.hint{display:none}}</style></head><body>
 <header><div>${logoOK(c.logo)?`<img src="${esc(c.logo)}" alt="" style="max-height:64px;max-width:160px;display:block;margin-bottom:6px">`:''}<h1>${esc(c.name||'')}</h1><div>${esc([c.city,c.phone].filter(Boolean).join(' · '))}</div></div><div><b>${esc(t('rcptT'))}</b><br>${esc(t('rno'))}: ${esc(no)}</div></header>
-<table>${row(t('recv'),k.parent||'')}${row(t('name'),k.name||'')}${row(t('cls'),clsName(k.classId))}${row(t('forM'),mLabel(i.month))}${row(t('method'),t(i.method||'cash'))}${row(t('date'),dmy(i.paidOn))}<tr><th>${esc(t('amount'))}</th><td class="amt">${esc(money(i.amount))}</td></tr></table>
+<table>${row(t('recv'),k.parent||'')}${row(t('name'),k.name||'')}${row(t('cls'),clsName(k.classId))}${row(t('forM'),mLabel(i.month))}${i.label?row(t('label'),i.label):''}${row(t('method'),t(i.method||'cash'))}${row(t('date'),dmy(i.paidOn))}<tr><th>${esc(t('amount'))}</th><td class="amt">${esc(money(i.amount))}</td></tr></table>
 <div class="sig"><div>${esc(t('sign'))}</div></div><p class="hint">${esc(t('printHint'))}</p></body></html>`}
 
 /* ---------- helpers ---------- */
@@ -1412,6 +1423,84 @@ window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(stag
 
 /* ---------- start ---------- */
 
+
+/* ---------- finance v3 ---------- */
+let invQ='',invF='all',cfCb=null;
+const waLink=(phone,text)=>{const n=waNum(phone);return n?'https://wa.me/'+n+'?text='+encodeURIComponent(text):''};
+const waA=(phone,text,label,big)=>{const u=waLink(phone,text);return u?`<a class="btn ${big?'':'sm ico'}" target="_blank" rel="noopener" href="${esc(u)}" aria-label="${esc(label)}" title="${esc(label)}">${ic('message-circle')}<span>${esc(label)}</span></a>`:''};
+const ibtn=(a,icon,label,extra)=>`<button class="btn sm ico" data-a="${a}" ${extra||''} aria-label="${esc(label)}" title="${esc(label)}">${ic(icon)}<span>${esc(label)}</span></button>`;
+const invWhat=i=>i.label?i.label+' · '+mLabel(i.month):mLabel(i.month);
+const rcptNo=i=>String(i.id).slice(0,8).toUpperCase();
+const rcptText=i=>{const k=kid(i.childId)||{};return fill('waRcpt',{a:money(i.amount),m:invWhat(i),n:k.name,d:dmy(i.paidOn),r:rcptNo(i),c:S.cfg.name})};
+const remText=i=>{const k=kid(i.childId)||{};return fill('remind',{m:invWhat(i),n:k.name,a:money(i.amount),c:S.cfg.name})};
+function boxDlg(title,body,buttons){formCb=null;const d=$('#dlg');d.innerHTML=`<div class="box"><h2>${esc(title)}</h2>${body}<div class="fb"><span class="sp"></span>${buttons}</div></div>`;if(!d.open)d.showModal()}
+function confirmDlg(title,text,label,fn){boxDlg(title,`<p>${esc(text)}</p>`,btn('fclose',t('cancel'))+btn('cfok',label,'bad'));cfCb=fn}
+function rcptPrint(i){const h=receiptHTML(i),w=window.open('','_blank');if(w){w.document.write(h);w.document.close();w.focus();setTimeout(()=>w.print(),300)}else saveFile('recu-'+rcptNo(i)+'.html',h)}
+function payDone(id,restAmt){const i=S.invoices.find(x=>x.id===id);if(!i)return;const k=kid(i.childId)||{},wa=waA(k.phone,rcptText(i),t('waRcptB'),true);
+  boxDlg(t('payDoneT'),`<p><b>${esc(k.name||'')}</b> · ${esc(invWhat(i))} · ${esc(money(i.amount))}</p>${restAmt?`<p class="hint">${esc(t('payPart')+' '+money(restAmt))}</p>`:''}${wa?'':`<p class="hint">${esc(t('noPhone'))}</p>`}`,
+    btn('fclose',t('close'))+pbtn('rcpt',t('prRcpt'),'printer','','data-id="'+esc(i.id)+'"')+wa)}
+function invRows(){
+  const nm=i=>(kid(i.childId)||{}).name||'',qq=invQ.trim().toLowerCase();
+  const inv=S.invoices.filter(i=>i.month===finM&&(invF==='all'||(invF==='paid')===!!i.paid)).filter(i=>{if(!qq)return true;const k=kid(i.childId)||{};return [k.name,k.parent,k.phone,i.label].some(x=>String(x||'').toLowerCase().includes(qq))}).sort((a,b)=>nm(a).localeCompare(nm(b),lang));
+  if(!inv.length)return `<tr><td colspan="5" class="empty">${t('noRes')}</td></tr>`;
+  return inv.map(i=>{const k=kid(i.childId)||{},idx='data-id="'+esc(i.id)+'"';
+    return `<tr><td>${who(k.name,esc(clsName(k.classId)+(i.label?' · '+i.label:'')))}</td><td>${esc(k.parent||'')}<small>${esc(k.phone||'')}</small></td><td class="n">${esc(money(i.amount))}</td>
+    <td>${i.paid?`<span class="pill ok">${t('paid')}</span><small>${dmy(i.paidOn)} · ${esc(t(i.method||'cash'))}</small>`:`<span class="pill bad">${t('due')}</span>`}</td>
+    <td><div class="acts">${i.paid?pbtn('rcpt',t('rcpt'),'printer','sm',idx)+waA(k.phone,rcptText(i),t('waRcptB')):pbtn('pay',t('pay'),'check','sm pri',idx)+waA(k.phone,remText(i),t('waRemB'))}${ibtn('editInv','pencil',t('edit'),idx)}</div></td></tr>`}).join('')}
+V.finance=function(){
+  const rev=revOf(finM),ex=expOf(finM),un=unpaidInv();
+  const inv=S.invoices.filter(i=>i.month===finM),billed=sum(inv,i=>i.amount),coll=sum(inv.filter(i=>i.paid),i=>i.amount);
+  const pays=S.invoices.filter(i=>i.paid&&String(i.paidOn||'').startsWith(finM)).sort((a,b)=>String(b.paidOn).localeCompare(String(a.paidOn)));
+  const exps=S.expenses.filter(e=>String(e.date||'').startsWith(finM)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const g={};un.forEach(i=>{const x=g[i.childId]=g[i.childId]||{id:i.childId,n:0,a:0,ms:[]};x.n++;x.a+=Number(i.amount)||0;if(!x.ms.includes(i.month))x.ms.push(i.month)});
+  const dues=Object.values(g).sort((a,b)=>b.a-a.a);
+  const mi=`<input type="month" id="finM" data-c="finM" value="${finM}" aria-label="${t('month')}">`;
+  const acts=finTab==='due'?pbtn('xUnpaid',t('xls'),'download'):mi+(finTab==='exp'?pbtn('xExp',t('xls'),'download')+pbtn('addExp',t('addExp'),'plus','pri'):finTab==='inv'?pbtn('xInv',t('xls'),'download')+pbtn('addInv',t('addInv'),'plus')+pbtn('gen',t('gen'),'refresh-cw','pri'):pbtn('report',t('report'),'printer')+pbtn('gen',t('gen'),'refresh-cw','pri'));
+  const hd=head(t('finance'),finTab==='due'?'':mLabel(finM),acts)+tabs('ftab',finTab,[['ov',t('overview')],['inv',t('invoices')+' ('+inv.length+')'],['due',t('dues')+' ('+dues.length+')'],['pay',t('payments')+' ('+pays.length+')'],['exp',t('expenses')+' ('+exps.length+')']]);
+  if(finTab==='ov')return hd+`<div class="kpis">${tile(t('revM'),money(rev),mLabel(finM),'trending-up','warn')}${tile(t('expM'),money(ex),'','wallet','bad')}${tile(t('profit'),money(rev-ex),'','activity','info',rev-ex<0?'neg':'pos')}${tile(t('unpaid'),money(sum(un,i=>i.amount)),un.length+' '+t('inv'),'triangle-alert','bad',un.length?'neg':'')}</div>
+    <div class="cols wide"><div class="card"><h2>${t('chart')}</h2>${barChart()}</div><div class="card"><h2>${t('topUnpaid')}</h2>${topUnpaid()}</div></div>`;
+  if(finTab==='inv')return hd+(inv.length?`<div class="card sumline"><div><small>${t('billed')}</small><b>${esc(money(billed))}</b></div><div><small>${t('collected')}</small><b style="color:var(--ok)">${esc(money(coll))}</b></div><div><small>${t('remaining')}</small><b style="color:${billed-coll>0?'var(--bad)':'inherit'}">${esc(money(billed-coll))}</b></div><div><small>${t('collRate')}</small><b>${billed?Math.round(coll/billed*100):0} %</b></div></div>
+    <div class="fb" style="margin-bottom:12px"><input type="search" id="iq" value="${esc(invQ)}" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}" style="flex:1;min-width:160px;max-width:320px"><select data-c="ifil" aria-label="${esc(t('status'))}"><option value="all"${invF==='all'?' selected':''}>${t('fAll')}</option><option value="due"${invF==='due'?' selected':''}>${t('due')}</option><option value="paid"${invF==='paid'?' selected':''}>${t('paid')}</option></select></div>
+    <div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('parent')}</th><th>${t('amount')}</th><th>${t('status')}</th><th></th></tr></thead><tbody id="irows">${invRows()}</tbody></table></div>`:`<div class="card empty">${t('noInv')}</div>`);
+  if(finTab==='due')return hd+(dues.length?`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('parent')}</th><th>${t('months')}</th><th>${t('amount')}</th><th></th></tr></thead><tbody>${dues.map(x=>{const k=kid(x.id)||{},ms=x.ms.sort().map(mLabel).join('، ');
+      return `<tr><td>${who(k.name,esc(clsName(k.classId)))}</td><td>${esc(k.parent||'')}<small>${esc(k.phone||'')}</small></td><td>${esc(ms)}<small>${x.n} ${t('invCount')}</small></td><td class="n"><b style="color:var(--bad)">${esc(money(x.a))}</b></td>
+      <td><div class="acts">${waA(k.phone,fill('waDue',{n:k.name,a:money(x.a),m:ms,c:S.cfg.name}),t('waRemB'))}${pbtn('dueGo',t('invoices'),'file-text','sm','data-m="'+esc(x.ms[0])+'" data-n="'+esc(k.name||'')+'"')}</div></td></tr>`}).join('')}</tbody>
+      <tfoot><tr><td colspan="3">${t('totalL')}</td><td class="n">${esc(money(sum(un,i=>i.amount)))}</td><td></td></tr></tfoot></table></div>`:`<div class="card empty">${t('noDue')}</div>`);
+  if(finTab==='pay')return hd+(pays.length?`<div class="tw"><table><thead><tr><th>${t('date')}</th><th>${t('name')}</th><th>${t('month')}</th><th>${t('method')}</th><th>${t('amount')}</th><th></th></tr></thead><tbody>${pays.map(i=>{const k=kid(i.childId)||{};return `<tr><td class="n">${dmy(i.paidOn)}</td><td>${who(k.name)}</td><td>${esc(invWhat(i))}</td><td>${esc(t(i.method||'cash'))}</td><td class="n">${esc(money(i.amount))}</td><td><div class="acts">${pbtn('rcpt',t('rcpt'),'printer','sm','data-id="'+esc(i.id)+'"')}${waA(k.phone,rcptText(i),t('waRcptB'))}</div></td></tr>`}).join('')}</tbody>
+      <tfoot><tr><td colspan="4">${t('totalL')}</td><td class="n">${esc(money(rev))}</td><td></td></tr></tfoot></table></div>`:`<div class="card empty">${t('noPay')}</div>`);
+  return hd+(exps.length?`<div class="tw"><table><thead><tr><th>${t('date')}</th><th>${t('label')}</th><th>${t('cat')}</th><th>${t('amount')}</th></tr></thead><tbody>${exps.map(e=>`<tr data-a="editExp" data-id="${esc(e.id)}" tabindex="0"><td class="n">${dmy(e.date)}</td><td>${esc(e.label)}</td><td>${esc(t('c_'+(e.cat||'oth')))}</td><td class="n">${esc(money(e.amount))}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td colspan="3">${t('totalL')}</td><td class="n">${esc(money(ex))}</td></tr></tfoot></table></div>`:`<div class="card empty">${t('noExp')}</div>`);
+};
+Object.assign(A,{
+cfok:async()=>{const f=cfCb;cfCb=null;closeForm();if(f)await f()},
+rcpt:d=>{const i=S.invoices.find(x=>x.id===d.id);if(i&&i.paid)rcptPrint(i)},
+xKids:()=>saveFile('enfants-'+today()+'.csv',csv([[t('name'),t('birth'),t('cls'),t('parent'),t('phone'),t('allergy'),t('active')]].concat(S.children.map(c=>[c.name,dmy(c.birth),clsName(c.classId),c.parent,c.phone,c.allergy,c.active===false?t('arch'):'✓'])))),
+xInv:()=>saveFile('factures-'+finM+'.csv',csv([[t('name'),t('parent'),t('phone'),t('month'),t('label'),t('amount'),t('status'),t('date'),t('method')]].concat(S.invoices.filter(i=>i.month===finM).map(i=>{const k=kid(i.childId)||{};return [k.name,k.parent,k.phone,i.month,i.label,String(i.amount).replace('.',','),t(i.paid?'paid':'due'),dmy(i.paidOn),i.paid?t(i.method||'cash'):'']})))),
+xExp:()=>saveFile('depenses-'+finM+'.csv',csv([[t('date'),t('label'),t('cat'),t('amount')]].concat(S.expenses.filter(e=>String(e.date||'').startsWith(finM)).map(e=>[dmy(e.date),e.label,t('c_'+(e.cat||'oth')),String(e.amount).replace('.',',')])))),
+dueGo:d=>{finM=d.m;finTab='inv';invF='due';invQ=d.n||'';draw(true)},
+gen:async()=>{const rows=[];for(const c of act()){if(c.since&&String(c.since).slice(0,7)>finM)continue;if(S.invoices.some(i=>i.childId===c.id&&i.month===finM&&i.kind!=='other'))continue;const a=feeOf(c);if(!a)continue;
+    rows.push({id:uid(),nursery_id:me.nursery_id,child_id:c.id,month:finM+'-01',amount:a,paid:false,kind:'monthly'})}
+  if(!rows.length){toast(t('genNone'));return}
+  if(await safe(async()=>{ok(await sb.from('invoices').insert(rows));await load('invoices');draw(true)}))toast(t('genDone')+' '+rows.length)},
+pay:d=>{const i=S.invoices.find(x=>x.id===d.id);if(!i||i.paid)return;const k=kid(i.childId)||{};
+  openForm(t('pay')+' · '+(k.name||''),[{k:'amount',label:t('recvAmt'),type:'number',req:1},{k:'method',label:t('method'),type:'select',opts:[['cash',t('cash')],['transfer',t('transfer')],['cheque',t('cheque')]]},{k:'paidOn',label:t('date'),type:'date',req:1}],{amount:i.amount,method:'cash',paidOn:today()},
+  async v=>{const x=Math.round(Number(v.amount)*100)/100,full=Number(i.amount)||0;if(!(x>0)){toast(t('payBad'));return}if(x>full+0.001){toast(t('payOver'));return}
+    const rest=Math.round((full-x)*100)/100;
+    if(await safe(async()=>{if(rest>0)await Store.put('invoices',uid(),{childId:i.childId,month:i.month,amount:rest,paid:false,kind:'other',label:t('rest')+' '+(i.label||mLabel(i.month))});
+      await Store.put('invoices',i.id,Object.assign({},i,{amount:x,paid:true,method:v.method,paidOn:v.paidOn}))})){closeForm();payDone(i.id,rest)}})},
+unpay:d=>{const i=S.invoices.find(x=>x.id===d.id);if(!i)return;const k=kid(i.childId)||{};
+  confirmDlg(t('unpay'),(k.name||'')+' · '+invWhat(i)+' · '+money(i.amount)+'. '+t('unpayQ'),t('unpay'),()=>safe(()=>Store.put('invoices',i.id,Object.assign({},i,{paid:false,paidOn:'',method:''})),t('saved')))},
+editInv:d=>{const i=S.invoices.find(x=>x.id===d.id);if(!i)return;const k=kid(i.childId)||{},idx='data-id="'+esc(i.id)+'"';
+  const tools=i.paid?pbtn('rcpt',t('prRcpt'),'printer','','type="button" '+idx)+waA(k.phone,rcptText(i),t('waRcptB'),true)+btn('unpay',t('unpay'),'','type="button" '+idx):waA(k.phone,remText(i),t('waRemB'),true);
+  const f=[{k:'x',type:'static',html:`<p style="margin:0"><b>${esc(k.name||'')}</b>${k.parent?' · '+esc(k.parent):''}${k.phone?' · <span dir="ltr">'+esc(k.phone)+'</span>':''}</p>`},{k:'month',label:t('month'),type:'month',req:1},{k:'amount',label:t('amount'),type:'number',req:1},{k:'label',label:t('label'),wide:1}];
+  if(i.paid)f.push({k:'method',label:t('method'),type:'select',opts:[['cash',t('cash')],['transfer',t('transfer')],['cheque',t('cheque')]]},{k:'paidOn',label:t('date'),type:'date',req:1});
+  f.push({k:'y',type:'static',html:`<div class="acts">${tools||`<p class="hint" style="margin:0">${esc(t('noPhone'))}</p>`}</div>`});
+  openForm(t('editInvT'),f,i,async v=>{delete v.x;delete v.y;if(!(Number(v.amount)>0)){toast(t('payBad'));return}if(await safe(()=>Store.put('invoices',i.id,Object.assign({},i,v)),t('saved')))closeForm()},
+    async()=>{if(await safe(()=>Store.del('invoices',i.id)))closeForm()})}
+});
+document.addEventListener('input',e=>{if(e.target.id==='iq'){invQ=e.target.value;const r=$('#irows');if(r)r.innerHTML=invRows()}});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.c==='ifil'){invF=e.target.value;const r=$('#irows');if(r)r.innerHTML=invRows()}});
+
 /* ---------- demo mode ---------- */
 let realSb=null;
 function demoClient(db,auth){
@@ -1464,7 +1553,7 @@ function demoDB(){
   db.program=[];for(let i=0;i<5;i++)Object.keys(P).forEach(slot=>{const v=P[slot][(i+slot.length)%P[slot].length];if(v)db.program.push({nursery_id:nid,day:addDays(week,i),slot,content:v})});
   db.program_weeks=[{nursery_id:nid,week_start:week,published:true}];
   db.invoices=[];[-2,-1,0].forEach(mo=>{const d=new Date(now.getFullYear(),now.getMonth()+mo,1),m=iso(d);kids.forEach(k=>{const paid=mo===-2||rnd()<(mo===-1?.9:.55),fee=db.classes.find(x=>x.id===k.class_id).fee;
-    db.invoices.push({id:uid(),nursery_id:nid,child_id:k.id,month:m,amount:fee,paid,paid_on:paid?iso(new Date(d.getFullYear(),d.getMonth(),2+Math.floor(rnd()*8))):null,method:paid?pick(['cash','cash','transfer','cheque']):null,kind:'monthly',label:null})})});
+    db.invoices.push({id:uid(),nursery_id:nid,child_id:k.id,month:m,amount:fee,paid,paid_on:paid?iso(new Date(d.getFullYear(),d.getMonth(),mo===0?Math.min(2+Math.floor(rnd()*8),now.getDate()):2+Math.floor(rnd()*8))):null,method:paid?pick(['cash','cash','transfer','cheque']):null,kind:'monthly',label:null})})});
   db.expenses=[];[-2,-1,0].forEach(mo=>{const at=n=>iso(new Date(now.getFullYear(),now.getMonth()+mo,n));[[L('كراء المحل','Loyer du local'),'rent',4500,1],[L('أجور الطاقم','Salaires du personnel'),'sal',14500,28],[L('مشتريات المطبخ','Courses cuisine'),'food',2100+Math.round(rnd()*600),8],[L('أدوات مدرسية','Fournitures'),'sup',350+Math.round(rnd()*400),12],[L('ماء وكهرباء','Eau et électricité'),'util',620+Math.round(rnd()*200),15]]
     .forEach(e=>{db.expenses.push({id:uid(),nursery_id:nid,label:e[0],category:e[1],amount:mo===0&&e[1]==='sal'?0:e[2],spent_on:at(mo===0?Math.min(e[3],now.getDate()):e[3])})})});db.expenses=db.expenses.filter(e=>e.amount>0);
   const jobs=[[L('مديرة','Directrice'),5500],[L('مربية','Éducatrice'),3200],[L('مربية','Éducatrice'),3200],[L('مربية مساعدة','Aide éducatrice'),2800],[L('طباخة','Cuisinière'),2900],[L('عاملة نظافة','Agent d\'entretien'),2600]];
