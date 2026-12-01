@@ -394,6 +394,7 @@ a.btn{text-decoration:none}
   nav{flex-direction:row} nav h4,.top .who,.me b,.me span{display:none} .me{margin:0;flex:none} nav button{white-space:nowrap;padding:7px 11px}
   .lang{margin:0}
 }
+.dmbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dmbar span{flex:1;min-width:200px}.dmbar svg{flex:none}
 .mark svg.lg{width:100%;height:100%;display:block}
 .mark{background:#5B3A9E;box-shadow:none}
 </style>
@@ -452,6 +453,13 @@ c_sal:["أجور","Salaires"],c_rent:["كراء","Loyer"],c_food:["تغذية","
 addStaff:["إضافة موظف","Ajouter un membre"],job:["الوظيفة","Fonction"],salary:["الأجر الشهري","Salaire mensuel"],payroll:["كتلة الأجور الشهرية","Masse salariale mensuelle"],noStaff:["لا يوجد موظفون بعد.","Aucun membre pour l'instant."],
 addNews:["إعلان جديد","Nouvelle annonce"],title:["العنوان","Titre"],text:["النص","Texte"],noNews:["لا توجد إعلانات.","Aucune annonce."],
 nursery:["اسم الروض","Nom de la crèche"],city:["المدينة","Ville"],feeDef:["الواجب الشهري الافتراضي","Mensualité par défaut"],regFee:["واجب التسجيل","Frais d'inscription"],
+dmT:["وضع التجربة","Mode démonstration"],
+dmP:["يملأ التطبيق ببيانات وهمية (أطفال، حضور، فواتير، طاقم…) لترى كيف يعمل وكيف يظهر. بياناتك الحقيقية لا تتغير، وكل ما تجرّبه في هذا الوضع لا يُحفظ.","Remplit l'application de données fictives (enfants, présences, factures, personnel…) pour voir comment elle fonctionne. Vos vraies données ne changent pas et rien de ce que vous essayez dans ce mode n'est enregistré."],
+dmOn:["تشغيل وضع التجربة","Activer le mode démonstration"],dmOff:["الخروج والعودة إلى بياناتي","Quitter et revenir à mes données"],
+dmBar:["وضع التجربة: كل ما تراه بيانات وهمية، ولا شيء يُحفظ.","Mode démonstration : toutes les données sont fictives et rien n'est enregistré."],
+dmNo:["غير متاح في وضع التجربة.","Indisponible en mode démonstration."],
+dmIn:["أنت الآن في وضع التجربة","Vous êtes en mode démonstration"],dmOut:["عدت إلى بياناتك الحقيقية","Vous êtes revenu à vos données"],
+dmActive:["وضع التجربة مشغّل الآن.","Le mode démonstration est actif."],
 saveSet:["حفظ الإعدادات","Enregistrer"],demoT:["البيانات التجريبية","Données de démonstration"],
 demoP:["التطبيق يحتوي الآن على بيانات وهمية للتجربة. احذفها قبل إدخال بيانات الروض الحقيقية.","L'application contient des données fictives. Supprimez-les avant de saisir vos données réelles."],
 wipe:["حذف البيانات التجريبية","Supprimer les données de démonstration"],wipe2:["اضغط مرة أخرى للتأكيد","Cliquez encore pour confirmer"],wiped:["حُذفت البيانات التجريبية.","Données de démonstration supprimées."],
@@ -471,7 +479,7 @@ team:["الحسابات والأدوار","Comptes et rôles"],family:["أطفا
 login:["تسجيل الدخول","Connexion"],signup:["إنشاء حساب","Créer un compte"],email:["البريد الإلكتروني","E-mail"],pw:["كلمة السر","Mot de passe"],
 toSignup:["ليس لديك حساب؟ أنشئ حسابًا","Pas de compte ? Créez-en un"],toLogin:["لديك حساب؟ سجّل الدخول","Déjà un compte ? Connectez-vous"],logout:["تسجيل الخروج","Se déconnecter"],
 confirmMail:["تم إنشاء الحساب. افتح بريدك واضغط رابط التأكيد، ثم سجّل الدخول.","Compte créé. Ouvrez votre e-mail, cliquez sur le lien de confirmation, puis connectez-vous."],
-onbNew:["إنشاء روض جديد","Créer une nouvelle crèche"],onbP:["أنت أول مستخدم؟ أنشئ الروض وستصبح مديره. تبدأ فترة تجربة مجانية من يومين.","Premier utilisateur ? Créez la crèche et vous en serez l'administrateur. Un essai gratuit de 2 jours démarre."],
+onbNew:["إنشاء روض جديد","Créer une nouvelle crèche"],onbP:["أنت أول مستخدم؟ أنشئ الروض وستصبح مديره. تبدأ فترة تجربة مجانية من 3 أيام.","Premier utilisateur ? Créez la crèche et vous en serez l'administrateur. Un essai gratuit de 3 jours démarre."],
 yourName:["اسمك الكامل","Votre nom complet"],create:["إنشاء الروض","Créer la crèche"],
 onbWait:["موظف أو ولي أمر؟ أعطِ هذا البريد لإدارة الروض لتضيفك، ثم أعد تحميل الصفحة:","Employé ou parent ? Donnez cet e-mail à la direction pour être ajouté, puis rechargez la page :"],
 role:["الدور","Rôle"],r_admin:["مدير النظام","Administrateur"],r_director:["مديرة","Directrice"],r_educator:["مربية","Éducatrice"],r_accountant:["محاسب","Comptable"],r_parent:["ولي أمر","Parent"],
@@ -898,7 +906,7 @@ function draw(force){
   let top='';
   top+=licence();
   if(S.slow)top+=`<div class="note warn">${t('slow')}</div>`;
-  if(S.ready&&view!=='setup'&&VIEWSDATA().some(x=>x.demo))top+=`<div class="note">${t('demoBar')}</div>`;
+  if(realSb)top+=`<div class="note dmbar">${ic('eye')}<span>${t('dmBar')}</span><button class="btn sm pri" data-a="demoOff">${t('dmOff')}</button></div>`;
   $('#main').innerHTML=top+(S.ready?V[view]():`<p class="empty">${t('loading')}</p>`);
 }
 function go(v){view=allowed().includes(v)?v:allowed()[0];wipeArmed=false;try{if(location.hash!=='#'+view)location.hash=view}catch(e){}draw(true);$('#main').scrollTop=0}
@@ -1256,14 +1264,14 @@ V.journal=function(){let h=_jr();act().forEach(k=>{const j=S.jr[k.id];if(!j||j.s
 V.setup=function(){const c=S.cfg,mg=isMgr();
   const f=(id,l,v,ty,x)=>`<label class="${x||''}">${l}<input id="${id}" type="${ty||'text'}" value="${esc(v??'')}"></label>`;
   const hd=head(t('setup'),'')+tabs('settab',setTab,[['est',t('sEst')],['data',t('sData')],['log',t('sLog')],['law',t('sLaw')],['lic',t('sLic')]]);
-  if(setTab==='est')return hd+`<div class="card"><h2>${t('brandT')}</h2><div class="idrow"><div class="mark big">${logoOK(c.logo)?`<img alt="" src="${esc(c.logo)}">`:'ر'}</div>
+  if(setTab==='est')return hd+`<div class="card"><h2>${t('brandT')}</h2><div class="idrow"><div class="mark big">${logoOK(c.logo)?`<img alt="" src="${esc(c.logo)}">`:LOGO}</div>
       <div class="acts"><label class="btn">${ic('upload')}<span>${t('upLogo')}</span><input type="file" id="s_logo" data-c="logo" accept="image/png,image/jpeg,image/webp" hidden></label>${logoOK(c.logo)?btn('rmLogo',t('rmLogo'),'bad'):''}
       <label class="swatch">${t('colorL')}<input type="color" id="s_color" data-c="color" value="${colorOK(c.color)?esc(c.color):'#5B3A9E'}"></label>${colorOK(c.color)?btn('rmColor',t('colorReset')):''}</div></div><p class="hint">${t('logoHint')}</p></div>
     <form id="cfg2" class="card" style="margin-top:14px"><div class="fg">${f('c_name',t('nursery'),c.name)}${f('c_slogan',t('slogan'),c.slogan)}${f('c_year',t('year'),c.year)}${f('c_city',t('city'),c.city)}${f('c_address',t('address'),c.address,'text','w')}
       ${f('c_phone',t('phone'),c.phone,'tel')}${f('c_email',t('email'),c.email,'email')}${f('c_website',t('website'),c.website)}${f('c_ice','ICE',c.ice)}${f('c_rc','RC',c.rc)}${f('c_tax','IF',c.tax)}
       ${f('c_open',t('openT'),c.open,'time')}${f('c_late',t('lateT'),c.late,'time')}${f('c_close',t('closeT'),c.close,'time')}${f('c_reg',t('regFee'),c.reg,'number')}${f('c_fee',t('feeDef'),c.fee,'number')}${f('c_due',t('dueDay'),c.due,'number')}
       <label class="w">${t('reqDocsL')}<textarea id="c_docs">${esc(c.reqDocs||'')}</textarea></label></div><div class="fb" style="margin-top:14px"><span class="sp"></span><button class="btn pri" type="submit">${ic('check')}<span>${t('saveSet')}</span></button></div></form>`;
-  if(setTab==='data')return hd+`<div class="cols"><div class="card"><h2>${t('backupT')}</h2><p>${t('backupP')}</p><div class="acts" style="margin-top:12px">${pbtn('backup',t('backupBtn'),'download','pri')}${mg?`<label class="btn">${ic('upload')}<span>${t('restore')}</span><input type="file" data-c="restore" accept="application/json,.json" hidden></label>`:''}</div></div><div class="card"><h2>${t('instT')}</h2><p>${t('instP')}</p></div></div>`;
+  if(setTab==='data')return hd+`<div class="cols">${mg?`<div class="card"><h2>${t('dmT')}</h2><p>${t(realSb?'dmActive':'dmP')}</p><div class="acts" style="margin-top:12px">${realSb?pbtn('demoOff',t('dmOff'),'log-out','pri'):pbtn('demoOn',t('dmOn'),'eye','pri')}</div></div>`:''}<div class="card"><h2>${t('backupT')}</h2><p>${t('backupP')}</p><div class="acts" style="margin-top:12px">${pbtn('backup',t('backupBtn'),'download','pri')}${mg?`<label class="btn">${ic('upload')}<span>${t('restore')}</span><input type="file" data-c="restore" accept="application/json,.json" hidden></label>`:''}</div></div><div class="card"><h2>${t('instT')}</h2><p>${t('instP')}</p></div></div>`;
   if(setTab==='log')return hd+logHTML();
   if(setTab==='law'){const li=k=>t(k).split('|').map(x=>`<div class="rowi"><span>${esc(x)}</span></div>`).join('');return hd+`<div class="cols"><div class="card"><h2>${t('lawIn')}</h2>${li('law1')}</div><div class="card"><h2>${t('lawOut')}</h2>${li('law2')}</div></div><p class="hint">${t('lawNote')}</p>`}
   const paid=c.paid&&c.paid>=today(),left=c.trial?Math.ceil((new Date(c.trial)-new Date())/864e5):0;
@@ -1403,6 +1411,91 @@ $('#dlg').addEventListener('close',()=>{formCb=null});
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(stage==='app'&&v&&v!==view&&allowed().includes(v))go(v)});
 
 /* ---------- start ---------- */
+
+/* ---------- demo mode ---------- */
+let realSb=null;
+function demoClient(db,auth){
+  const PK={attendance:['child_id','day'],journal:['child_id','day'],program:['nursery_id','day','slot'],program_weeks:['nursery_id','week_start'],child_parents:['child_id','profile_id'],educator_classes:['profile_id','class_id']};
+  const no=()=>({data:null,error:{message:t('dmNo')}});let seq=1000;
+  return{auth,
+    from(tbl){if(tbl==='children_billing')tbl='children';let op='select',rows=null,f=[],single=false,ord=null,lim=0,ret=false;
+      const api={select(){if(op!=='select')ret=true;return api},eq(k,v){f.push(r=>r[k]===v);return api},gte(k,v){f.push(r=>r[k]>=v);return api},lte(k,v){f.push(r=>r[k]<=v);return api},
+        maybeSingle(){single=true;return api},single(){single=true;return api},order(k,o){ord=[k,!o||o.ascending!==false];return api},limit(n){lim=n;return api},range(a,b){lim=b-a+1;return api},
+        upsert(r){op='upsert';rows=[].concat(r);return api},insert(r){op='upsert';rows=[].concat(r);return api},update(r){op='update';rows=r;return api},delete(){op='delete';return api},
+        then(res,rej){try{const T=db[tbl]=db[tbl]||[],pk=PK[tbl]||['id'];let data=null;
+          if(op==='select'){data=T.filter(r=>f.every(x=>x(r))).map(r=>Object.assign({},r));
+            if(ord)data.sort((a,b)=>(a[ord[0]]<b[ord[0]]?-1:a[ord[0]]>b[ord[0]]?1:0)*(ord[1]?1:-1));if(lim)data=data.slice(0,lim);if(single)data=data[0]||null}
+          else if(op==='upsert'){data=rows.map(r=>{r=Object.assign({},r);if(pk[0]==='id'&&r.id==null)r.id=tbl==='activity'?++seq:crypto.randomUUID();
+            const i=T.findIndex(x=>pk.every(k=>x[k]===r[k]));if(i>=0){T[i]=Object.assign({},T[i],r);return T[i]}if(!r.created_at)r.created_at=new Date().toISOString();if(r.nursery_id==null&&me)r.nursery_id=me.nursery_id;T.push(r);return r});if(!ret)data=null}
+          else if(op==='update'){T.filter(r=>f.every(x=>x(r))).forEach(r=>Object.assign(r,rows))}
+          else db[tbl]=T.filter(r=>!f.every(x=>x(r)));
+          res({data,error:null})}catch(e){res({data:null,error:{message:String(e&&e.message||e)}})}}};return api},
+    async rpc(fn){if(fn==='attendance_monthly'){const m={};(db.attendance||[]).forEach(a=>{const k=String(a.day).slice(0,7),x=m[k]=m[k]||{month:k,present:0,total:0};x.total++;if(a.status!=='absent')x.present++});return{data:Object.values(m).sort((a,b)=>a.month<b.month?-1:1),error:null}}return no()},
+    storage:{from(){return{async upload(p){return{data:{path:p},error:null}},async createSignedUrl(){return no()},async remove(){return{data:[],error:null}}}}}};
+}
+function demoDB(){
+  const ar=lang==='ar',L=(a,f)=>ar?a:f,nid=me.nursery_id,c=S.cfg||{};let sd=20261201;const rnd=()=>(sd=(sd*1103515245+12345)%2147483648)/2147483648,pick=a=>a[Math.floor(rnd()*a.length)],uid=()=>crypto.randomUUID();
+  const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d},now=new Date(),td=iso(now);
+  const boys=ar?['آدم','ريان','يوسف','إلياس','أنس','زياد','عمر','سليم','مهدي','إسحاق','أيوب','نزار','هشام']:['Adam','Rayan','Youssef','Ilyas','Anas','Ziad','Omar','Salim','Mehdi','Ishak','Ayoub','Nizar','Hicham'];
+  const girls=ar?['لينا','ياسمين','سارة','نور','مريم','ريم','هبة','آية','سلمى','جنى','دعاء','ملك','غيثة']:['Lina','Yasmine','Sara','Nour','Meryem','Rim','Hiba','Aya','Salma','Jana','Douaa','Malak','Ghita'];
+  const last=ar?['العلوي','بنعلي','الإدريسي','التازي','بناني','الفاسي','أمزيان','الحداد','برادة','الصالحي','المرابط','بوزيان','الشرقاوي']:['El Alaoui','Benali','Idrissi','Tazi','Bennani','El Fassi','Amezian','Haddad','Berrada','Salhi','Mrabet','Bouziane','Cherkaoui'];
+  const dads=ar?['محمد','أحمد','خالد','رشيد','كريم','سعيد','حسن','عبد الله']:['Mohamed','Ahmed','Khalid','Rachid','Karim','Said','Hassan','Abdellah'];
+  const mums=ar?['فاطمة','خديجة','نادية','سميرة','حنان','إيمان','لطيفة','زينب']:['Fatima','Khadija','Nadia','Samira','Hanane','Imane','Latifa','Zineb'];
+  const db={};
+  db.nurseries=[{id:nid,name:c.name||L('روض التجربة','Crèche Démo'),city:c.city||L('الدار البيضاء','Casablanca'),phone:c.phone||'0500000000',default_fee:Number(c.fee)||800,registration_fee:Number(c.reg)||500,trial_ends_at:c.trial,paid_until:c.paid||null,logo_url:c.logo||null,brand_color:c.color||null,
+    slogan:c.slogan||L('نكبر ونتعلم باللعب','Grandir et apprendre en jouant'),address:c.address||L('شارع الحرية، رقم 12','12, avenue de la Liberté'),email:c.email||null,website:c.website||null,ice:c.ice||null,rc:c.rc||null,tax_id:c.tax||null,
+    school_year:c.year||(now.getMonth()>=8?now.getFullYear()+'-'+(now.getFullYear()+1):(now.getFullYear()-1)+'-'+now.getFullYear()),open_time:c.open||'07:30',late_after:c.late||'09:00',close_time:c.close||'18:00',due_day:c.due||5,required_docs:c.reqDocs||L('عقد الازدياد\nدفتر التلقيح\nصور شمسية','Acte de naissance\nCarnet de vaccination\nPhotos')}];
+  const cls=[[L('القسم الصغير','Petite section'),'2-3',700],[L('القسم المتوسط','Moyenne section'),'3-4',750],[L('القسم الكبير','Grande section'),'4-5',800],[L('التحضيري','Préscolaire'),'5-6',850]];
+  db.classes=cls.map((x,i)=>({id:uid(),nursery_id:nid,name:x[0],age_range:x[1],capacity:12,fee:x[2],room:L('قاعة ','Salle ')+(i+1)}));
+  const sept=(now.getMonth()>=8?now.getFullYear():now.getFullYear()-1)+'-09-01',notes=[L('حساسية من الحليب','Allergie au lait'),L('حساسية من الفول السوداني','Allergie aux arachides'),L('يستعمل بخاخ الربو عند الحاجة','Inhalateur en cas de besoin')];
+  const rq=String(db.nurseries[0].required_docs).split('\n').map(x=>x.trim()).filter(Boolean);
+  db.children=[];for(let i=0;i<26;i++){const k=i%4,girl=rnd()<.5,ln=pick(last),age=2+k,b=new Date(now.getFullYear()-age,Math.floor(rnd()*12),1+Math.floor(rnd()*27));
+    db.children.push({id:uid(),nursery_id:nid,full_name:pick(girl?girls:boys)+' '+ln,birth_date:iso(b),class_id:db.classes[k].id,parent_name:(rnd()<.5?pick(dads):pick(mums))+' '+ln,parent_phone:'06000000'+pad(i+1),
+      medical_note:i%9===4?notes[(i/9|0)%3]:null,pickup_persons:rnd()<.4?L('الجدة ','Grand-mère ')+pick(mums):null,docs_complete:i%5!==3,docs_done:i%5!==3?rq.join('\n'):rq.slice(0,-1).join('\n'),fee_override:null,active:true,enrolled_on:sept})}
+  const kids=db.children,days=[];for(let n=-45;n<=0;n++){const d=D(n);if(d.getDay()!==0&&d.getDay()!==6)days.push(iso(d))}
+  db.attendance=[];days.forEach(day=>kids.forEach(k=>{const r=rnd(),isT=day===td,st=r<.84?'present':r<.9?'late':r<.93?'early':'absent';
+    db.attendance.push({child_id:k.id,day,status:st,time_in:st==='absent'?null:(st==='late'?'09:':'08:')+pad(5+Math.floor(rnd()*50)),time_out:st==='absent'||(isT&&st!=='early')?null:st==='early'?'12:30':'16:'+pad(30+Math.floor(rnd()*29)),picked_up_by:st==='early'?k.parent_name:null})}));
+  const meals=['all','all','all','half','half','few','no'],moods=['happy','happy','calm','calm','tired','sad'],jn=[L('شارك بحماس في ورشة الرسم','A participé avec enthousiasme à l\'atelier dessin'),L('نام جيدًا وكان هادئًا','A bien dormi, journée calme'),L('لعب كثيرًا مع أصدقائه','A beaucoup joué avec ses amis'),null,null];
+  db.journal=[];days.slice(-3).forEach((day,di)=>db.attendance.filter(a=>a.day===day&&a.status!=='absent').forEach((a,i)=>{const isT=day===td,st=!isT?'published':i%3===0?'draft':i%3===1?'submitted':'published';
+    db.journal.push({child_id:a.child_id,day,breakfast:pick(meals),meal:pick(meals),snack:pick(meals),nap_from:'13:00',nap_to:'14:'+pad(Math.floor(rnd()*4)*15),mood:pick(moods),note:pick(jn),status:st,published:st==='published'})}));
+  const P={breakfast:[L('حليب وخبز بالزبدة','Lait et tartines beurrées'),L('ياغورت وفواكه','Yaourt et fruits'),L('عصير برتقال وبسكويت','Jus d\'orange et biscuits')],lunch:[L('طاجين الدجاج بالخضر','Tajine de poulet aux légumes'),L('كسكس بالخضر','Couscous aux légumes'),L('سمك مشوي وأرز','Poisson grillé et riz'),L('معكرونة باللحم المفروم','Pâtes à la viande hachée'),L('حريرة وسلطة','Harira et salade')],
+    snack:[L('فواكه موسمية','Fruits de saison'),L('كعك منزلي وحليب','Gâteau maison et lait')],activity:[L('الحروف والأرقام','Lettres et chiffres'),L('حكاية وأناشيد','Conte et comptines'),L('ألعاب تركيب','Jeux de construction')],
+    sport:[L('حركات رياضية','Motricité'),L('ألعاب الكرة','Jeux de ballon')],creative:[L('رسم وتلوين','Dessin et coloriage'),L('صلصال','Pâte à modeler'),L('قص ولصق','Découpage et collage')],outing:[null,null,L('زيارة الحديقة','Sortie au jardin')]};
+  db.program=[];for(let i=0;i<5;i++)Object.keys(P).forEach(slot=>{const v=P[slot][(i+slot.length)%P[slot].length];if(v)db.program.push({nursery_id:nid,day:addDays(week,i),slot,content:v})});
+  db.program_weeks=[{nursery_id:nid,week_start:week,published:true}];
+  db.invoices=[];[-2,-1,0].forEach(mo=>{const d=new Date(now.getFullYear(),now.getMonth()+mo,1),m=iso(d);kids.forEach(k=>{const paid=mo===-2||rnd()<(mo===-1?.9:.55),fee=db.classes.find(x=>x.id===k.class_id).fee;
+    db.invoices.push({id:uid(),nursery_id:nid,child_id:k.id,month:m,amount:fee,paid,paid_on:paid?iso(new Date(d.getFullYear(),d.getMonth(),2+Math.floor(rnd()*8))):null,method:paid?pick(['cash','cash','transfer','cheque']):null,kind:'monthly',label:null})})});
+  db.expenses=[];[-2,-1,0].forEach(mo=>{const at=n=>iso(new Date(now.getFullYear(),now.getMonth()+mo,n));[[L('كراء المحل','Loyer du local'),'rent',4500,1],[L('أجور الطاقم','Salaires du personnel'),'sal',14500,28],[L('مشتريات المطبخ','Courses cuisine'),'food',2100+Math.round(rnd()*600),8],[L('أدوات مدرسية','Fournitures'),'sup',350+Math.round(rnd()*400),12],[L('ماء وكهرباء','Eau et électricité'),'util',620+Math.round(rnd()*200),15]]
+    .forEach(e=>{db.expenses.push({id:uid(),nursery_id:nid,label:e[0],category:e[1],amount:mo===0&&e[1]==='sal'?0:e[2],spent_on:at(mo===0?Math.min(e[3],now.getDate()):e[3])})})});db.expenses=db.expenses.filter(e=>e.amount>0);
+  const jobs=[[L('مديرة','Directrice'),5500],[L('مربية','Éducatrice'),3200],[L('مربية','Éducatrice'),3200],[L('مربية مساعدة','Aide éducatrice'),2800],[L('طباخة','Cuisinière'),2900],[L('عاملة نظافة','Agent d\'entretien'),2600]];
+  db.staff=jobs.map((j,i)=>({id:uid(),nursery_id:nid,full_name:pick(mums)+' '+pick(last),job:j[0],phone:'06000001'+pad(i+1),salary:j[1],schedule:'08:00 – 16:30',hired_on:(now.getFullYear()-1-i%3)+'-09-01',profile_id:null}));
+  db.leaves=[{id:uid(),nursery_id:nid,staff_id:db.staff[2].id,from_date:iso(D(6)),to_date:iso(D(8)),kind:'annual',status:'pending',note:null},{id:uid(),nursery_id:nid,staff_id:db.staff[4].id,from_date:iso(D(-12)),to_date:iso(D(-11)),kind:'sick',status:'approved',note:null}];
+  db.news=[{t:L('اجتماع أولياء الأمور','Réunion des parents'),b:L('نلتقي لتقديم برنامج الفصل الثاني.','Présentation du programme du deuxième trimestre.'),n:9,k:'event',h:'17:30',p:L('قاعة الأنشطة','Salle d\'activités')},{t:L('خرجة إلى الحديقة','Sortie au jardin'),b:L('المرجو إحضار قبعة وقنينة ماء.','Merci de prévoir une casquette et une gourde.'),n:16,k:'event',h:'10:00',p:null},
+    {t:L('تذكير بأداء واجبات الشهر','Rappel : frais du mois'),b:L('المرجو تسوية واجبات الشهر قبل اليوم الخامس.','Merci de régler les frais du mois avant le 5.'),n:-2,k:'announcement'},{t:L('صور الأنشطة','Photos des activités'),b:L('صور ورشة الرسم متوفرة عند الاستقبال.','Les photos de l\'atelier dessin sont disponibles à l\'accueil.'),n:-6,k:'announcement'}]
+    .map(x=>({id:uid(),nursery_id:nid,title:x.t,body:x.b,event_date:iso(D(x.n)),kind:x.k,event_time:x.h||null,place:x.p||null}));
+  const tm=n=>D(n).toISOString();db.messages=[[0,1,L('السلام عليكم، هل يمكن إعطاء الدواء بعد الغداء؟','Bonjour, pouvez-vous donner le médicament après le déjeuner ?'),-1],[0,0,L('وعليكم السلام، نعم بالتأكيد.','Bonjour, oui bien sûr.'),-1],[3,1,L('سنتأخر قليلًا غدًا صباحًا.','Nous serons un peu en retard demain matin.'),0]]
+    .map(x=>({id:uid(),nursery_id:nid,child_id:kids[x[0]].id,sender_id:x[1]?uid():me.id,sender_name:x[1]?kids[x[0]].parent_name:me.full_name,from_parent:!!x[1],body:x[2],created_at:tm(x[3])}));
+  db.authorized_persons=[0,3,7,12].map((i,j)=>({id:uid(),nursery_id:nid,child_id:kids[i].id,full_name:pick(j%2?dads:mums)+' '+kids[i].full_name.split(' ').slice(1).join(' '),relation:[L('الجدة','Grand-mère'),L('العم','Oncle'),L('الخالة','Tante'),L('الجد','Grand-père')][j],phone:'06000002'+pad(j+1),id_number:null,created_at:tm(-30)}));
+  db.incidents=[{id:uid(),nursery_id:nid,child_id:kids[5].id,happened_on:iso(D(-4)),title:L('سقوط خفيف في الساحة','Petite chute dans la cour'),details:L('خدش بسيط في الركبة.','Égratignure légère au genou.'),action_taken:L('تنظيف الجرح وإخبار الأم هاتفيًا.','Nettoyage et information de la mère par téléphone.'),reported_by:db.staff[1].full_name,created_at:tm(-4)}];
+  db.documents=[{id:uid(),nursery_id:nid,title:L('النظام الداخلي','Règlement intérieur'),category:'rules',path:'demo/reglement.pdf',size:184000,parent_visible:true,created_at:tm(-40)},{id:uid(),nursery_id:nid,title:L('استمارة التسجيل','Fiche d\'inscription'),category:'form',path:'demo/inscription.pdf',size:96000,parent_visible:true,created_at:tm(-38)}];
+  db.activity=[[L('تسجيل طفل','Inscription enfant'),kids[25].full_name,-1],[L('تسجيل أداء','Paiement enregistré'),kids[2].full_name,-1],[L('نشر البرنامج الأسبوعي','Programme publié'),'',-2]].map((x,i)=>({id:i+1,nursery_id:nid,actor_id:me.id,actor_name:me.full_name,action:x[0],detail:x[1],created_at:tm(x[2])}));
+  const edu={id:uid(),nursery_id:nid,role:'educator',full_name:db.staff[1].full_name},par={id:uid(),nursery_id:nid,role:'parent',full_name:kids[0].parent_name};
+  db.profiles=[Object.assign({},me),edu,par];db.educator_classes=[{profile_id:edu.id,class_id:db.classes[0].id}];db.child_parents=[{child_id:kids[0].id,profile_id:par.id}];
+  return db;
+}
+async function demoSwap(on){
+  if(on===!!realSb)return;
+  if(on){const d=demoDB();realSb=sb;sb=demoClient(d,realSb.auth)}else{sb=realSb;realSb=null}
+  day=today();week=monday(today());q='';fcls='';msgKid='';S.hist=null;
+  await loadAll();await loadDay();await loadWeek();
+  view=on?'home':'setup';try{history.replaceState(null,'','#'+view)}catch(e){}
+  draw(true);window.scrollTo(0,0);toast(t(on?'dmIn':'dmOut'));
+}
+A.demoOn=()=>safe(()=>demoSwap(true));
+A.demoOff=()=>safe(()=>demoSwap(false));
+{const _bk=A.backup,_lo=A.logout;
+ A.backup=()=>{if(realSb){toast(t('dmNo'));return}return _bk()};
+ A.logout=async()=>{if(realSb){sb=realSb;realSb=null}return _lo()};}
 async function enter(session){
   if(!session){stage='auth';draw(true);return}
   user=session.user;stage='load';draw(true);
