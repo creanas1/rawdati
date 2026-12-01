@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>روضتي Rawdati</title>
+<title>روضي Rawdi</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2A1F45">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="روضتي">
-<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="روضي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // Public client settings. Data is protected by the database access rules, not by hiding this key.
+window.LOGO='<svg class="lg" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#5B3A9E"/><path d="M124 248 256 134l132 114v124a22 22 0 0 1-22 22H146a22 22 0 0 1-22-22Z" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linejoin="round"/><circle cx="212" cy="268" r="17" fill="#F5B400"/><circle cx="300" cy="268" r="17" fill="#F5B400"/><path d="M206 318c28 30 72 30 100 0" fill="none" stroke="#F5B400" stroke-width="22" stroke-linecap="round"/></svg>';
 window.RAWDATI_CONFIG={supabaseUrl:"https://hpttysezelqtrezfupkf.supabase.co",supabaseKey:"sb_publishable_M1qCJkJv251hSLF72ggp9w_nuPlFdcG"};
 </script>
 <style>
@@ -393,12 +394,14 @@ a.btn{text-decoration:none}
   nav{flex-direction:row} nav h4,.top .who,.me b,.me span{display:none} .me{margin:0;flex:none} nav button{white-space:nowrap;padding:7px 11px}
   .lang{margin:0}
 }
+.mark svg.lg{width:100%;height:100%;display:block}
+.mark{background:#5B3A9E;box-shadow:none}
 </style>
 </head>
 <body>
 <div class="app">
   <aside>
-    <div class="brand"><div class="mark" id="bmark">ر</div><div><b id="bname">روضتي</b><small id="bsub"></small></div></div>
+    <div class="brand"><div class="mark" id="bmark"><svg class="lg" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#5B3A9E"/><path d="M124 248 256 134l132 114v124a22 22 0 0 1-22 22H146a22 22 0 0 1-22-22Z" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linejoin="round"/><circle cx="212" cy="268" r="17" fill="#F5B400"/><circle cx="300" cy="268" r="17" fill="#F5B400"/><path d="M206 318c28 30 72 30 100 0" fill="none" stroke="#F5B400" stroke-width="22" stroke-linecap="round"/></svg></div><div><b id="bname">روضي</b><small id="bsub"></small></div></div>
     <nav id="nav"></nav>
     <div class="me" id="me"></div>
     <div class="lang" style="margin-top:0"><button class="btn sm" data-a="lang" data-l="ar">العربية</button><button class="btn sm" data-a="lang" data-l="fr">Français</button></div>
@@ -601,7 +604,7 @@ const colorOK=c=>typeof c==='string'&&/^#[0-9a-fA-F]{6}$/.test(c);
 function applyBrand(){const r=document.documentElement.style,c=S.cfg.color;
   if(stage==='app'&&colorOK(c)){const n=parseInt(c.slice(1),16),l=(0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255;r.setProperty('--accent',c);r.setProperty('--accent-ink',l>0.6?'#1B1530':'#FFFFFF')}
   else{r.removeProperty('--accent');r.removeProperty('--accent-ink')}
-  const m=$('#bmark');if(m){if(stage==='app'&&logoOK(S.cfg.logo)){m.innerHTML='<img alt="">';m.firstChild.src=S.cfg.logo;m.classList.add('has-logo')}else{m.textContent='ر';m.classList.remove('has-logo')}}}
+  const m=$('#bmark');if(m){if(stage==='app'&&logoOK(S.cfg.logo)){m.innerHTML='<img alt="">';m.firstChild.src=S.cfg.logo;m.classList.add('has-logo')}else{m.innerHTML=LOGO;m.classList.remove('has-logo')}}}
 function shrinkImage(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej(new Error(t('e_img')));fr.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error(t('e_img')));
   im.onload=()=>{const k=Math.min(1,256/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'))};im.src=fr.result};fr.readAsDataURL(file)})}
 async function saveBrand(patch,msg){return safe(async()=>{ok(await sb.from('nurseries').update(patch).eq('id',S.cfg.id));await loadAll();draw(true)},msg||t('saved'))}
@@ -756,7 +759,7 @@ V.family=function(){
     <h3 style="margin-top:12px">${t('journal')}</h3>${j?`<div class="kv"><span>${t('meal')}</span><span>${j.m?t('m_'+j.m):'—'}</span></div><div class="kv"><span>${t('nap')}</span><span>${j.n?t('n_'+j.n):'—'}</span></div><div class="kv"><span>${t('mood')}</span><span>${j.h?t('h_'+j.h):'—'}</span></div>${j.r?`<p style="margin-top:6px">${esc(j.r)}</p>`:''}`:`<p class="kv">${t('noJr')}</p>`}
     <h3 style="margin-top:12px">${t('invoices')}</h3>${inv.length?inv.map(i=>`<div class="kv" style="padding:4px 0"><span>${esc(mLabel(i.month))}</span><span>${esc(money(i.amount))} <span class="pill ${i.paid?'ok':'bad'}">${t(i.paid?'paid':'due')}</span></span></div>`).join(''):'<p class="kv">—</p>'}</div>`}).join('')}</div>`;
 };
-function authHTML(){return `<div class="auth"><div class="brand" style="margin-bottom:18px"><div class="mark">ر</div><div><b style="color:var(--ink)">روضتي Rawdati</b><small style="color:var(--muted)">${t('appSub')}</small></div></div>
+function authHTML(){return `<div class="auth"><div class="brand" style="margin-bottom:18px"><div class="mark">${LOGO}</div><div><b style="color:var(--ink)">روضي Rawdi</b><small style="color:var(--muted)">${t('appSub')}</small></div></div>
   <form id="auth" class="card"><h2>${t(authMode==='in'?'login':'signup')}</h2>${authMsg?`<p class="note warn" style="margin:0">${esc(authMsg)}</p>`:''}
   <label>${t('email')}<input id="a_email" type="email" autocomplete="username" required></label><label>${t('pw')}<input id="a_pw" type="password" autocomplete="${authMode==='in'?'current-password':'new-password'}" minlength="8" required></label>
   <button class="btn pri" type="submit">${t(authMode==='in'?'login':'signup')}</button><button class="btn" type="button" data-a="amode">${t(authMode==='in'?'toSignup':'toLogin')}</button></form>
@@ -882,7 +885,7 @@ function draw(force){
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   document.body.className=stage==='app'?'':'guest';applyBrand();
   if(stage!=='app'){$('#main').innerHTML=stage==='auth'?authHTML():stage==='onboard'?onbHTML():`<p class="empty">${t('loading')}</p>`;document.querySelectorAll('[data-a="lang"]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));return}
-  $('#bname').textContent=S.cfg.name||'روضتي Rawdati';$('#bsub').textContent=t('appSub');
+  $('#bname').textContent=S.cfg.name||'روضي Rawdi';$('#bsub').textContent=t('appSub');
   const un=unpaidInv().length;
   const al=allowed(),nb=v=>al.includes(v)?`<button data-a="go" data-v="${v}" ${v===view?'aria-current="page"':''}>${ic(NAVI[v])}<span>${t(v)}</span>${v==='finance'&&un?`<span class="bdg">${un}</span>`:''}</button>`:'';
   const grp=(k,vs)=>{const h=vs.map(nb).join('');return h?`<h4>${t(k)}</h4>`+h:''};
@@ -1322,7 +1325,7 @@ document.addEventListener('submit',async e=>{
 /* ---------- v6: activation codes, password reset, show/hide password ---------- */
 let RECOVERY=/type=recovery/.test(location.hash);
 const pwField=(id,label,ac)=>`<label>${label}<span class="pw"><input id="${id}" type="password" autocomplete="${ac}" minlength="8" required><button type="button" class="eye" data-a="eye" aria-label="${t('showPw')}" aria-pressed="false">${ic('eye')}</button></span></label>`;
-const authBrand=()=>`<div class="brand" style="margin-bottom:18px"><div class="mark">ر</div><div><b style="color:var(--ink)">روضتي Rawdati</b><small style="color:var(--muted)">${t('appSub')}</small></div></div>`;
+const authBrand=()=>`<div class="brand" style="margin-bottom:18px"><div class="mark">${LOGO}</div><div><b style="color:var(--ink)">روضي Rawdi</b><small style="color:var(--muted)">${t('appSub')}</small></div></div>`;
 const authMsgH=()=>authMsg?`<p class="note warn" style="margin:0">${esc(authMsg)}</p>`:'';
 const authLang=()=>`<div class="bar" style="margin-top:14px;justify-content:center"><button class="btn sm" data-a="lang" data-l="ar">العربية</button><button class="btn sm" data-a="lang" data-l="fr">Français</button></div>`;
 authHTML=function(){
