@@ -541,11 +541,11 @@ document.addEventListener('click',async e=>{
   else if(a==='revok'){b.disabled=true;const r=await sb.rpc('vendor_revoke_code',{target_code:v});$('#dlg').close();
     if(r.error||!r.data||!r.data.ok)toast('لم يُلغَ التفعيل. حاول من جديد.');else toast(r.data.trial?'أُلغي كود التجربة وسُحبت أيامه':r.data.paid_until?'أُلغي التفعيل. الاشتراك الآن حتى '+fmt(r.data.paid_until):'أُلغي التفعيل. لم يبقَ للروض اشتراك');refresh()}
   else if(a==='enter'){const n=S.nurseries.find(x=>x.id===id);
-    show(`<div class="body"><h2>الدخول إلى ${esc(n.name)}؟</h2><p>ستفتح تطبيق هذا الروض بصلاحيات المدير لمدة ساعتين: ترى بياناته، تعدّلها وتضبط إعداداته. كل ما تغيّره يُحفظ عند الزبون.</p><p class="hint">الدخول يُسجَّل في سجل نشاط الروض، فيراه مديره، وفي سجل عملياتك.</p>
+    show(`<div class="body"><h2>الدخول إلى ${esc(n.name)}؟</h2><p>ستفتح تطبيق هذا الروض بصلاحيات المدير، وتبقى الجلسة مفتوحة حتى تغلقها بنفسك: ترى بياناته، تعدّلها وتضبط إعداداته. كل ما تغيّره يُحفظ عند الزبون.</p><p class="hint">يُسجَّل الدخول في سجل عملياتك أنت فقط، ولا يظهر عند الزبون.</p>
       <div class="row end"><button class="btn" data-a="close">تراجع</button><button class="btn pri" data-a="enterok" data-v="${esc(id)}">${I.door}فتح جلسة دعم</button></div></div>`)}
   else if(a==='enterok'){b.disabled=true;const r=await sb.rpc('vendor_enter',{target:v});
     if(r.error||!r.data||!r.data.token){toast('تعذّر فتح الجلسة. حاول من جديد.');b.disabled=false;return}
-    show(`<div class="body"><h2>الجلسة جاهزة</h2><div class="msg ok">جلسة دعم داخل ${esc(r.data.name)} مفتوحة لمدة ساعتين، في النافذة التي ستفتحها فقط.</div><p class="hint">للخروج اضغط «الخروج من الروض» في الشريط العلوي للتطبيق. حسابك وروضك في بقية الأجهزة لا يتأثران.</p>
+    show(`<div class="body"><h2>الجلسة جاهزة</h2><div class="msg ok">جلسة دعم داخل ${esc(r.data.name)} مفتوحة حتى تغلقها بنفسك، في النافذة التي ستفتحها فقط.</div><p class="hint">للخروج اضغط «الخروج من الروض» في الشريط العلوي للتطبيق. ما لم تخرج تبقى الجلسة مفتوحة. حسابك وروضك في بقية الأجهزة لا يتأثران.</p>
       <div class="row end"><button class="btn" data-a="close">إغلاق</button><a class="btn pri" target="_blank" rel="noopener" data-a="close" href="${esc(appUrl()+'#support='+r.data.token)}">${I.door}فتح الروض</a></div></div>`);load()}
   else if(a==='stop'){const n=S.nurseries.find(x=>x.id===id);confirmDialog('إيقاف حساب '+n.name+'؟','يصير التطبيق عنده للقراءة فقط فورًا: لا إضافة ولا تعديل. بياناته تبقى محفوظة، ويمكنك إعادة تفعيله في أي وقت.','إيقاف الحساب','stopok',id)}
   else if(a==='stopok'){b.disabled=true;await rpc('vendor_set_dates',{target:v,new_trial_end:iso(addDays(new Date(),-1)),new_paid_until:null,clear_paid:true},'أُوقف الحساب');await refresh();nurseryDialog(v)}
