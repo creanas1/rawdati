@@ -471,6 +471,20 @@ waDue:["السلام عليكم، نذكّركم بأن مجموع الواجب�
 editInvT:["تعديل الفاتورة","Modifier la facture"],unpayQ:["سيرجع هذا الأداء إلى «غير مؤداة» ويُحذف تاريخه وطريقته.","Ce paiement repassera en « impayée » ; sa date et son mode seront effacés."],
 billed:["المفوتر","Facturé"],collected:["المحصّل","Encaissé"],remaining:["الباقي","Reste"],collRate:["نسبة التحصيل","Taux d\'encaissement"],fAll:["كل الحالات","Tous les statuts"],
 genNone:["كل فواتير هذا الشهر مولّدة من قبل.","Toutes les factures du mois existent déjà."],noDue:["لا توجد واجبات متأخرة.","Aucun impayé."],invCount:["فواتير","factures"],months:["الأشهر","Mois"],totalL:["المجموع","Total"],noRes:["لا نتائج.","Aucun résultat."],
+impB:["استيراد من Excel","Importer depuis Excel"],impT:["استيراد الأطفال من Excel","Importer les enfants depuis Excel"],
+impP:["اختر ملف Excel (‎.xlsx) أو CSV فيه لائحة الأطفال. السطر الأول يحتوي عناوين الأعمدة، وعمود الاسم إجباري. الأعمدة المعروفة: الاسم الكامل، تاريخ الازدياد، القسم، ولي الأمر، الهاتف، ملاحظة طبية، الواجب، تاريخ التسجيل.","Choisissez un fichier Excel (.xlsx) ou CSV contenant la liste des enfants. La première ligne contient les titres des colonnes ; la colonne du nom est obligatoire. Colonnes reconnues : nom complet, date de naissance, classe, parent, téléphone, note médicale, mensualité, date d\'inscription."],
+impTpl:["تحميل نموذج فارغ","Télécharger un modèle"],impPick:["اختيار الملف","Choisir le fichier"],impNoName:["لم أجد عمود الاسم في الملف. تأكد أن السطر الأول يحتوي عنوانًا مثل «الاسم الكامل».","Colonne du nom introuvable. Vérifiez que la première ligne contient un titre comme « Nom complet »."],
+impBadFile:["تعذّر قراءة الملف. احفظه بصيغة ‎.xlsx أو ‎.csv ثم أعد المحاولة.","Fichier illisible. Enregistrez-le au format .xlsx ou .csv puis réessayez."],impOld:["صيغة ‎.xls القديمة غير مدعومة. افتح الملف في Excel واحفظه بصيغة ‎.xlsx.","L\'ancien format .xls n\'est pas pris en charge. Enregistrez le fichier en .xlsx."],
+impReady:["أطفال جاهزون للاستيراد","enfants prêts à importer"],impDup:["مكررون أو مسجلون من قبل (سيُتخطَّون)","doublons ou déjà inscrits (ignorés)"],impNoNm:["أسطر بلا اسم (ستُتخطّى)","lignes sans nom (ignorées)"],impBadD:["تواريخ ازدياد غير مفهومة (ستبقى فارغة)","dates de naissance illisibles (laissées vides)"],
+impNewC:["أقسام غير موجودة في التطبيق","classes absentes de l\'application"],impMkC:["إنشاء هذه الأقسام تلقائيًا","Créer ces classes automatiquement"],impCols:["الأعمدة المتعرَّف عليها","Colonnes reconnues"],impGo:["استيراد","Importer"],impDone:["تم استيراد الأطفال:","Enfants importés :"],impNone:["لا يوجد أي طفل جديد للاستيراد في هذا الملف.","Aucun nouvel enfant à importer dans ce fichier."],impMax:["الملف يحتوي أكثر من 1000 سطر. قسّمه إلى ملفات أصغر.","Le fichier dépasse 1000 lignes. Divisez-le."],
+supBar:["وضع الدعم: أنت داخل روض «{n}» بصلاحيات المدير. كل تعديل يُحفظ في بيانات هذا الروض.","Mode support : vous êtes dans la crèche « {n} » avec les droits d\'administrateur. Chaque modification est enregistrée dans ses données."],supOff:["الخروج من الروض","Quitter la crèche"],
+autoTab:["الفوترة التلقائية","Facturation auto"],autoT:["توليد فواتير الشهر تلقائيًا","Génération automatique des factures"],
+autoP:["عند التفعيل تُنشأ فواتير الشهر (الواجب الشهري والرسوم الثابتة) تلقائيًا ابتداءً من اليوم المحدد، عند أول فتح للتطبيق من طرف الإدارة أو المحاسب. لا تتكرر الفواتير إن وُجدت.","Une fois activée, les factures du mois (mensualité et frais fixes) sont créées automatiquement à partir du jour choisi, à la première ouverture de l\'application par la direction ou le comptable. Aucune facture n\'est créée en double."],
+autoOn:["تفعيل التوليد التلقائي","Activer la génération automatique"],autoDay:["يوم التوليد من كل شهر","Jour de génération"],autoLast:["آخر توليد تلقائي","Dernière génération automatique"],autoNever:["لم يتم بعد","Jamais"],
+autoDone:["وُلّدت فواتير الشهر تلقائيًا:","Factures du mois générées automatiquement :"],autoMgr:["تغيير هذا الإعداد خاص بالمدير والمديرة.","Réglage réservé à la direction."],
+recT:["رسوم شهرية ثابتة","Frais mensuels fixes"],recP:["رسوم تُضاف كل شهر فوق الواجب الشهري، مثل النقل أو المطعم. تُفوتر مع فواتير الشهر، تلقائيًا أو بزر «توليد فواتير الشهر».","Frais ajoutés chaque mois en plus de la mensualité (transport, cantine…). Ils sont facturés avec les factures du mois, automatiquement ou via « Générer les factures »."],
+addRec:["رسم ثابت جديد","Nouveau frais fixe"],editRec:["تعديل الرسم الثابت","Modifier le frais fixe"],recScope:["يُطبَّق على","S\'applique à"],scAll:["كل الأطفال","Tous les enfants"],scCls:["قسم معيّن","Une classe"],scKid:["طفل معيّن","Un enfant"],
+recActive:["مفعّل","Actif"],recOff:["متوقف","Suspendu"],noRec:["لا توجد رسوم ثابتة بعد.","Aucun frais fixe pour le moment."],recNeed:["اختر القسم أو الطفل المعني.","Choisissez la classe ou l\'enfant concerné."],kidsN:["أطفال","enfants"],
 saveSet:["حفظ الإعدادات","Enregistrer"],demoT:["البيانات التجريبية","Données de démonstration"],
 demoP:["التطبيق يحتوي الآن على بيانات وهمية للتجربة. احذفها قبل إدخال بيانات الروض الحقيقية.","L'application contient des données fictives. Supprimez-les avant de saisir vos données réelles."],
 wipe:["حذف البيانات التجريبية","Supprimer les données de démonstration"],wipe2:["اضغط مرة أخرى للتأكيد","Cliquez encore pour confirmer"],wiped:["حُذفت البيانات التجريبية.","Données de démonstration supprimées."],
@@ -840,7 +854,7 @@ V.home=function(){
 };
 V.children=function(){
   const a=S.children.filter(c=>c.active!==false),inc=a.filter(c=>!c.docsOk),ar=S.children.filter(c=>c.active===false),mg=isMgr();
-  return head(t('children'),a.length+' '+t('enrolled'),(mg?pbtn('addKid',t('addKid'),'plus','pri'):'')+pbtn('xKids',t('xls'),'download'))+
+  return head(t('children'),a.length+' '+t('enrolled'),(mg?pbtn('addKid',t('addKid'),'plus','pri')+pbtn('impKids',t('impB'),'upload'):'')+pbtn('xKids',t('xls'),'download'))+
   tabs('ktab',kidTab,[['in',t('tabIn')+' ('+a.length+')'],['inc',t('tabInc')+' ('+inc.length+')'],['arch',t('tabArch')+' ('+ar.length+')']])+
   `<div class="tw"><div class="tb"><label class="sbox">${ic('search')}<input id="q" type="search" placeholder="${t('search')}" value="${esc(q)}" aria-label="${t('search')}"></label>
    <select id="fcls" data-c="fcls" aria-label="${t('cls')}">${opt('',t('allCls'),fcls)}${clsOpts(fcls)}</select></div>
@@ -917,6 +931,7 @@ function draw(force){
   let top='';
   top+=licence();
   if(S.slow)top+=`<div class="note warn">${t('slow')}</div>`;
+  if(support)top+=`<div class="note dmbar">${ic('shield-check')}<span>${esc(fill('supBar',{n:support.name}))}</span><button class="btn sm pri" data-a="supOff">${t('supOff')}</button></div>`;
   if(realSb)top+=`<div class="note dmbar">${ic('eye')}<span>${t('dmBar')}</span><button class="btn sm pri" data-a="demoOff">${t('dmOff')}</button></div>`;
   $('#main').innerHTML=top+(S.ready?V[view]():`<p class="empty">${t('loading')}</p>`);
 }
@@ -978,8 +993,8 @@ unpay:d=>{const i=S.invoices.find(x=>x.id===d.id);if(i)safe(()=>Store.put('invoi
 rmLogo:()=>saveBrand({logo_url:null}),
 rmColor:()=>saveBrand({brand_color:null}),
 backup:async()=>{await safe(async()=>{const out={app:'rawdati',version:1,exported_at:new Date().toISOString(),tables:{}};
-  for(const tb of ['nurseries','profiles','classes','educator_classes','children','child_parents','attendance','journal','program','invoices','expenses','staff','news']){let all=[],from=0;
-    for(;;){const rows=ok(await sb.from(tb).select('*').range(from,from+999));all=all.concat(rows);if(rows.length<1000)break;from+=1000}out.tables[tb]=all}
+  for(const tb of ['nurseries','profiles','classes','educator_classes','children','child_parents','attendance','journal','program','invoices','expenses','staff','news','program_weeks','authorized_persons','incidents','leaves','recurring_fees']){let all=[],from=0;
+    for(;;){let rows;try{rows=ok(await sb.from(tb).select('*').range(from,from+999))}catch(x){if(tb==='recurring_fees')rows=[];else throw x}all=all.concat(rows);if(rows.length<1000)break;from+=1000}out.tables[tb]=all}
   await saveFile('rawdati-backup-'+today()+'.json',JSON.stringify(out,null,1))},t('backupOk'))},
 ktab:d=>{kidTab=d.t;draw(true)},
 amode:()=>{authMode=authMode==='in'?'up':'in';authMsg='';draw(true)},
@@ -1282,7 +1297,7 @@ V.setup=function(){const c=S.cfg,mg=isMgr();
       ${f('c_phone',t('phone'),c.phone,'tel')}${f('c_email',t('email'),c.email,'email')}${f('c_website',t('website'),c.website)}${f('c_ice','ICE',c.ice)}${f('c_rc','RC',c.rc)}${f('c_tax','IF',c.tax)}
       ${f('c_open',t('openT'),c.open,'time')}${f('c_late',t('lateT'),c.late,'time')}${f('c_close',t('closeT'),c.close,'time')}${f('c_reg',t('regFee'),c.reg,'number')}${f('c_fee',t('feeDef'),c.fee,'number')}${f('c_due',t('dueDay'),c.due,'number')}
       <label class="w">${t('reqDocsL')}<textarea id="c_docs">${esc(c.reqDocs||'')}</textarea></label></div><div class="fb" style="margin-top:14px"><span class="sp"></span><button class="btn pri" type="submit">${ic('check')}<span>${t('saveSet')}</span></button></div></form>`;
-  if(setTab==='data')return hd+`<div class="cols">${mg?`<div class="card"><h2>${t('dmT')}</h2><p>${t(realSb?'dmActive':'dmP')}</p><div class="acts" style="margin-top:12px">${realSb?pbtn('demoOff',t('dmOff'),'log-out','pri'):pbtn('demoOn',t('dmOn'),'eye','pri')}</div></div>`:''}<div class="card"><h2>${t('backupT')}</h2><p>${t('backupP')}</p><div class="acts" style="margin-top:12px">${pbtn('backup',t('backupBtn'),'download','pri')}${mg?`<label class="btn">${ic('upload')}<span>${t('restore')}</span><input type="file" data-c="restore" accept="application/json,.json" hidden></label>`:''}</div></div><div class="card"><h2>${t('instT')}</h2><p>${t('instP')}</p></div></div>`;
+  if(setTab==='data')return hd+`<div class="cols">${mg&&!support?`<div class="card"><h2>${t('dmT')}</h2><p>${t(realSb?'dmActive':'dmP')}</p><div class="acts" style="margin-top:12px">${realSb?pbtn('demoOff',t('dmOff'),'log-out','pri'):pbtn('demoOn',t('dmOn'),'eye','pri')}</div></div>`:''}<div class="card"><h2>${t('backupT')}</h2><p>${t('backupP')}</p><div class="acts" style="margin-top:12px">${pbtn('backup',t('backupBtn'),'download','pri')}${mg?`<label class="btn">${ic('upload')}<span>${t('restore')}</span><input type="file" data-c="restore" accept="application/json,.json" hidden></label>`:''}</div></div><div class="card"><h2>${t('instT')}</h2><p>${t('instP')}</p></div></div>`;
   if(setTab==='log')return hd+logHTML();
   if(setTab==='law'){const li=k=>t(k).split('|').map(x=>`<div class="rowi"><span>${esc(x)}</span></div>`).join('');return hd+`<div class="cols"><div class="card"><h2>${t('lawIn')}</h2>${li('law1')}</div><div class="card"><h2>${t('lawOut')}</h2>${li('law2')}</div></div><p class="hint">${t('lawNote')}</p>`}
   const paid=c.paid&&c.paid>=today(),left=c.trial?Math.ceil((new Date(c.trial)-new Date())/864e5):0;
@@ -1330,7 +1345,7 @@ document.addEventListener('input',e=>{if(e.target.id==='secq'){secQ=e.target.val
 document.addEventListener('change',e=>{const el=e.target,c=el.dataset?el.dataset.c:'';
   if(c==='seck'){secKid=el.value;secQ='';draw(true)}else if(c==='msgk'){msgKid=el.value;draw(true)}else if(c==='dcat'){docCat=el.value;draw(true)}
   else if(c==='restore'){const f=el.files&&el.files[0];if(!f)return;f.text().then(tx=>{let b;try{b=JSON.parse(tx)}catch(x){b=null}if(!b||b.app!=='rawdati'||!b.tables){toast(t('e_bak'));return}
-    const order=['classes','children','staff','invoices','expenses','news','attendance','journal','program'],n=order.reduce((a,k)=>a+((b.tables[k]||[]).length),0);
+    const order=['classes','children','staff','recurring_fees','invoices','expenses','news','attendance','journal','program','program_weeks','authorized_persons','incidents','leaves'],n=order.reduce((a,k)=>a+((b.tables[k]||[]).length),0);
     openForm(t('restoreT'),[{type:'note',k:'_',label:t('restoreP').replace('{n}',n)}],{},async()=>{if(await safe(async()=>{for(const k of order){const rows=(b.tables[k]||[]).map(r=>{const x=Object.assign({},r);if('nursery_id' in x)x.nursery_id=me.nursery_id;return x});for(let i=0;i<rows.length;i+=400)ok(await T(k).upsert(rows.slice(i,i+400)))}log('restore',String(n));await loadAll();draw(true)},t('restored')))closeForm()})})}
 });
 document.addEventListener('submit',async e=>{
@@ -1424,6 +1439,98 @@ window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(stag
 /* ---------- start ---------- */
 
 
+
+/* ---------- support mode (vendor inside a customer's nursery) ---------- */
+let supTok='',support=null;
+function supClear(){try{sessionStorage.removeItem('rw_support')}catch(e){}supTok=''}
+async function supLeave(){try{await sb.rpc('vendor_leave')}catch(e){}supClear();location.replace('vendor.html')}
+A.supOff=()=>supLeave();
+{const _la2=loadAll;loadAll=async function(){if(support){let st=null;try{st=(await sb.rpc('support_state')).data}catch(e){st=support}if(!st||st.nursery_id!==support.nursery_id){supClear();location.replace('vendor.html');return}}
+  await _la2();if(support)S.team=(S.team||[]).filter(p=>p.nursery_id===me.nursery_id)};
+ const _lo2=A.logout;A.logout=async()=>{if(support){try{await sb.rpc('vendor_leave')}catch(e){}supClear();support=null}return _lo2()};}
+
+/* ---------- import children from Excel / CSV ---------- */
+let imp=null;
+const nrm=x=>String(x==null?'':x).toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^a-z0-9؀-ۿ]+/g,' ').trim();
+const IMPH={first:['الاسم الشخصي','prenom','first name','firstname'],last:['النسب','الاسم العائلي','nom de famille','last name','lastname'],
+  name:['الاسم الكامل','الاسم والنسب','اسم الطفل','الاسم','nom complet','nom et prenom','nom prenom','enfant','full name','name','nom'],
+  birth:['تاريخ الازدياد','تاريخ الميلاد','الازدياد','date de naissance','naissance','ne le','birth date','birth','date of birth'],
+  cls:['القسم','الفصل','المستوى','classe','section','niveau','class'],
+  phone:['رقم الهاتف','هاتف الولي','الهاتف','واتساب','telephone','tel','gsm','mobile','phone','whatsapp'],
+  parent:['ولي الامر','اسم الولي','الولي','اسم الاب','الاب','الام','nom du parent','parent','pere','mere','tuteur'],
+  allergy:['ملاحظه طبيه','ملاحظات طبيه','الحساسيه','حساسيه','note medicale','remarque medicale','allergies','allergie','medical'],
+  fee:['الواجب الشهري','واجب خاص','الواجب','mensualite','tarif','frais','fee'],
+  since:['تاريخ التسجيل','date d inscription','inscription','enrolled'],pickup:['الاشخاص المرخص لهم','المرخص لهم','personnes autorisees','autorises']};
+function impCols(head){const h=head.map(nrm),m={};
+  for(const k of Object.keys(IMPH)){let i=-1;for(const syn of IMPH[k]){const sn=nrm(syn);i=h.findIndex((x,j)=>x===sn&&!Object.values(m).includes(j));if(i>=0)break}
+    if(i<0)for(const syn of IMPH[k]){const sn=nrm(syn);i=h.findIndex((x,j)=>x&&(' '+x+' ').includes(' '+sn+' ')&&!Object.values(m).includes(j));if(i>=0)break}
+    if(i>=0)m[k]=i}
+  return m}
+function impDate(v){if(v==null||v==='')return'';
+  if(typeof v==='number'||/^\d{5}(\.\d+)?$/.test(String(v).trim())){const n=Number(v);if(n>10000&&n<80000){const d=new Date(Date.UTC(1899,11,30)+Math.round(n)*864e5);return d.toISOString().slice(0,10)}return null}
+  const x=String(v).trim();let m=x.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);if(m)return impYmd(+m[1],+m[2],+m[3]);
+  m=x.match(/^(\d{1,2})[-\/.\s](\d{1,2})[-\/.\s](\d{2}|\d{4})$/);if(m){let y=+m[3];if(y<100)y+=y>(new Date().getFullYear()%100)?1900:2000;return impYmd(y,+m[2],+m[1])}
+  return null}
+function impYmd(y,m,d){if(y<1990||y>2100||m<1||m>12||d<1||d>31)return null;const dt=new Date(Date.UTC(y,m-1,d));if(dt.getUTCMonth()!==m-1)return null;return y+'-'+pad(m)+'-'+pad(d)}
+function impPhone(v){let x=String(v==null?'':v).trim();if(!x)return'';if(/^\d+\.0+$/.test(x))x=x.replace(/\.0+$/,'');const d=x.replace(/[^\d+]/g,'');if(/^[5-7]\d{8}$/.test(d))return '0'+d;return d||x}
+function csvRows(text){const first=text.split(/\r?\n/)[0]||'',dl=[';','\t',','].sort((a,b)=>first.split(b).length-first.split(a).length)[0];const rows=[];let row=[],cur='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;else if(c===dl){row.push(cur);cur=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}else cur+=c}
+  if(cur!==''||row.length){row.push(cur);rows.push(row)}return rows}
+async function xlsxRows(buf){const dv=new DataView(buf),u8=new Uint8Array(buf),td=new TextDecoder();let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('zip');
+  const n=dv.getUint16(e+10,true),ents={};let p=dv.getUint32(e+16,true);
+  for(let i=0;i<n&&dv.getUint32(p,true)===0x02014b50;i++){const method=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=td.decode(u8.subarray(p+46,p+46+nl)),st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);ents[name]={method,data:u8.subarray(st,st+cs)};p+=46+nl+el+cl}
+  const read=async nm=>{const en=ents[nm];if(!en)return null;let b=en.data;if(en.method!==0){if(typeof DecompressionStream==='undefined')throw new Error('nods');b=new Uint8Array(await new Response(new Blob([en.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+    return new DOMParser().parseFromString(td.decode(b),'application/xml')};
+  const sheet=Object.keys(ents).filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort((a,b)=>parseInt(a.replace(/\D/g,''))-parseInt(b.replace(/\D/g,'')))[0];if(!sheet)throw new Error('nosheet');
+  const ssx=await read('xl/sharedStrings.xml'),ss=ssx?[...ssx.getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].filter(x=>x.parentNode.nodeName!=='rPh').map(x=>x.textContent).join('')):[];
+  const doc=await read(sheet),rows=[];
+  for(const r of doc.getElementsByTagName('row')){const row=[];for(const c of r.getElementsByTagName('c')){const ref=(c.getAttribute('r')||'').replace(/\d/g,'');let ci=0;for(const ch of ref)ci=ci*26+ch.charCodeAt(0)-64;ci=ref?ci-1:row.length;
+      const ty=c.getAttribute('t'),v=c.getElementsByTagName('v')[0],val=ty==='inlineStr'?[...c.getElementsByTagName('t')].map(x=>x.textContent).join(''):!v?'':ty==='s'?(ss[+v.textContent]||''):ty==='str'||ty==='b'||ty==='e'?v.textContent:(v.textContent===''?'':Number(v.textContent));row[ci]=val}
+    for(let i=0;i<row.length;i++)if(row[i]===undefined)row[i]='';rows.push(row)}
+  return rows}
+async function impRead(file){const nm=file.name.toLowerCase(),buf=await file.arrayBuffer();
+  if(nm.endsWith('.xls'))throw new Error('old');
+  if(nm.endsWith('.xlsx')||new DataView(buf).getUint32(0,true)===0x04034b50)return xlsxRows(buf);
+  let tx=new TextDecoder('utf-8').decode(buf);if(tx.includes('�'))try{tx=new TextDecoder(lang==='ar'?'windows-1256':'windows-1252').decode(buf)}catch(e){}
+  return csvRows(tx.replace(/^﻿/,''))}
+function impBuild(rows){rows=rows.filter(r=>r.some(c=>String(c==null?'':c).trim()!==''));if(rows.length>1001)throw new Error('max');
+  let hi=-1,m=null;for(let i=0;i<Math.min(rows.length,6);i++){const mm=impCols(rows[i]);if(mm.name!=null||mm.first!=null){hi=i;m=mm;break}}
+  if(hi<0)throw new Error('noname');
+  if(m.first!=null&&m.name!=null&&m.last==null){m.last=m.name;delete m.name}
+  const g=(r,k)=>m[k]==null?'':r[m[k]]==null?'':r[m[k]],sv=(r,k)=>String(g(r,k)).trim();
+  const have=new Set(S.children.map(c=>nrm(c.name)+'|'+(c.birth||''))),haveN=new Set(S.children.map(c=>nrm(c.name))),seen=new Set();
+  const clsBy={};S.classes.forEach(c=>clsBy[nrm(c.name)]=c.id);
+  const out=[],newC=new Map();let dup=0,noName=0,badD=0;
+  for(const r of rows.slice(hi+1)){const name=(m.name!=null?sv(r,'name'):[sv(r,'first'),sv(r,'last')].filter(Boolean).join(' ')).replace(/\s+/g,' ');if(!name){noName++;continue}
+    let birth=impDate(g(r,'birth'));if(birth===null){badD++;birth=''}
+    const key=nrm(name)+'|'+birth;if(seen.has(key)||have.has(key)||(!birth&&haveN.has(nrm(name)))){dup++;continue}seen.add(key);
+    const cn=sv(r,'cls'),ck=nrm(cn);let since=impDate(g(r,'since'));if(since===null)since='';
+    if(cn&&!clsBy[ck]&&!newC.has(ck))newC.set(ck,cn);
+    out.push({name,birth,cls:cn,ck,parent:sv(r,'parent'),phone:impPhone(g(r,'phone')),allergy:sv(r,'allergy'),pickup:sv(r,'pickup'),fee:parseFloat(String(g(r,'fee')).replace(',','.'))||'',since})}
+  return {out,dup,noName,badD,newC:[...newC.entries()],cols:Object.keys(m).map(k=>String(rows[hi][m[k]]).trim())}}
+function impStep1(msg){boxDlg(t('impT'),`<p>${esc(t('impP'))}</p>${msg?`<p class="note" role="alert" style="margin:0">${esc(msg)}</p>`:''}<div class="acts"><label class="btn pri">${ic('upload')}<span>${t('impPick')}</span><input type="file" data-c="impf" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label>${pbtn('impTpl',t('impTpl'),'download')}</div>`,btn('fclose',t('cancel')))}
+function impStep2(){const r=imp,li=(n,k,bad)=>n?`<div class="kv" style="padding:4px 0"><span>${t(k)}</span><b style="color:${bad?'var(--warn)':'var(--ink)'}">${n}</b></div>`:'';
+  boxDlg(t('impT'),`<div class="kv" style="padding:4px 0"><span>${t('impReady')}</span><b style="color:var(--ok);font-size:1.3rem">${r.out.length}</b></div>${li(r.dup,'impDup',1)}${li(r.noName,'impNoNm',1)}${li(r.badD,'impBadD',1)}
+    <p class="hint" style="margin:0">${t('impCols')}: ${esc(r.cols.join(lang==='ar'?'، ':', '))}</p>
+    ${r.newC.length?`<p style="margin:0">${t('impNewC')}: <b>${esc(r.newC.map(x=>x[1]).join(lang==='ar'?'، ':', '))}</b></p><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="impmk" checked style="width:18px;height:18px"><span>${t('impMkC')}</span></label>`:''}
+    ${r.out.length?`<div class="tw"><table><tbody>${r.out.slice(0,5).map(o=>`<tr><td><b>${esc(o.name)}</b><small>${esc([o.birth?dmy(o.birth):'',o.cls].filter(Boolean).join(' · '))}</small></td><td>${esc(o.parent)}<small dir="ltr">${esc(o.phone)}</small></td></tr>`).join('')}${r.out.length>5?`<tr><td colspan="2" class="empty">+ ${r.out.length-5}</td></tr>`:''}</tbody></table></div>`:`<p class="note" style="margin:0">${t('impNone')}</p>`}`,
+    btn('fclose',t('cancel'))+(r.out.length?pbtn('impGo',t('impGo')+' ('+r.out.length+')','check','pri'):''))}
+Object.assign(A,{
+impKids:()=>{imp=null;impStep1('')},
+impTpl:()=>saveFile(lang==='ar'?'نموذج-الأطفال.csv':'modele-enfants.csv',csv(lang==='ar'?[['الاسم الكامل','تاريخ الازدياد','القسم','ولي الأمر','الهاتف','ملاحظة طبية','الواجب','تاريخ التسجيل'],['مثال: آدم العلوي','15/03/2022','القسم الصغير','محمد العلوي','0600000000','','','']]:[['Nom complet','Date de naissance','Classe','Parent','Téléphone','Note médicale','Mensualité','Date d\'inscription'],['Exemple : Adam Alaoui','15/03/2022','Petite section','Mohamed Alaoui','0600000000','','','']])),
+impGo:async()=>{const r=imp;if(!r||!r.out.length)return;const mk=$('#impmk'),make=!!(mk&&mk.checked);const b=$('[data-a="impGo"]');if(b)b.disabled=true;
+  const okAll=await safe(async()=>{const clsBy={};S.classes.forEach(c=>clsBy[nrm(c.name)]=c.id);
+    if(make&&r.newC.length){const cr=r.newC.map(x=>({id:uid(),nursery_id:me.nursery_id,name:x[1],capacity:20,fee:Number(S.cfg.fee)||0}));ok(await sb.from('classes').insert(cr));cr.forEach(c=>clsBy[nrm(c.name)]=c.id)}
+    const rows=r.out.map(o=>Object.assign(MAP.children.from({name:o.name,birth:o.birth,classId:clsBy[o.ck]||'',parent:o.parent,phone:o.phone,allergy:o.allergy,pickup:o.pickup,docsOk:false,fee:o.fee,active:true,docs:''}),{id:uid(),nursery_id:me.nursery_id},o.since?{enrolled_on:o.since}:{}));
+    for(let i=0;i<rows.length;i+=200)ok(await sb.from('children').insert(rows.slice(i,i+200)));
+    await Promise.all([load('classes'),load('children')])});
+  if(okAll){const n=r.out.length;imp=null;closeForm();log(t('impB'),n);draw(true);toast(t('impDone')+' '+n)}else if(b)b.disabled=false}
+});
+document.addEventListener('change',async e=>{const el=e.target;if(!el.dataset||el.dataset.c!=='impf')return;const f=el.files&&el.files[0];if(!f)return;
+  try{imp=impBuild(await impRead(f));impStep2()}catch(x){const k=String(x&&x.message);impStep1(t(k==='old'?'impOld':k==='noname'?'impNoName':k==='max'?'impMax':'impBadFile'))}});
+
 /* ---------- finance v3 ---------- */
 let invQ='',invF='all',cfCb=null;
 const waLink=(phone,text)=>{const n=waNum(phone);return n?'https://wa.me/'+n+'?text='+encodeURIComponent(text):''};
@@ -1462,7 +1569,7 @@ V.finance=function(){
   if(finTab==='inv')return hd+(inv.length?`<div class="card sumline"><div><small>${t('billed')}</small><b>${esc(money(billed))}</b></div><div><small>${t('collected')}</small><b style="color:var(--ok)">${esc(money(coll))}</b></div><div><small>${t('remaining')}</small><b style="color:${billed-coll>0?'var(--bad)':'inherit'}">${esc(money(billed-coll))}</b></div><div><small>${t('collRate')}</small><b>${billed?Math.round(coll/billed*100):0} %</b></div></div>
     <div class="fb" style="margin-bottom:12px"><input type="search" id="iq" value="${esc(invQ)}" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}" style="flex:1;min-width:160px;max-width:320px"><select data-c="ifil" aria-label="${esc(t('status'))}"><option value="all"${invF==='all'?' selected':''}>${t('fAll')}</option><option value="due"${invF==='due'?' selected':''}>${t('due')}</option><option value="paid"${invF==='paid'?' selected':''}>${t('paid')}</option></select></div>
     <div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('parent')}</th><th>${t('amount')}</th><th>${t('status')}</th><th></th></tr></thead><tbody id="irows">${invRows()}</tbody></table></div>`:`<div class="card empty">${t('noInv')}</div>`);
-  if(finTab==='due')return hd+(dues.length?`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('parent')}</th><th>${t('months')}</th><th>${t('amount')}</th><th></th></tr></thead><tbody>${dues.map(x=>{const k=kid(x.id)||{},ms=x.ms.sort().map(mLabel).join('، ');
+  if(finTab==='due')return hd+(dues.length?`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('parent')}</th><th>${t('months')}</th><th>${t('amount')}</th><th></th></tr></thead><tbody>${dues.map(x=>{const k=kid(x.id)||{},ms=x.ms.sort().map(mLabel).join(lang==='ar'?'، ':', ');
       return `<tr><td>${who(k.name,esc(clsName(k.classId)))}</td><td>${esc(k.parent||'')}<small>${esc(k.phone||'')}</small></td><td>${esc(ms)}<small>${x.n} ${t('invCount')}</small></td><td class="n"><b style="color:var(--bad)">${esc(money(x.a))}</b></td>
       <td><div class="acts">${waA(k.phone,fill('waDue',{n:k.name,a:money(x.a),m:ms,c:S.cfg.name}),t('waRemB'))}${pbtn('dueGo',t('invoices'),'file-text','sm','data-m="'+esc(x.ms[0])+'" data-n="'+esc(k.name||'')+'"')}</div></td></tr>`}).join('')}</tbody>
       <tfoot><tr><td colspan="3">${t('totalL')}</td><td class="n">${esc(money(sum(un,i=>i.amount)))}</td><td></td></tr></tfoot></table></div>`:`<div class="card empty">${t('noDue')}</div>`);
@@ -1500,6 +1607,51 @@ editInv:d=>{const i=S.invoices.find(x=>x.id===d.id);if(!i)return;const k=kid(i.c
 });
 document.addEventListener('input',e=>{if(e.target.id==='iq'){invQ=e.target.value;const r=$('#irows');if(r)r.innerHTML=invRows()}});
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.c==='ifil'){invF=e.target.value;const r=$('#irows');if(r)r.innerHTML=invRows()}});
+
+
+/* ---------- automatic invoicing + fixed recurring fees ---------- */
+S.rec=[];
+ext('invoices',r=>({recId:r.recurring_id||''}),o=>o.recId?{recurring_id:o.recId}:{});
+{const _la3=loadAll;loadAll=async function(){await _la3();S.rec=[];if(!me)return;
+  if(seesMoney()){try{S.rec=ok(await T('recurring_fees').select('*'))||[]}catch(e){S.rec=[]}}
+  try{const n=ok(await T('nurseries').select('*').maybeSingle());if(n)Object.assign(S.cfg,{autoInv:!!n.auto_invoice,autoDay:n.auto_invoice_day||1,autoLast:n.auto_invoice_last||''})}catch(e){}}}
+async function genFor(m){const rows=[],kids=act().filter(c=>!(c.since&&String(c.since).slice(0,7)>m));let hasRec=false;
+  for(const c of kids){if(S.invoices.some(i=>i.childId===c.id&&i.month===m&&i.kind!=='other'))continue;const a=feeOf(c);if(!a)continue;rows.push({id:uid(),nursery_id:me.nursery_id,child_id:c.id,month:m+'-01',amount:a,paid:false,kind:'monthly',label:null})}
+  for(const f of S.rec){if(!f.active)continue;for(const c of kids){if(f.scope==='class'&&c.classId!==f.class_id)continue;if(f.scope==='child'&&c.id!==f.child_id)continue;if(S.invoices.some(i=>i.childId===c.id&&i.month===m&&i.recId===f.id))continue;
+    hasRec=true;rows.push({id:uid(),nursery_id:me.nursery_id,child_id:c.id,month:m+'-01',amount:Number(f.amount),paid:false,kind:'other',label:f.label,recurring_id:f.id})}}
+  if(!rows.length)return 0;if(hasRec)rows.forEach(r=>{if(!('recurring_id' in r))r.recurring_id=null});
+  for(let i=0;i<rows.length;i+=300)ok(await sb.from('invoices').insert(rows.slice(i,i+300)));await load('invoices');return rows.length}
+async function autoInvoices(){if(!me||!seesMoney()||realSb||support||!S.cfg.autoInv)return;const td=today(),m=td.slice(0,7);
+  if(Number(td.slice(8,10))<Number(S.cfg.autoDay||1))return;if(S.cfg.autoLast&&String(S.cfg.autoLast).slice(0,7)>=m)return;
+  const r=await sb.rpc('claim_auto_invoice',{m:m+'-01'});if(r.error||!r.data)return;S.cfg.autoLast=m+'-01';
+  const n=await genFor(m);if(n){log(t('autoT'),mLabel(m)+' · '+n);setTimeout(()=>toast(t('autoDone')+' '+n),600)}}
+const recKids=f=>act().filter(c=>f.scope==='all'||(f.scope==='class'&&c.classId===f.class_id)||(f.scope==='child'&&c.id===f.child_id));
+const recWho=f=>f.scope==='class'?clsName(f.class_id):f.scope==='child'?((kid(f.child_id)||{}).name||'—'):t('scAll');
+{const _vf=V.finance;V.finance=function(){
+  if(finTab!=='auto')return _vf().replace(/(<button role="tab"[^>]*data-t="exp"[^>]*>[^<]*<\/button>)/,'$1'+`<button role="tab" aria-selected="false" data-a="ftab" data-t="auto">${esc(t('autoTab'))}</button>`);
+  const c=S.cfg,mg=isMgr(),inv=S.invoices.filter(i=>i.month===finM).length,un=new Set(unpaidInv().map(i=>i.childId)).size;
+  const pays=S.invoices.filter(i=>i.paid&&String(i.paidOn||'').startsWith(finM)).length,exps=S.expenses.filter(e=>String(e.date||'').startsWith(finM)).length;
+  const hd=head(t('finance'),'',pbtn('addRec',t('addRec'),'plus','pri'))+tabs('ftab','auto',[['ov',t('overview')],['inv',t('invoices')+' ('+inv+')'],['due',t('dues')+' ('+un+')'],['pay',t('payments')+' ('+pays+')'],['exp',t('expenses')+' ('+exps+')'],['auto',t('autoTab')]]);
+  const days=Array.from({length:28},(_,i)=>`<option value="${i+1}"${Number(c.autoDay||1)===i+1?' selected':''}>${i+1}</option>`).join('');
+  return hd+`<div class="cols"><form class="card" id="autof"><h2>${t('autoT')}</h2><p>${t('autoP')}</p>
+      <div class="fg" style="margin-top:12px"><label class="ck w"><input type="checkbox" id="au_on" ${c.autoInv?'checked':''} ${mg?'':'disabled'}> ${t('autoOn')}</label>
+      <label>${t('autoDay')}<select id="au_day" ${mg?'':'disabled'}>${days}</select></label></div>
+      <p class="hint">${t('autoLast')}: ${c.autoLast?esc(mLabel(String(c.autoLast).slice(0,7))):t('autoNever')}</p>
+      ${mg?`<div class="fb" style="margin-top:12px"><span class="sp"></span><button class="btn pri" type="submit">${ic('check')}<span>${t('save')}</span></button></div>`:`<p class="hint">${t('autoMgr')}</p>`}</form>
+    <div class="card"><h2>${t('recT')}</h2><p>${t('recP')}</p>${S.rec.length?`<div class="tw" style="margin-top:12px"><table style="min-width:0"><thead><tr><th>${t('label')}</th><th>${t('recScope')}</th><th>${t('amount')}</th></tr></thead><tbody>${S.rec.slice().sort((a,b)=>String(a.label).localeCompare(String(b.label),lang)).map(f=>`<tr data-a="editRec" data-id="${esc(f.id)}" tabindex="0"><td><b>${esc(f.label)}</b><small><span class="pill ${f.active?'ok':'bad'}">${t(f.active?'recActive':'recOff')}</span></small></td><td>${esc(recWho(f))}<small>${recKids(f).length} ${t('kidsN')}</small></td><td class="n">${esc(money(f.amount))}</td></tr>`).join('')}</tbody></table></div>`:`<p class="empty">${t('noRec')}</p>`}</div></div>`}}
+function recForm(f){const id=f?f.id:uid();
+  openForm(t(f?'editRec':'addRec'),[{k:'label',label:t('label'),req:1,wide:1},{k:'amount',label:t('amount'),type:'number',req:1},{k:'scope',label:t('recScope'),type:'select',opts:[['all',t('scAll')],['class',t('scCls')],['child',t('scKid')]]},
+    {k:'class_id',label:t('cls'),type:'select',opts:[['','—']].concat(S.classes.map(c=>[c.id,c.name]))},{k:'child_id',label:t('child'),type:'select',opts:kidOpts()},{k:'active',label:t('recActive'),type:'check'}],f||{scope:'all',active:true},
+   async v=>{if(!(Number(v.amount)>0)){toast(t('payBad'));return}if((v.scope==='class'&&!v.class_id)||(v.scope==='child'&&!v.child_id)){toast(t('recNeed'));return}
+     const row={id,nursery_id:me.nursery_id,label:v.label,amount:Number(v.amount),scope:v.scope,class_id:v.scope==='class'?v.class_id:null,child_id:v.scope==='child'?v.child_id:null,active:!!v.active};
+     if(await safe(async()=>{ok(await T('recurring_fees').upsert(row));S.rec=ok(await T('recurring_fees').select('*'))||[];draw(true)},t('saved')))closeForm()},
+   f?async()=>{if(await safe(async()=>{ok(await T('recurring_fees').delete().eq('id',id));S.rec=S.rec.filter(x=>x.id!==id);draw(true)}))closeForm()}:null)}
+Object.assign(A,{
+addRec:()=>recForm(null),editRec:d=>{const f=S.rec.find(x=>x.id===d.id);if(f)recForm(f)},
+gen:async()=>{let n=0;if(await safe(async()=>{n=await genFor(finM)})){if(n){draw(true);toast(t('genDone')+' '+n)}else toast(t('genNone'))}}
+});
+document.addEventListener('submit',async e=>{if(e.target.id!=='autof')return;e.preventDefault();if(!isMgr())return;const on=$('#au_on').checked,dy=Math.min(28,Math.max(1,parseInt($('#au_day').value)||1));
+  if(await safe(async()=>{ok(await T('nurseries').update({auto_invoice:on,auto_invoice_day:dy}).eq('id',S.cfg.id));S.cfg.autoInv=on;S.cfg.autoDay=dy},t('saved'))){try{await autoInvoices()}catch(x){}draw(true)}});
 
 /* ---------- demo mode ---------- */
 let realSb=null;
@@ -1554,6 +1706,7 @@ function demoDB(){
   db.program_weeks=[{nursery_id:nid,week_start:week,published:true}];
   db.invoices=[];[-2,-1,0].forEach(mo=>{const d=new Date(now.getFullYear(),now.getMonth()+mo,1),m=iso(d);kids.forEach(k=>{const paid=mo===-2||rnd()<(mo===-1?.9:.55),fee=db.classes.find(x=>x.id===k.class_id).fee;
     db.invoices.push({id:uid(),nursery_id:nid,child_id:k.id,month:m,amount:fee,paid,paid_on:paid?iso(new Date(d.getFullYear(),d.getMonth(),mo===0?Math.min(2+Math.floor(rnd()*8),now.getDate()):2+Math.floor(rnd()*8))):null,method:paid?pick(['cash','cash','transfer','cheque']):null,kind:'monthly',label:null})})});
+  db.recurring_fees=[{id:uid(),nursery_id:nid,label:L('النقل المدرسي','Transport scolaire'),amount:150,scope:'class',class_id:db.classes[3].id,child_id:null,active:true},{id:uid(),nursery_id:nid,label:L('المطعم','Cantine'),amount:200,scope:'all',class_id:null,child_id:null,active:false}];
   db.expenses=[];[-2,-1,0].forEach(mo=>{const at=n=>iso(new Date(now.getFullYear(),now.getMonth()+mo,n));[[L('كراء المحل','Loyer du local'),'rent',4500,1],[L('أجور الطاقم','Salaires du personnel'),'sal',14500,28],[L('مشتريات المطبخ','Courses cuisine'),'food',2100+Math.round(rnd()*600),8],[L('أدوات مدرسية','Fournitures'),'sup',350+Math.round(rnd()*400),12],[L('ماء وكهرباء','Eau et électricité'),'util',620+Math.round(rnd()*200),15]]
     .forEach(e=>{db.expenses.push({id:uid(),nursery_id:nid,label:e[0],category:e[1],amount:mo===0&&e[1]==='sal'?0:e[2],spent_on:at(mo===0?Math.min(e[3],now.getDate()):e[3])})})});db.expenses=db.expenses.filter(e=>e.amount>0);
   const jobs=[[L('مديرة','Directrice'),5500],[L('مربية','Éducatrice'),3200],[L('مربية','Éducatrice'),3200],[L('مربية مساعدة','Aide éducatrice'),2800],[L('طباخة','Cuisinière'),2900],[L('عاملة نظافة','Agent d\'entretien'),2600]];
@@ -1590,15 +1743,21 @@ async function enter(session){
   user=session.user;stage='load';draw(true);
   const r=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
   if(r.error){authMsg=trErr(r.error.message);stage='auth';draw(true);return}
-  if(!r.data){stage='onboard';draw(true);return}
-  me=r.data;await loadAll();S.ready=true;stage='app';
+  support=null;
+  if(supTok){let st=null;try{st=(await sb.rpc('support_state')).data}catch(e){}
+    if(st&&st.nursery_id){support=st;me=Object.assign({id:user.id,full_name:''},r.data||{},{nursery_id:st.nursery_id,role:'admin'});me.full_name=(me.full_name?me.full_name+' · ':'')+'Support';
+      const ms=new Date(st.expires_at)-new Date()-20000;if(ms>0)setTimeout(()=>supLeave(),Math.min(ms,2147483000))}
+    else{supClear();location.replace('vendor.html');return}}
+  if(!support){if(!r.data){stage='onboard';draw(true);return}me=r.data}
+  await loadAll();try{await autoInvoices()}catch(e){}S.ready=true;stage='app';
   const h=location.hash.slice(1);view=allowed().includes(h)?h:allowed()[0];draw(true);
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async function start(){
   const C=window.RAWDATI_CONFIG;
   if(!window.supabase||!C){stage='auth';authMsg=t('e_lib');draw(true);return}
-  sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
+  try{const m=location.hash.match(/support=([0-9a-f-]{36})/i);if(m){sessionStorage.setItem('rw_support',m[1]);history.replaceState(null,'',location.pathname+location.search)}supTok=sessionStorage.getItem('rw_support')||''}catch(e){}
+  sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey,supTok?{global:{headers:{'x-support':supTok}}}:undefined);
   draw(true);
   let s=null;try{s=(await sb.auth.getSession()).data.session}catch(e){}
   await enter(s);

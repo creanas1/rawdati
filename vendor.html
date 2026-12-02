@@ -200,12 +200,13 @@ const I={
   clock:sv('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
   stop:sv('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>'),
   undo:sv('<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>'),
+  door:sv('<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/>'),
   cal:sv('<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>')
 };
 const ST={paid:'مشترك',trial:'تجربة',expired:'منتهٍ'};
 const MONTHS=[[1,'شهر واحد'],[3,'3 أشهر'],[6,'6 أشهر'],[12,'سنة (12 شهرًا)'],[24,'سنتان (24 شهرًا)']];
 const PAY={cash:'نقدًا',transfer:'تحويل بنكي',other:'طريقة أخرى',gift:'مجاني (هدية)'};
-const ACT={generate:'توليد كود',activate:'تفعيل مباشر',dates:'تعديل التواريخ',delete_code:'حذف كود',revoke:'إلغاء تفعيل',team_add:'إضافة بائع',team_remove:'حذف بائع'};
+const ACT={generate:'توليد كود',activate:'تفعيل مباشر',dates:'تعديل التواريخ',delete_code:'حذف كود',enter:'دخول دعم',revoke:'إلغاء تفعيل',team_add:'إضافة بائع',team_remove:'حذف بائع'};
 const DEF={currency:'درهم',prices:{1:'',3:'',6:'',12:'',24:''},tpl:{
   code:'السلام عليكم،\nهذا كود تفعيل اشتراك {name} ({months}):\n{code}\n\nطريقة التفعيل: الإعدادات ← الترخيص ← أدخل الكود.\n{url}',
   activated:'السلام عليكم،\nتم تفعيل اشتراك {name} ({months}). الاشتراك صالح حتى {date}.\nشكرًا لثقتكم.\n{url}',
@@ -424,6 +425,7 @@ function nurseryDialog(id){
     </div>
     <div class="row">
       <button class="btn pri" data-a="gen" data-id="${esc(id)}">${I.key}كود / تفعيل</button>
+      <button class="btn" data-a="enter" data-id="${esc(id)}">${I.door}الدخول إلى الروض</button>
       <button class="btn" data-a="trial" data-id="${esc(id)}">${I.clock}تمديد التجربة</button>
       <button class="btn" data-a="dates" data-id="${esc(id)}">${I.cal}تعديل التواريخ</button>
       ${waNum(n.phone)?`<a class="btn wa" target="_blank" rel="noopener" href="${esc(wa(n.phone,nurMsg(followKind(n),n)))}">${I.send}رسالة متابعة</a>`:''}
@@ -538,6 +540,13 @@ document.addEventListener('click',async e=>{
     confirmDialog('إلغاء تفعيل الكود؟',`ستُسحب ${esc(mLabel(cm(c)))} من ${c.days?'تجربة':'اشتراك'} <b>${esc(c.used_name||'الروض')}</b>${n&&n.paid_until?` (ينتهي حاليًا ${fmt(n.paid_until)})`:''}. إن لم يبقَ له اشتراك ولا تجربة يصير تطبيقه للقراءة فقط. الكود يبقى في السجل كملغى، ولا يُحسب مبلغه في المداخيل.`,'إلغاء التفعيل','revok',v)}
   else if(a==='revok'){b.disabled=true;const r=await sb.rpc('vendor_revoke_code',{target_code:v});$('#dlg').close();
     if(r.error||!r.data||!r.data.ok)toast('لم يُلغَ التفعيل. حاول من جديد.');else toast(r.data.trial?'أُلغي كود التجربة وسُحبت أيامه':r.data.paid_until?'أُلغي التفعيل. الاشتراك الآن حتى '+fmt(r.data.paid_until):'أُلغي التفعيل. لم يبقَ للروض اشتراك');refresh()}
+  else if(a==='enter'){const n=S.nurseries.find(x=>x.id===id);
+    show(`<div class="body"><h2>الدخول إلى ${esc(n.name)}؟</h2><p>ستفتح تطبيق هذا الروض بصلاحيات المدير لمدة ساعتين: ترى بياناته، تعدّلها وتضبط إعداداته. كل ما تغيّره يُحفظ عند الزبون.</p><p class="hint">الدخول يُسجَّل في سجل نشاط الروض، فيراه مديره، وفي سجل عملياتك.</p>
+      <div class="row end"><button class="btn" data-a="close">تراجع</button><button class="btn pri" data-a="enterok" data-v="${esc(id)}">${I.door}فتح جلسة دعم</button></div></div>`)}
+  else if(a==='enterok'){b.disabled=true;const r=await sb.rpc('vendor_enter',{target:v});
+    if(r.error||!r.data||!r.data.token){toast('تعذّر فتح الجلسة. حاول من جديد.');b.disabled=false;return}
+    show(`<div class="body"><h2>الجلسة جاهزة</h2><div class="msg ok">جلسة دعم داخل ${esc(r.data.name)} مفتوحة لمدة ساعتين، في النافذة التي ستفتحها فقط.</div><p class="hint">للخروج اضغط «الخروج من الروض» في الشريط العلوي للتطبيق. حسابك وروضك في بقية الأجهزة لا يتأثران.</p>
+      <div class="row end"><button class="btn" data-a="close">إغلاق</button><a class="btn pri" target="_blank" rel="noopener" data-a="close" href="${esc(appUrl()+'#support='+r.data.token)}">${I.door}فتح الروض</a></div></div>`);load()}
   else if(a==='stop'){const n=S.nurseries.find(x=>x.id===id);confirmDialog('إيقاف حساب '+n.name+'؟','يصير التطبيق عنده للقراءة فقط فورًا: لا إضافة ولا تعديل. بياناته تبقى محفوظة، ويمكنك إعادة تفعيله في أي وقت.','إيقاف الحساب','stopok',id)}
   else if(a==='stopok'){b.disabled=true;await rpc('vendor_set_dates',{target:v,new_trial_end:iso(addDays(new Date(),-1)),new_paid_until:null,clear_paid:true},'أُوقف الحساب');await refresh();nurseryDialog(v)}
   else if(a==='vrm')confirmDialog('حذف البائع؟',`لن يستطيع <span class="ltr">${esc(b.dataset.e)}</span> دخول لوحة البائع بعد الآن.`,'حذف البائع','vrmok',v);
