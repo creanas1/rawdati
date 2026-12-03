@@ -400,6 +400,16 @@ dialog .box{padding:20px;display:flex;flex-direction:column;gap:14px}dialog .box
 .dmbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dmbar span{flex:1;min-width:200px}.dmbar svg{flex:none}
 .mark svg.lg{width:100%;height:100%;display:block}
 .mark{background:#5B3A9E;box-shadow:none}
+
+nav button{transition:transform .15s ease,background .15s ease}
+nav button:hover{transform:translateX(4px)}
+nav button .ic{transition:transform .18s ease}
+nav button:hover .ic{transform:scale(1.18)}
+.kpi.qa{transition:transform .15s ease,box-shadow .15s ease}
+.kpi.qa:hover{transform:translateY(-2px)}
+tr.dsep td{background:var(--surf2,rgba(91,58,158,.07));font-weight:700;font-size:12px;color:var(--muted,#777);padding:6px 10px}
+.tdcard{border-inline-start:3px solid var(--accent,#5B3A9E)}
+@media (prefers-reduced-motion:reduce){nav button,nav button .ic,.kpi.qa{transition:none}nav button:hover,nav button:hover .ic,.kpi.qa:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -485,6 +495,14 @@ autoDone:["وُلّدت فواتير الشهر تلقائيًا:","Factures du 
 recT:["رسوم شهرية ثابتة","Frais mensuels fixes"],recP:["رسوم تُضاف كل شهر فوق الواجب الشهري، مثل النقل أو المطعم. تُفوتر مع فواتير الشهر، تلقائيًا أو بزر «توليد فواتير الشهر».","Frais ajoutés chaque mois en plus de la mensualité (transport, cantine…). Ils sont facturés avec les factures du mois, automatiquement ou via « Générer les factures »."],
 addRec:["رسم ثابت جديد","Nouveau frais fixe"],editRec:["تعديل الرسم الثابت","Modifier le frais fixe"],recScope:["يُطبَّق على","S\'applique à"],scAll:["كل الأطفال","Tous les enfants"],scCls:["قسم معيّن","Une classe"],scKid:["طفل معيّن","Un enfant"],
 recActive:["مفعّل","Actif"],recOff:["متوقف","Suspendu"],noRec:["لا توجد رسوم ثابتة بعد.","Aucun frais fixe pour le moment."],recNeed:["اختر القسم أو الطفل المعني.","Choisissez la classe ou l\'enfant concerné."],kidsN:["أطفال","enfants"],
+kidHub:["ملف الطفل","Fiche enfant"],khAtt:["الحضور هذا الشهر","Présence ce mois"],khInv:["الفواتير","Factures"],khAttList:["آخر الأيام","Derniers jours"],khPickup:["المخوّلون بالاستلام","Personnes autorisées"],khMedical:["ملاحظة طبية","Note médicale"],khDocs:["الوثائق","Documents"],khEditFile:["تعديل المعلومات","Modifier la fiche"],khNewInv:["فاتورة جديدة","Nouvelle facture"],khNone:["—","—"],khParent:["ولي الأمر","Parent / Tuteur"],
+todayT:["اليوم","Aujourd'hui"],tdMark:["تسجيل الحضور","Pointer les présences"],tdToMark:["لم يُسجَّل بعد","à pointer"],tdDone:["تم تسجيل الحضور","Présences faites"],tdJournal:["دفتر اليوم","Journal du jour"],tdJr:["للنشر","à publier"],tdAddKid:["تسجيل طفل","Inscrire"],tdPay:["أداءات اليوم","Paiements du jour"],
+dgToday:["اليوم","Aujourd'hui"],dgYest:["البارحة","Hier"],
+salTab:["الأجور","Salaires"],payStaffT:["أداء الأجر","Payer le salaire"],paidStaff:["مؤدى","Payé"],payNow:["مؤدى","Payer"],notPaid:["غير مؤدى","Non payé"],undoPay:["إلغاء الأداء","Annuler le paiement"],payMethodL:["طريقة الأداء","Mode de paiement"],rib:["الحساب البنكي / RIB","Compte bancaire / RIB"],staffNote:["ملاحظة","Remarque"],salTotal:["مجموع الأجور","Total des salaires"],salPaid:["المؤدى هذا الشهر","Payé ce mois"],
+bcast:["رسالة جماعية","Message groupé"],bcastT:["رسالة إلى كل الأولياء","Message à tous les parents"],bcastP:["اكتب رسالة واحدة وأرسلها عبر واتساب إلى مجموعة الأولياء، أو لكل ولي على حدة.","Rédigez un message et envoyez-le via WhatsApp au groupe des parents, ou à chacun individuellement."],bcastShare:["مشاركة عبر واتساب","Partager via WhatsApp"],bcastCopy:["نسخ النص","Copier le texte"],bcastIndiv:["إرسال فردي","Envoi individuel"],bcastCount:["ولي أمر برقم هاتف","parents avec téléphone"],copied:["تم النسخ","Copié"],bcastEmpty:["اكتب نص الرسالة أولًا.","Écrivez d'abord le message."],
+docRegForm:["استمارة التسجيل","Fiche d'inscription"],docRegFormS:["نموذج فارغ للطباعة","Formulaire vierge à imprimer"],docRules:["النظام الداخلي","Règlement intérieur"],docRulesS:["قالب جاهز للطباعة","Modèle prêt à imprimer"],
+regPaidNow:["أُدي واجب التسجيل الآن","Frais d'inscription payés maintenant"],regInvLabel:["واجب التسجيل","Frais d'inscription"],
+guideT:["خطوات البدء","Pour commencer"],guideP:["أكمل هذه الخطوات لتجهيز روضك.","Complétez ces étapes pour configurer votre crèche."],guideHide:["إخفاء","Masquer"],gSet:["أكمل معلومات الروض","Compléter les infos"],gCls:["أضف الأقسام","Ajouter les classes"],gKids:["سجّل الأطفال","Inscrire les enfants"],gAtt:["سجّل حضور اليوم","Pointer les présences"],
 saveSet:["حفظ الإعدادات","Enregistrer"],demoT:["البيانات التجريبية","Données de démonstration"],
 demoP:["التطبيق يحتوي الآن على بيانات وهمية للتجربة. احذفها قبل إدخال بيانات الروض الحقيقية.","L'application contient des données fictives. Supprimez-les avant de saisir vos données réelles."],
 wipe:["حذف البيانات التجريبية","Supprimer les données de démonstration"],wipe2:["اضغط مرة أخرى للتأكيد","Cliquez encore pour confirmer"],wiped:["حُذفت البيانات التجريبية.","Données de démonstration supprimées."],
@@ -814,7 +832,7 @@ function kidRows(){
 
 /* ---------- v3: icons, avatars, tabs, richer views ---------- */
 const ICONS={"layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "baby": "<path d=\"M9 12h.01\" /> <path d=\"M15 12h.01\" /> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" />", "smile": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" />", "calendar-check": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"m9 16 2 2 4-4\" />", "book-open": "<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />", "school": "<path d=\"M14 22v-4a2 2 0 1 0-4 0v4\" /> <path d=\"m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10\" /> <path d=\"M18 5v17\" /> <path d=\"m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6\" /> <path d=\"M6 5v17\" /> <circle cx=\"12\" cy=\"9\" r=\"2\" />", "utensils": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" /> <path d=\"M7 2v20\" /> <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\" /> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "sliders-horizontal": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" /> <line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" /> <line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" /> <line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" /> <line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" /> <line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" /> <line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" /> <line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" /> <line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" />", "user-check": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <polyline points=\"16 11 18 13 22 9\" />", "user-x": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"17\" x2=\"22\" y1=\"8\" y2=\"13\" /> <line x1=\"22\" x2=\"17\" y1=\"8\" y2=\"13\" />", "activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />", "trending-up": "<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /> <polyline points=\"16 7 22 7 22 13\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"7 10 12 15 17 10\" /> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />", "log-out": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /> <polyline points=\"16 17 21 12 16 7\" /> <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"M12 8v4\" /> <path d=\"M12 16h.01\" />", "file-warning": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />", "receipt": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /> <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" /> <path d=\"M12 17.5v-11\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "calendar": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" />", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"17 8 12 3 7 8\" /> <line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\" />", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />", "file-text": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "bell": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" /> <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />", "message-circle": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" />", "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "trash-2": "<path d=\"M3 6h18\" /> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "eye-off": "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" />", "key": "<path d=\"m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4\" /> <path d=\"m21 2-9.6 9.6\" /> <circle cx=\"7.5\" cy=\"15.5\" r=\"5.5\" />"};
-const NAVI={home:'layout-dashboard',family:'baby',children:'smile',attendance:'calendar-check',journal:'book-open',classes:'school',program:'utensils',finance:'wallet',staff:'briefcase',news:'megaphone',team:'users',setup:'sliders-horizontal'};
+const NAVI={home:'layout-dashboard',family:'baby',children:'smile',attendance:'calendar-check',journal:'book-open',classes:'school',program:'utensils',finance:'wallet',staff:'briefcase',news:'megaphone',team:'users',setup:'sliders-horizontal',security:'shield-check',docs:'file-text',notif:'bell'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
 const TONES=['#B5846B','#7C9A86','#8E7FB8','#C29B4B','#6F93A8','#B07A93'];
 const av=n=>{const s=String(n||'?').trim()||'?',p=s.split(/\s+/),a=Array.from(p[0])[0]||'?',b=p[1]?Array.from(p[1])[0]:'';let h=0;for(const ch of s)h=(h*31+ch.codePointAt(0))>>>0;return `<span class="av" style="background:${TONES[h%6]}" aria-hidden="true">${esc((a+(b?'‌'+b:'')).toUpperCase())}</span>`};
@@ -922,7 +940,7 @@ function draw(force){
   const un=unpaidInv().length;
   const al=allowed(),nb=v=>al.includes(v)?`<button data-a="go" data-v="${v}" ${v===view?'aria-current="page"':''}>${ic(NAVI[v])}<span>${t(v)}</span>${v==='finance'&&un?`<span class="bdg">${un}</span>`:''}</button>`:'';
   const grp=(k,vs)=>{const h=vs.map(nb).join('');return h?`<h4>${t(k)}</h4>`+h:''};
-  $('#nav').innerHTML=nb('home')+nb('family')+grp('g_day',['children','attendance','journal','classes','program','security'])+grp('g_mng',['finance','staff','docs','news'])+grp('g_sys',['notif','team','setup']);
+  $('#nav').innerHTML=nb('home')+nb('family')+grp('g_day',['attendance','children','journal','program','news'])+grp('g_mng',['finance','staff','classes','docs','security'])+grp('g_sys',['notif','team','setup']);
   $('#me').innerHTML=`<b>${esc(me.full_name)}</b><span>${t('r_'+me.role)}</span>`+`<div class="acts">`+pbtn('logout',t('logout'),'log-out','sm')+`<button class="btn sm" data-a="chpw" aria-label="${t('chPw')}" title="${t('chPw')}">${ic('key')}</button></div>`;
   $('#qa').hidden=!al.includes('attendance');$('#gbox').hidden=!al.includes('children');if(!$('#gbox svg'))$('#gbox').insertAdjacentHTML('afterbegin',ic('search'));
   const g=$('#gq');g.placeholder=t('gsearch');g.setAttribute('aria-label',t('gsearch'));if(document.activeElement!==g)g.value=q;
@@ -1752,6 +1770,139 @@ async function enter(session){
   await loadAll();try{await autoInvoices()}catch(e){}S.ready=true;stage='app';
   const h=location.hash.slice(1);view=allowed().includes(h)?h:allowed()[0];draw(true);
 }
+
+/* ---------- patch14: hub, today, salaries, separators, broadcast, docs, guide ---------- */
+ext('staff',r=>({payMethod:r.pay_method||'',rib:r.rib||'',note:r.note||''}),o=>({pay_method:o.payMethod||null,rib:o.rib||null,note:o.note||null}));
+ext('expenses',r=>({staffId:r.staff_id||'',payMonth:r.pay_month||''}),o=>({staff_id:o.staffId||null,pay_month:o.payMonth||null}));
+
+/* staff extra fields (bank info) */
+const staffF2=()=>staffF().concat([{k:'payMethod',label:t('payMethodL'),type:'select',opts:[['cash',t('cash')],['transfer',t('transfer')],['cheque',t('cheque')]]},{k:'rib',label:t('rib'),wide:1},{k:'note',label:t('staffNote'),type:'area'}]);
+Object.assign(A,{addStaff:()=>crud('staff','s',t('addStaff'),staffF2()),editStaff:d=>crud('staff','s',t('staff'),staffF2(),S.staff.find(x=>x.id===d.id))});
+
+/* date-group helper for dated tables */
+function dgLabel(d){const x=String(d).slice(0,10);if(x===today())return t('dgToday');if(x===addDays(today(),-1))return t('dgYest');return dmy(x)}
+function dgTbody(items,getd,rowfn,cols){let out='',cur=null;for(const it of items){const d=String(getd(it)).slice(0,10);if(d!==cur){cur=d;out+=`<tr class="dsep"><td colspan="${cols}">${esc(dgLabel(d))}</td></tr>`}out+=rowfn(it)}return out}
+
+/* finance: salaries tab + date separators on payments/expenses */
+{const _vf3=V.finance;
+ const finCounts=()=>{const inv=S.invoices.filter(i=>i.month===finM).length,un=new Set(unpaidInv().map(i=>i.childId)).size,pays=S.invoices.filter(i=>i.paid&&String(i.paidOn||'').startsWith(finM)).length,exps=S.expenses.filter(e=>String(e.date||'').startsWith(finM)).length,sal=S.expenses.filter(e=>e.cat==='sal'&&e.payMonth===finM&&e.staffId).length;return{inv,un,pays,exps,sal}};
+ const salBtn=()=>{const c=finCounts();return `<button role="tab" aria-selected="false" data-a="ftab" data-t="sal">${esc(t('salTab')+' ('+c.sal+'/'+S.staff.length+')')}</button>`};
+ const finTabsFull=cur=>{const c=finCounts();return tabs('ftab',cur,[['ov',t('overview')],['inv',t('invoices')+' ('+c.inv+')'],['due',t('dues')+' ('+c.un+')'],['pay',t('payments')+' ('+c.pays+')'],['exp',t('expenses')+' ('+c.exps+')'],['sal',t('salTab')+' ('+c.sal+'/'+S.staff.length+')'],['auto',t('autoTab')]])};
+ const mi=()=>`<input type="month" id="finM" data-c="finM" value="${finM}" aria-label="${t('month')}">`;
+ V.finance=function(){
+   if(finTab==='pay'){const pays=S.invoices.filter(i=>i.paid&&String(i.paidOn||'').startsWith(finM)).sort((a,b)=>String(b.paidOn).localeCompare(String(a.paidOn))),rev=revOf(finM);
+     const hd=head(t('finance'),mLabel(finM),mi())+finTabsFull('pay');
+     return hd+(pays.length?`<div class="tw"><table><thead><tr><th>${t('date')}</th><th>${t('name')}</th><th>${t('month')}</th><th>${t('method')}</th><th>${t('amount')}</th><th></th></tr></thead><tbody>${dgTbody(pays,i=>i.paidOn,i=>{const k=kid(i.childId)||{};return `<tr><td class="n">${dmy(i.paidOn)}</td><td>${who(k.name)}</td><td>${esc(invWhat(i))}</td><td>${esc(t(i.method||'cash'))}</td><td class="n">${esc(money(i.amount))}</td><td><div class="acts">${pbtn('rcpt',t('rcpt'),'printer','sm','data-id="'+esc(i.id)+'"')}${waA(k.phone,rcptText(i),t('waRcptB'))}</div></td></tr>`},6)}</tbody><tfoot><tr><td colspan="4">${t('totalL')}</td><td class="n">${esc(money(rev))}</td><td></td></tr></tfoot></table></div>`:`<div class="card empty">${t('noPay')}</div>`)}
+   if(finTab==='exp'){const ex=expOf(finM),exps=S.expenses.filter(e=>String(e.date||'').startsWith(finM)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+     const hd=head(t('finance'),mLabel(finM),mi()+pbtn('xExp',t('xls'),'download')+pbtn('addExp',t('addExp'),'plus','pri'))+finTabsFull('exp');
+     return hd+(exps.length?`<div class="tw"><table><thead><tr><th>${t('date')}</th><th>${t('label')}</th><th>${t('cat')}</th><th>${t('amount')}</th></tr></thead><tbody>${dgTbody(exps,e=>e.date,e=>`<tr data-a="editExp" data-id="${esc(e.id)}" tabindex="0"><td class="n">${dmy(e.date)}</td><td>${esc(e.label)}</td><td>${esc(t('c_'+(e.cat||'oth')))}</td><td class="n">${esc(money(e.amount))}</td></tr>`,4)}</tbody><tfoot><tr><td colspan="3">${t('totalL')}</td><td class="n">${esc(money(ex))}</td></tr></tfoot></table></div>`:`<div class="card empty">${t('noExp')}</div>`)}
+   if(finTab==='sal'){const mg=isMgr(),paidOf=s=>S.expenses.find(e=>e.cat==='sal'&&e.payMonth===finM&&e.staffId===s.id),tot=sum(S.staff,x=>x.salary),paidTot=sum(S.staff.filter(s=>paidOf(s)),s=>Number(paidOf(s).amount)||0);
+     const hd=head(t('finance'),mLabel(finM),mi())+finTabsFull('sal');
+     if(!S.staff.length)return hd+`<div class="card empty">${t('noStaff')}</div>`;
+     return hd+`<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('job')}</th><th>${t('payMethodL')}</th><th>${t('salary')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${S.staff.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),lang)).map(x=>{const e=paidOf(x),pm=x.payMethod||'cash';
+       return `<tr><td>${who(x.name)}</td><td>${esc(x.job||'')}</td><td>${esc(t(pm))}${x.rib?`<small dir="ltr">${esc(x.rib)}</small>`:''}</td><td class="n">${esc(money(x.salary))}</td><td>${e?`<span class="pill ok">${t('paidStaff')}</span><small>${dmy(e.date)} · ${esc(t(e.method||pm))}</small>`:`<span class="pill bad">${t('notPaid')}</span>`}</td><td><div class="acts">${e?(mg?btn('unpayStaff',t('undoPay'),'sm','data-id="'+esc(x.id)+'"'):''):pbtn('payStaff',t('payNow'),'check','sm pri','data-id="'+esc(x.id)+'"')}</div></td></tr>`}).join('')}</tbody><tfoot><tr><td colspan="3">${t('salTotal')}</td><td class="n">${esc(money(tot))}</td><td colspan="2">${t('salPaid')}: ${esc(money(paidTot))}</td></tr></tfoot></table></div>`}
+   return _vf3().replace(/(<button role="tab"[^>]*data-t="exp"[^>]*>[^<]*<\/button>)/,'$1'+salBtn());
+ }}
+Object.assign(A,{
+payStaff:d=>{const sx=S.staff.find(x=>x.id===d.id);if(!sx)return;
+  openForm(t('payStaffT')+' · '+(sx.name||''),[{k:'amount',label:t('amount'),type:'number',req:1},{k:'method',label:t('payMethodL'),type:'select',opts:[['cash',t('cash')],['transfer',t('transfer')],['cheque',t('cheque')]]},{k:'date',label:t('date'),type:'date',req:1}],{amount:sx.salary,method:sx.payMethod||'cash',date:today()},
+  async v=>{if(!(Number(v.amount)>0)){toast(t('payBad'));return}if(await safe(()=>Store.put('expenses',uid(),{label:(sx.name||'')+' · '+t('salary')+' '+mLabel(finM),cat:'sal',amount:Number(v.amount),date:v.date,staffId:sx.id,payMonth:finM}),t('saved')))closeForm()})},
+unpayStaff:d=>{const sx=S.staff.find(x=>x.id===d.id);if(!sx)return;const e=S.expenses.find(x=>x.cat==='sal'&&x.payMonth===finM&&x.staffId===sx.id);if(!e)return;
+  confirmDlg(t('undoPay'),(sx.name||'')+' · '+mLabel(finM),t('undoPay'),()=>safe(()=>Store.del('expenses',e.id),t('saved')))}
+});
+
+/* child file = central hub */
+async function kidHub(id){const k=kid(id);if(!k)return;let att=[];try{att=ok(await sb.from('attendance').select('*').eq('child_id',id).gte('day',addDays(today(),-60)).order('day',{ascending:false}))||[]}catch(e){}
+  const mth=today().slice(0,7),am=att.filter(a=>String(a.day).startsWith(mth)),cnt=st=>am.filter(a=>a.status===st).length;
+  const sub=(l,v)=>`<div class="kv" style="padding:5px 0"><span>${esc(l)}</span><b style="color:var(--ink)">${esc(v)}</b></div>`;
+  const attBox=`<div class="kpis">${tile(t('st_p'),cnt('present'),'','calendar-check','warn')}${tile(t('st_l'),cnt('late'),'','clock','info')}${tile(t('st_a'),cnt('absent'),'','triangle-alert','bad')}${tile(t('st_e'),cnt('early'),'','log-out','info')}</div>`;
+  const recent=att.slice(0,8).map(a=>`<div class="kv" style="padding:4px 0"><span>${dmy(a.day)}</span><span class="pill ${a.status==='present'?'ok':a.status==='absent'?'bad':'warn'}">${t('st_'+String(a.status||'a')[0])}</span></div>`).join('')||`<p class="empty">${t('khNone')}</p>`;
+  const kinv=seesMoney()?S.invoices.filter(i=>i.childId===id).sort((a,b)=>String(b.month).localeCompare(String(a.month))).slice(0,10):null;
+  const invBox=kinv?(kinv.length?kinv.map(i=>`<div class="kv" style="padding:4px 0"><span>${esc(invWhat(i))}</span><span>${esc(money(i.amount))} ${i.paid?`<span class="pill ok">${t('paid')}</span>`:`<span class="pill bad">${t('due')}</span>`}</span></div>`).join(''):`<p class="empty">${t('noInv')}</p>`):'';
+  const mg=isMgr();
+  const body=`<div class="idrow" style="margin-bottom:10px">${av(k.name)}<div><b style="color:var(--ink)">${esc(k.name)}</b><small>${esc(clsName(k.classId)+' · '+ageOf(k.birth))}</small></div></div>
+    ${sub(t('khParent'),[k.parent,k.phone].filter(Boolean).join(' · ')||t('khNone'))}
+    ${k.allergy?`<div class="al bad" style="margin:8px 0">${ic('heart')}<div><b>${t('khMedical')}</b><small>${esc(k.allergy)}</small></div></div>`:''}
+    ${sub(t('khPickup'),picks(k).join('، ')||t('khNone'))}
+    ${sub(t('khDocs'),missing(k)?(reqDocs().length?missing(k)+' '+t('miss'):t('incomplete')):t('complete'))}
+    <h3 style="margin:14px 0 6px">${t('khAtt')}</h3>${attBox}
+    <details style="margin-top:6px"><summary>${t('khAttList')}</summary><div style="margin-top:6px">${recent}</div></details>
+    ${invBox?`<h3 style="margin:14px 0 6px">${t('khInv')}</h3>${invBox}`:''}`;
+  const buttons=btn('fclose',t('close'))+(mg?pbtn('khEdit',t('khEditFile'),'pencil','','data-id="'+esc(id)+'"'):'')+(seesMoney()?pbtn('khInvNew',t('khNewInv'),'plus','pri','data-id="'+esc(id)+'"'):'')+(k.phone?waA(k.phone,(S.cfg.name||'')+': ',t('wa'),true):'');
+  boxDlg(t('kidHub'),body,buttons);
+}
+Object.assign(A,{
+editKid:d=>{if(kid(d.id))safe(()=>kidHub(d.id))},
+khEdit:d=>{const k=kid(d.id);if(k)kidForm(k)},
+khInvNew:d=>{const k=kid(d.id);if(!k)return;openForm(t('addInv'),[{k:'month',label:t('month'),type:'month',req:1},{k:'label',label:t('label'),req:1,wide:1},{k:'amount',label:t('amount'),type:'number',req:1}],{month:finM,label:''},
+  async v=>{if(await safe(()=>Store.put('invoices',uid(),Object.assign({childId:k.id,paid:false,kind:'other'},v)),t('saved')))closeForm()})}
+});
+
+/* registration fee when enrolling a new child */
+const _kidForm=kidForm;
+kidForm=function(rec){if(rec)return _kidForm(rec);
+  const req=reqDocs(),base=kidFields().filter(f=>f.k!=='pickup'&&(f.k!=='docsOk'||!req.length));
+  const regF=[{type:'static',k:'_rf',html:`<b>${t('regInvLabel')}</b>`},{k:'regFee',label:t('regFee'),type:'number'},{k:'regPaid',label:t('regPaidNow'),type:'check'}];
+  const docF=req.length?[{type:'static',k:'_d',html:`<b>${t('docsReq')}</b>`}].concat(req.map((d,i)=>({k:'doc'+i,label:d,type:'check'}))):[];
+  const vals=Object.assign({active:true,classId:fcls,regFee:(S.cfg.reg||'')},{}),id=uid();
+  openForm(t('addKid'),base.concat(regF,docF),vals,async v=>{const got=req.filter((d,i)=>v['doc'+i]);
+    const rf=Number(v.regFee)||0,rp=!!v.regPaid;delete v.regFee;delete v.regPaid;req.forEach((d,i)=>delete v['doc'+i]);
+    const bodyv=Object.assign({},v,req.length?{docs:got.join('\n'),docsOk:got.length===req.length}:{});
+    if(await safe(async()=>{await Store.put('children',id,bodyv);
+      if(rf>0)await Store.put('invoices',uid(),{childId:id,month:today().slice(0,7),amount:rf,paid:rp,kind:'other',label:t('regInvLabel'),paidOn:rp?today():'',method:rp?'cash':''})},t('saved')))closeForm()},null)};
+
+/* communication: group WhatsApp message */
+{const _vn=V.news;V.news=function(){return _vn().replace('<div class="acts">','<div class="acts">'+(isMgr()?pbtn('bcast',t('bcast'),'send','sm'):''))}}
+Object.assign(A,{
+bcast:()=>{const parents=act().filter(k=>waNum(k.phone));
+  const body=`<p class="hint">${t('bcastP')}</p><textarea id="bcbody" rows="5" style="width:100%" placeholder="${esc(t('msgPh'))}"></textarea>
+   <p class="hint" style="margin-top:8px">${parents.length} ${t('bcastCount')}</p>
+   <details style="margin-top:8px"><summary>${t('bcastIndiv')}</summary><div style="margin-top:8px">${parents.length?parents.map(k=>`<div class="kv" style="padding:4px 0"><span>${esc(k.name)}<small>${esc(k.parent||'')}</small></span><a class="btn sm ico" target="_blank" rel="noopener" href="https://wa.me/${waNum(k.phone)}" aria-label="${t('wa')}">${ic('message-circle')}</a></div>`).join(''):`<p class="empty">${t('khNone')}</p>`}</div></details>`;
+  boxDlg(t('bcastT'),body,btn('fclose',t('close'))+btn('bcastCopy',t('bcastCopy'),'sm')+pbtn('bcastShare',t('bcastShare'),'send','pri'))},
+bcastShare:()=>{const b=$('#bcbody'),tx=b?b.value.trim():'';if(!tx){toast(t('bcastEmpty'));return}window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank')},
+bcastCopy:()=>{const b=$('#bcbody'),tx=b?b.value.trim():'';if(!tx){toast(t('bcastEmpty'));return}if(navigator.clipboard)navigator.clipboard.writeText(tx).then(()=>toast(t('copied')),()=>{})}
+});
+
+/* documents: registration form + internal regulations templates */
+{const _vd=V.docs;V.docs=function(){let h=_vd();if(isMgr()){const qa2=(a,ti,su,icn)=>`<button class="kpi qa" data-a="${a}"><em class="chip">${ic(icn)}</em><span>${esc(ti)}</span><small>${esc(su)}</small></button>`;
+  h=h.replace('<div class="kpis">','<div class="kpis">'+qa2('docRegForm',t('docRegForm'),t('docRegFormS'),'file-text')+qa2('docRules',t('docRules'),t('docRulesS'),'file-text'))}return h}}
+Object.assign(A,{
+docRegForm:()=>{const LL=(a,f)=>lang==='ar'?a:f,c=S.cfg,line=l=>`<tr><th style="width:38%">${esc(l)}</th><td>&nbsp;</td></tr>`,sec=(ti,rows)=>`<h2>${esc(ti)}</h2><table>${rows.map(line).join('')}</table>`;
+  printDoc(t('docRegForm'),
+    sec(LL('معلومات الطفل','Informations de l\'enfant'),[LL('الاسم الكامل','Nom complet'),LL('تاريخ الازدياد','Date de naissance'),LL('القسم','Classe'),LL('تاريخ التسجيل','Date d\'inscription'),LL('ملاحظة طبية / حساسية','Note médicale / allergie')])
+   +sec(LL('ولي الأمر','Parent / Tuteur'),[LL('الاسم الكامل','Nom complet'),LL('رقم الهاتف','Téléphone'),LL('البريد الإلكتروني','E-mail'),LL('العنوان','Adresse'),LL('المهنة','Profession')])
+   +sec(LL('الأشخاص المخوّلون بالاستلام','Personnes autorisées à récupérer l\'enfant'),[LL('الاسم ورقم البطاقة','Nom et CIN'),LL('صلة القرابة','Lien de parenté'),LL('رقم الهاتف','Téléphone')])
+   +sec(LL('الواجبات','Frais'),[LL('واجب التسجيل','Frais d\'inscription'),LL('الواجب الشهري','Mensualité'),LL('طريقة الأداء','Mode de paiement')])
+   +`<h2>${LL('الوثائق المطلوبة','Pièces à fournir')}</h2><p>${esc(c.reqDocs||LL('—','—'))}</p>`
+   +`<p style="margin-top:28px">${LL('توقيع ولي الأمر','Signature du parent')} : ____________________ &nbsp;&nbsp; ${LL('التاريخ','Date')} : __________</p>`)},
+docRules:()=>{const LL=(a,f)=>lang==='ar'?a:f,c=S.cfg,open=c.open||'08:00',close=c.close||'18:00',late=c.late||'09:00',due=c.due||5,art=(n,ti,bd)=>`<h2>${esc(LL('المادة','Article')+' '+n+' · '+ti)}</h2><p>${esc(bd)}</p>`;
+  printDoc(t('docRules'),
+    art(1,LL('التوقيت','Horaires'),LL('يفتح الروض من الساعة '+open+' إلى '+close+'. يُعتبر الوصول بعد '+late+' تأخيرًا.','La crèche est ouverte de '+open+' à '+close+'. Toute arrivée après '+late+' est considérée comme un retard.'))
+   +art(2,LL('الواجبات','Frais'),LL('تُؤدى الواجبات الشهرية قبل اليوم '+due+' من كل شهر. واجب التسجيل غير قابل للاسترجاع.','La mensualité est à régler avant le '+due+' de chaque mois. Les frais d\'inscription ne sont pas remboursables.'))
+   +art(3,LL('الاستلام','Récupération'),LL('لا يُسلَّم الطفل إلا للأشخاص المخوّلين المسجّلين لدى الإدارة. يُرجى احترام توقيت الخروج.','L\'enfant n\'est remis qu\'aux personnes autorisées enregistrées. Merci de respecter les horaires de sortie.'))
+   +art(4,LL('الصحة','Santé'),LL('في حالة مرض معدٍ يبقى الطفل في البيت. يجب إخبار الإدارة بكل حساسية أو دواء.','En cas de maladie contagieuse, l\'enfant reste à la maison. Toute allergie ou médicament doit être signalé.'))
+   +art(5,LL('الغياب','Absences'),LL('يُرجى إخبار الإدارة بأي غياب مسبقًا كلما أمكن.','Merci d\'informer la direction de toute absence, si possible à l\'avance.'))
+   +art(6,LL('الأمتعة','Affaires personnelles'),LL('يُكتب اسم الطفل على أمتعته. الروض غير مسؤول عن الأشياء الثمينة.','Les affaires doivent être marquées au nom de l\'enfant. La crèche décline toute responsabilité pour les objets de valeur.'))
+   +art(7,LL('التواصل','Communication'),LL('نعتمد تواصلًا دائمًا بين الأسرة والروض لمصلحة الطفل.','Une communication régulière entre la famille et la crèche est assurée dans l\'intérêt de l\'enfant.'))
+   +`<p style="margin-top:28px">${LL('قرأتُ وصادقتُ على النظام الداخلي.','Lu et approuvé le règlement intérieur.')}</p><p>${LL('توقيع ولي الأمر','Signature du parent')} : ____________________ &nbsp;&nbsp; ${LL('التاريخ','Date')} : __________</p>`)}
+});
+
+/* home: reception "today" strip + first-run guide */
+let guideHidden=false;try{guideHidden=localStorage.getItem('rw_guide_hide')==='1'}catch(e){}
+{const _h2=V.home;V.home=function(){const al=allowed();let strip='';
+  if(al.includes('attendance')){const kids=act(),unmarked=kids.filter(k=>!(S.att[k.id]||{}).s).length,jrSub=Object.values(S.jr).filter(j=>j.st==='submitted').length,payToday=seesMoney()?S.invoices.filter(i=>i.paid&&String(i.paidOn||'')===today()):null;
+    strip+=`<div class="card tdcard"><h2 style="margin:0 0 10px">${t('todayT')} · ${esc(dmy(today()))}</h2><div class="kpis">
+      <button class="kpi qa" data-a="go" data-v="attendance"><em class="chip">${ic('calendar-check')}</em><span>${t('tdMark')}</span><small>${unmarked?unmarked+' '+t('tdToMark'):t('tdDone')}</small></button>
+      <button class="kpi qa" data-a="go" data-v="journal"><em class="chip">${ic('book-open')}</em><span>${t('tdJournal')}</span><small>${jrSub?jrSub+' '+t('tdJr'):'—'}</small></button>
+      ${al.includes('children')?`<button class="kpi qa" data-a="addKid"><em class="chip">${ic('smile')}</em><span>${t('tdAddKid')}</span><small>${act().length} ${t('kidsN')}</small></button>`:''}
+      ${payToday?`<button class="kpi qa" data-a="go" data-v="finance"><em class="chip">${ic('wallet')}</em><span>${t('tdPay')}</span><small>${payToday.length} · ${money(sum(payToday,i=>i.amount))}</small></button>`:''}
+      </div></div>`}
+  if(isMgr()&&!guideHidden&&!realSb&&!support&&(S.classes.length===0||act().length===0)){const step=(ok2,label,v)=>`<div class="kv" style="padding:6px 0"><span>${ok2?'✓ ':'○ '}${esc(label)}</span>${ok2?`<span class="pill ok">${t('complete')}</span>`:btn('go',t('see'),'sm pri','data-v="'+v+'"')}</div>`;
+    strip+=`<div class="card"><div class="kv" style="padding:0"><h2 style="margin:0">${t('guideT')}</h2><button class="btn sm" data-a="guideHide">${t('guideHide')}</button></div><p class="hint">${t('guideP')}</p>
+      ${step(!!S.cfg.phone,t('gSet'),'setup')}${step(S.classes.length>0,t('gCls'),'classes')}${step(act().length>0,t('gKids'),'children')}${step(Object.keys(S.att).some(k=>(S.att[k]||{}).s),t('gAtt'),'attendance')}</div>`}
+  return strip+_h2()}}
+A.guideHide=()=>{guideHidden=true;try{localStorage.setItem('rw_guide_hide','1')}catch(e){}draw(true)};
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async function start(){
   const C=window.RAWDATI_CONFIG;
